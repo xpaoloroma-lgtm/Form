@@ -692,6 +692,84 @@ body::before{
   to  { transform:translate3d(-170px,170px,0); }
 }
 
+
+/* ── SANDBOX · PROTOCOLLI ── */
+.sbx-sec{font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.62);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(200,185,140,0.08);}
+.sbx-txt{font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);}
+.sbx-small{font-size:14px;color:rgba(200,212,225,0.78);line-height:1.7;margin-top:12px;}
+.sbx-plink{cursor:pointer;color:rgba(215,200,160,0.95);border-bottom:1px solid rgba(215,200,160,0.35);font-weight:500;letter-spacing:1px;transition:color .15s;}
+.sbx-plink:hover{color:#f0e6d0;border-bottom-color:rgba(240,230,208,0.7);}
+.sbx-map-wrap{position:relative;padding:22px 0 0 150px;}
+.sbx-map{position:relative;height:300px;border-left:1px solid rgba(200,185,140,0.25);border-bottom:1px solid rgba(200,185,140,0.25);}
+.sbx-lv{position:absolute;top:0;bottom:0;width:1px;background:rgba(180,195,210,0.06);}
+.sbx-lh{position:absolute;left:0;right:0;height:1px;background:rgba(180,195,210,0.06);}
+.sbx-mk{position:absolute;width:25%;height:20%;padding:5px;display:flex;flex-wrap:wrap;align-content:center;gap:4px;box-sizing:border-box;}
+.sbx-mp{font-family:'Exo 2',sans-serif;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);padding:2px 7px;border-radius:2px;cursor:pointer;transition:background .15s;}
+.sbx-mp:hover{background:color-mix(in srgb,var(--c) 24%,transparent);}
+.sbx-mp.off{opacity:.45;cursor:default;border-style:dashed;}
+.sbx-ey{position:absolute;right:calc(100% + 10px);width:140px;transform:translateY(-50%);text-align:right;font-family:'Exo 2',sans-serif;font-size:10px;line-height:1.3;color:rgba(200,212,225,0.55);}
+.sbx-map-x{position:relative;height:46px;}
+.sbx-map-x div{position:absolute;top:6px;width:24%;transform:translateX(-50%);text-align:center;font-family:'Exo 2',sans-serif;font-size:10px;line-height:1.3;color:rgba(200,212,225,0.55);}
+.sbx-map-ytitle,.sbx-map-xtitle{font-family:'Exo 2',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.55);}
+.sbx-map-ytitle{position:absolute;top:0;left:150px;}
+.sbx-map-xtitle{text-align:right;margin-top:4px;}
+.sbx-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(200,185,140,0.06);border:1px solid rgba(200,185,140,0.06);}
+.sbx-card{background:#0a0908;padding:18px 22px;cursor:pointer;border-left:2px solid var(--c);transition:background .15s;}
+.sbx-card:hover{background:#12100d;}
+.sbx-card b{display:block;font-family:'Exo 2',sans-serif;font-size:20px;font-weight:700;letter-spacing:4px;color:var(--c);margin-bottom:6px;}
+.sbx-card span{font-family:'Exo 2',sans-serif;font-size:14px;font-weight:300;color:rgba(210,222,235,0.85);line-height:1.6;}
+.sbx-altri{margin-top:14px;display:flex;flex-direction:column;gap:6px;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(200,212,225,0.70);}
+.sbx-altri b{letter-spacing:2px;font-weight:600;margin-right:6px;}
+.sbx-p{max-width:884px;margin:0 auto 64px;}
+.sbx-ptag{font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,185,140,0.60);display:block;margin-bottom:8px;}
+.sbx-ptag em{font-style:normal;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--pc);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);padding:1px 6px;border-radius:2px;margin-left:6px;}
+.sbx-pname{font-family:'Exo 2',sans-serif;font-size:46px;font-weight:700;letter-spacing:8px;color:var(--pc);display:block;}
+.sbx-psceglie{font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(205,195,165,0.72);display:block;margin-top:10px;}
+.sbx-rules{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 36px;}
+.sbx-rules span{font-family:'Exo 2',sans-serif;font-size:13px;color:rgba(200,210,222,0.80);padding:4px 12px;border:1px solid rgba(200,185,140,0.16);border-radius:2px;}
+.sbx-st{margin-bottom:32px;}
+.sbx-st div{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(200,185,140,0.06);}
+.sbx-st span{font-family:'Exo 2',sans-serif;font-size:19px;font-weight:600;min-width:150px;}
+.sbx-st em{font-family:'Exo 2',sans-serif;font-style:normal;font-size:15px;font-weight:300;color:rgba(200,215,228,0.75);}
+.sbx-passi{margin:0 0 32px;padding:0;list-style:none;counter-reset:p;}
+.sbx-passi li{counter-increment:p;position:relative;padding:10px 0 10px 40px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.75;color:rgba(218,228,238,0.94);border-bottom:1px solid rgba(200,185,140,0.05);}
+.sbx-passi li::before{content:counter(p);position:absolute;left:0;top:10px;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:700;color:var(--pc);}
+.sbx-passi b{font-weight:500;color:rgba(235,228,210,0.98);}
+.sbx-guarda{margin:0 0 32px;padding:0;list-style:none;}
+.sbx-guarda li{padding:8px 0 8px 18px;position:relative;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;line-height:1.7;color:rgba(210,222,235,0.90);}
+.sbx-guarda li::before{content:'';position:absolute;left:0;top:18px;width:6px;height:1px;background:var(--pc);}
+.sbx-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:40px;font-family:'Exo 2',sans-serif;font-size:14px;}
+.sbx-fam,.sbx-step{font-family:'Exo 2',sans-serif;font-size:12px;font-weight:500;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding:2px 7px;border-radius:2px;white-space:nowrap;}
+.sbx-step b{font-weight:300;margin-left:5px;opacity:.75;}
+.sbx-focus{display:flex;flex-direction:column;gap:1px;background:rgba(200,185,140,0.05);margin-bottom:6px;}
+.sbx-frow{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:12px 14px;background:#0a0908;align-items:center;}
+.sbx-fname{font-family:'Exo 2',sans-serif;font-size:15px;font-weight:600;color:rgba(230,220,195,0.95);}
+.sbx-fname span{display:block;font-size:12px;font-weight:300;color:rgba(200,212,225,0.65);line-height:1.5;margin-top:3px;}
+.sbx-fseq{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.sbx-fseq i{font-style:normal;color:rgba(200,185,140,0.30);font-size:11px;}
+.sbx-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sbx-two div{padding:12px 16px;border-left:2px solid var(--pc);background:rgba(0,0,0,0.15);}
+.sbx-two b{display:block;font-family:'Exo 2',sans-serif;font-size:14px;font-weight:600;color:rgba(230,220,195,0.95);margin-bottom:4px;}
+.sbx-two span{font-family:'Exo 2',sans-serif;font-size:14px;font-weight:300;color:rgba(210,222,235,0.85);}
+.sbx-mix{display:flex;flex-direction:column;gap:6px;}
+.sbx-mix-h,.sbx-mix-r{display:grid;grid-template-columns:130px 1fr 1fr 1fr;gap:12px;align-items:center;}
+.sbx-mix-h span{font-family:'Exo 2',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.55);}
+.sbx-mix-r>span:first-child{font-family:'Exo 2',sans-serif;font-size:14px;font-weight:600;}
+.sbx-mix-r>span:not(:first-child){height:6px;background:rgba(180,195,210,0.08);border-radius:2px;overflow:hidden;}
+.sbx-mix-r i{display:block;height:100%;opacity:.8;}
+@media(max-width:700px){
+  .sbx-map-wrap{padding-left:84px;}
+  .sbx-ey{width:78px;font-size:9px;}
+  .sbx-map-ytitle{left:84px;}
+  .sbx-mp{font-size:9px;padding:1px 4px;letter-spacing:.5px;}
+  .sbx-map-x div{font-size:8.5px;}
+  .sbx-cards,.sbx-two{grid-template-columns:1fr;}
+  .sbx-frow{grid-template-columns:1fr;}
+  .sbx-pname{font-size:34px;}
+  .sbx-st span{min-width:110px;font-size:16px;}
+  .sbx-mix-h,.sbx-mix-r{grid-template-columns:90px 1fr 1fr 1fr;}
+}
+
 /* ── SECTION WRAPPER ── */
 .dp-section{max-width:884px;margin:0 auto 36px;}
 
@@ -1061,7 +1139,7 @@ const nodes=[
 {id:'motivazione',name:'Motivazione e Autonomia',practicality:7,description:'La dopamina agisce sugli stessi recettori della droga — non è una metafora. Il rilascio è anticipatorio: arriva prima della sessione, non dopo. Chi si allena da anni e si ferma sente fisicamente la mancanza perché il cervello ha imparato ad aspettarsi quello stimolo e lo cerca.\n\nIl sedentario non manca di volontà. Manca di un sistema ancora strutturato.',connections:[]}];
 const nodeExtras={
 'steady-state':{meccanismo:'FC, VO₂ e lattato si stabilizzano quando la produzione di H⁺ e lattato è uguale alla clearance. Richiede intensità sotto la prima soglia ventilatoria (VT1) e almeno 2-3 minuti di lavoro costante per stabilizzarsi. Sopra VT1 l\'equilibrio non è raggiungibile.',pt:'Circuiti con recupero troppo brevi non raggiungono mai lo steady state — ogni stazione riparte con un debito dal precedente. È una scelta di design, non un problema da correggere.',takeaway:'Il talk test è lo strumento: se il cliente riesce a parlare in frasi complete è sotto VT1. Se fa fatica a completare le frasi è a VT1 o appena sopra. Se non riesce è sopra VT2.'},'buffer':{meccanismo:'Sedentario ~164 mmol, allenato ~194 mmol (+18%). Il buffer si satura per 2 percorsi indipendenti che si sommano.\n\nPercorso 1 — produzione metabolica: via glicolitica produce H⁺ proporzionale al carico, accelerata se il crossover è a ~45% VO₂max.\n\nPercorso 2 — ventilazione compromessa: quando il governor sequestra il diaframma per stabilizzazione, la CO₂ non viene esalata → si accumula acido carbonico (CO₂+H₂O→H₂CO₃) → il buffer bicarbonato viene consumato per tamponare CO₂, non H⁺ glicolitico → il tetto effettivo scende senza che l\'intensità lo giustifichi.\n\nI 2 percorsi si sommano: più H⁺ metabolico → più rigidità protettiva → più CO₂ trattenuta → meno buffer disponibile → H⁺ sale ancora più veloce.',pt:'Insegnare la respirazione nelle prime settimane vale più di qualsiasi correzione tecnica: è l\'unico modo per aprire il percorso 2. Un cliente che trattiene il respiro sotto carico non sta sbagliando la tecnica — il suo governor ha deciso che stabilizzare è più urgente che ventilare. Il lavoro sul buffer ha senso solo se il diaframma è libero di lavorare: senza apertura del percorso ventilatorio, il buffer si satura comunque.'},'lactate-shuttle':{meccanismo:'Fibre lente locali (50%), altri muscoli attivi (20%), cuore (20%), fegato/ciclo di Cori (10%). Il cuore preferisce il lattato al glucosio durante l\'esercizio. La clearance dipende dalla densità capillare e dal numero di consumer attivi.',pt:'Stesso distretto consecutivo = accumulo locale rapido, H⁺ satura il buffer, cedimento precoce. Cambio distretto = clearance attiva nel riposo funzionale, volume totale più alto. La sequenza è una scelta metabolica, non estetica.',takeaway:'La capillarizzazione è l\'infrastruttura del lattate shuttle. Il sedentario ha -20-40% di densità capillare: il lattato resta più a lungo nel muscolo prima di essere smaltito. Questo è il motivo principale per cui la base aerobica migliora la qualità del lavoro di forza.'},'capillarizzazione':{meccanismo:'+20-40% di densità capillare in 8-12 settimane di lavoro aerobico a bassa intensità. Ogni nuovo capillare = più scambio O₂, più clearance locale del lattato. Cala del 10-15% in 2-4 settimane di stop.',pt:'Il volume aerobico nelle prime settimane costruisce l\'infrastruttura che permette lavori più intensi in futuro. Non è allenamento facile — è costruzione di rete. Si perde in due settimane di inattività.',takeaway:'La capillarizzazione è il sistema di consegna O₂ e smaltimento metaboliti. Si costruisce principalmente con volume a bassa intensità. I capillari si perdono in fretta (2-4 settimane) — la consistenza è cruciale.'},'base-aerobica':{meccanismo:'Adattamenti paralleli: capillarizzazione, densità mitocondriale, stroke volume, shift del crossover. Tempi: 4-8 settimane per i primi misurabili, 12-16 per base solida.',pt:'La base aerobica è il prerequisito di tutto il resto. Un benchmark aerobico senza base è solo test dello stato corrente. La prep costruisce la base prima di comprimere i rest e aumentare il carico.',takeaway:'La base non si costruisce in fretta. 8-12 settimane per le prime tracce misurabili, 3-6 mesi per una fondazione solida. I principianti abbandonano prima che gli adattamenti avvengano — il tuo lavoro è tenerli in zona e mostrare i piccoli segnali di progresso.'},'recupero-epoc':{meccanismo:'Ripristino PCr — fosfocreatina — (35% del totale EPOC, ~3 min), riossigenazione mioglobina/Hb, clearance lattato (20%, 30-60 min), ritorno temperatura corporea (25%, ~2h), normalizzazione ormonale e cardiorespiratoria. L\'EPOC dura ore solo sopra 70% VO₂max per ≥50 min — sotto quella soglia si risolve in 20-60 min.',pt:'Un EPOC misurabile richiede intensità che il sedentario spesso non raggiunge nelle prime settimane. Il vero moltiplicatore dell\'adattamento è il sonno: una notte di privazione riduce la sintesi proteica del 18% (Lamon 2021).',takeaway:'Sonno e gestione del cortisolo cronico impattano l\'adattamento più di qualsiasi manipolazione dei volumi di allenamento. Covassin 2022: 3 settimane a 4h di sonno = +11% grasso viscerale, non reversibile con il sonno di recupero.'},'detraining':{meccanismo:'Gerarchia di perdita: enzimi mitocondriali −50% in 1 sett → VO₂max −3.7–4.7% in 2 sett → massa muscolare (stabile fino a 3 sett) → forza massimale (stabile fino a 3-4 sett) → capillari (stabili ~84 giorni, Coyle 1984) → myonuclei/epigenetica (permanenti). L\'aerobico si perde per primo, la struttura per ultima.',pt:'Il cliente che torna dopo 10 giorni ha perso aerobico ma non forza neurale — manca il fiato, non la tecnica. Il rientro parte dal ripristino del VO₂max, non dal carico. La gerarchia di perdita è anche la gerarchia di rientro: base aerobica prima, carico dopo.'},'densita':{meccanismo:'La densità (lavoro/tempo) determina il profilo metabolico indipendentemente dal volume totale. 20 squat in 2 min = glicolitico. 20 squat in 8 min con recupero = fosfagenico. Stesso volume, stimolo diverso.',pt:'Non quante rep ma quante rep per unità di tempo con quale recupero. Due circuiti identici a livello di volume totale possono avere profili metabolici completamente diversi.',takeaway:'Bassa per forza e tecnica, media per ipertrofia, alta per metabolico. I principianti tollerano meno densità — i loro τ di recupero sono più lenti e la qualità tecnica crolla prima.'},'guadagni-neurali':{meccanismo:'Settimane 1-4: aumento reclutamento unità motorie, riduzione inibizione reciproca, miglioramento coordinazione. Forza +10-20% senza ipertrofia misurabile — il muscolo non è cresciuto.',pt:'I miglioramenti rapidi delle prime settimane sono neurali, non strutturali. Non aumentare il carico troppo presto — il connettivo non ha tenuto il passo. La finestra di vulnerabilità è settimane 3-12.'},'timing':{meccanismo:'Governor: 4-6 sessioni. Neurale: 2-4w primi guadagni, 12-24w per maturità. Volume plasmatico: 1-2w. Capillari/mitocondri: 4-8w. Muscolare: ipertrofia reale da settimana 3+, visibile a 8-12w. Connettivo: nessun cambiamento prima di 6-8w, completo in 12-24w. Potenza: derivata da N×M — emerge solo quando entrambi sono stabiliti. Floor permanenti: mionuclei e pattern motori non regrediscono.',pt:'Non comprimere le fasi ignorando la gerarchia. La forza neurale crescerà prima del connettivo — questa asimmetria è la causa principale degli infortuni. La potenza non si allena prima che neurale e muscolare siano maturi. Al rientro dopo stop: il muscolo regge, il tendine no — la differenza nei tempi di recupero tra i due è la causa principale degli infortuni al rientro.',takeaway:'Non tutti gli adattamenti hanno lo stesso timing. Neurale arriva in settimane, connettivo in mesi. RFD (Rate of Force Development &mdash; la velocit&agrave; con cui il muscolo genera forza: non quanto forte, ma quanto in fretta) e readiness neurale si perdono in 1-2 settimane, muscolo e aerobico resistono settimane-mesi. Floor permanenti: mionuclei (Cumming 2024) e pattern motori (Schaal 2004) non regrediscono — ogni cliente allenato in passato ha un vantaggio strutturale reale. Il connettivo è l\'unica eccezione inversa: rigidezza tendinea quasi a riferimento in 4-8 settimane di stop. Questa forbice è la causa principale degli infortuni al rientro.'},'warmup-cooldown':{meccanismo:'+1°C di temperatura muscolare = +2-5% potenza, cinetica O₂ accelerata, viscosità tissutale ridotta, SNC attivato. Il cooldown facilita clearance del lattato e determina la fine della Peak-End Rule.',pt:'Il warm-up accorcia il deficit iniziale della cinetica O₂ — un circuito partito freddo ha i primi 2-3 minuti sistematicamente peggiori. Il cooldown determina come il cliente ricorderà la sessione: chiudi bene.',takeaway:'Il warm-up è preparazione reale: alza la temperatura (+1°C = +2-5% potenza), accelera la cinetica O₂, attiva il SNC. Deve essere progressivo: generale → specifico → attivazione. No stretching statico prima — riduce la forza. Il cooldown è più rituale che fisiologico: non previene i DOMS, non accelera il recupero. Il suo valore reale è psicologico e di transizione.'},'controindicazioni':{meccanismo:'7 condizioni critiche: ipertensione non compensata, diabete in terapia, asma da sforzo, statine (rabdomiolisi), gravidanza, infezione/febbre recente, beta-bloccanti (dissociazione FC-sforzo percepito).',pt:'Il certificato medico non agonistico non filtra queste condizioni. Screening prima della prima sessione. Beta-bloccanti: FC e percezione dello sforzo sono dissociati — non puoi usare la FC come guida al dosaggio.',takeaway:'Non sei un medico, e non devi esserlo. Devi sapere 7 cose: beta-bloccanti → ignora la FC; statine → primo mese piano; diabete → monitora la glicemia; asma → attenzione ai circuiti ad alta intensità; ipertensione → no isometria intensa; gravidanza → protocollo specifico; infezione/febbre → stop.'},'emodinamica':{meccanismo:'Cambio stazione: il distretto precedente mantiene il flusso per 30-60s, il nuovo parte mal perfuso. Con rest da 30s la competizione per la gittata cardiaca è massima. Dopo 20 min arriva il drift cardiovascolare.',pt:'Alternare distretti (upper/lower) non è solo varietà — è gestione del flusso ematico. Stesso distretto consecutivo = clearance locale dimezzata. Il drift negli ultimi round rende i rest meno efficaci: programmalo.',takeaway:'Prima di costruire qualsiasi sequenza: disegna dove va il sangue in ogni stazione. Occlusione, clearance, respiro compromesso, flusso libero — sono 4 stati diversi con conseguenze opposte. L\'upper-lower non è una regola, è una conseguenza del flusso.'},'respirazione':{meccanismo:'Il diaframma ha 2 funzioni: stabilizza la colonna vertebrale aumentando la pressione intra-addominale (IAP) e ventila i polmoni. Il SNC sceglie sempre la stabilizzazione perché il danno strutturale da caduta è catastrofico e irreversibile, mentre la riduzione ventilatoria è gestibile in secondi (Hodges & Gandevia 2001).\n\nLa catena a valle: diaframma sequestrato per IAP → ventilazione sugli accessori → volume tidale ridotto → CO₂ non esalata → buffer bicarbonato non si rigenera → lattato non clearato → H⁺ sale → governor legge come nuova minaccia → più stabilizzazione → loop chiuso.',pt:'Il cedimento alla stazione dopo il plank non è quella stazione a essere troppo dura — è il debito accumulato prima. I miglioramenti rapidi nelle prime 4-8 sessioni non sono adattamento metabolico: è il governor che impara che quella postura è sicura e allenta il sequestro diaframmatico. La sequenza degli esercizi è anche una sequenza di quando il diaframma è libero di ventilare.',takeaway:'In ogni esercizio con il core sotto carico: chi vince, il bracing o la ventilazione? Se vince il bracing, pianifica il recupero respiratorio nella stazione DOPO. La competizione respiratoria non si risolve durante l\'esercizio — si gestisce nella sequenza.'},'governor':{meccanismo:'Il cervello frena la produzione di forza prima che si raggiunga un deficit reale (Tucker 2009, Noakes). Esistono 2 trigger distinti.\n\nTrigger intensità: FC alta, acidosi, temperatura — il freno riduce il reclutamento muscolare del 5-15% prima dell\'esaurimento reale.\n\nTrigger posturale: carico non familiare, posizione instabile — il governor sceglie attivamente la stabilizzazione diaframmatica sulla ventilazione perché il danno da caduta è irreversibile. Il secondo trigger è quello dominante nel sedentario: si attiva anche a bassa intensità, solo per la novità del carico o della posizione.',pt:'I miglioramenti rapidi delle prime 4-6 sessioni sono calibrazione del trigger posturale, non adattamento fisiologico. Non comprimere il dosaggio in questa fase. Lavorare su posture familiari a carico basso non è andare piano — è abbassare la soglia dell\'innesco posturale così il diaframma possa ventilare mentre stabilizza.',takeaway:'Il governor non è un ostacolo da forzare — è un sistema di sicurezza da calibrare gradualmente. Le prime 4-6 sessioni sono apprendimento, non adattamento. Il Sandbox è il contesto in cui avviene la calibrazione del governor nelle prime 4-6 sessioni.'},'connettivo':{meccanismo:'Rigidezza tendinea non cambia prima della settimana 8-12 (Kubo 2010). La forza muscolare cresce in parallelo: il cliente esprime forza che i tendini non tollerano ancora. Finestra di vulnerabilità: settimane 3-12.',pt:'Con carico >20% del peso corporeo la progressione va costruita sui tempi del connettivo, non del muscolo. Un sovrappeso che fa Air Squat ha già un carico significativo sui tendini — BW non è sinonimo di sicuro.',takeaway:'Il connettivo è il tetto della velocità del programma. Pianifica con 12-24 settimane di orizzonte per i carichi target. Quando il cliente si sente pronto, usa quel segnale come indicatore che il connettivo è il bottleneck corrente — non come semaforo verde per aumentare il carico.'},'ipertrofia':{meccanismo:'Tensione meccanica → segnale di costruzione miofibrillare attivo 18-24h. Ma quel segnale richiede un ambiente chimico stabile: l\'acidosi da buffer saturo lo spegne. Il sedentario satura il buffer prima (crossover a ~45% VO₂max, meno carnosina, meno capillari) — la finestra anabolica è fisicamente più corta.\n\nNelle prime ~10 sessioni il danno strutturale è massimo, e la sintesi proteica disponibile va alla riparazione, non all\'accrescimento. L\'aumento di sezione visibile in questa fase è edema.\n\nLa correlazione tra sintesi proteica e crescita reale compare alla sessione ~10 e diventa solida alla ~18 (Damas). I guadagni di forza nelle prime 4-6 settimane sono neurali: il muscolo non è cresciuto, il SNC è diventato più efficiente nel reclutare ciò che c\'era già. GH picca nel sonno profondo — senza recupero quel segnale viene sprecato.',pt:'L\'ipertrofia non è l\'obiettivo delle prime 10 sessioni — è il risultato naturale delle sessioni 10-18+ se le precedenti non hanno accumulato danno eccessivo.\n\nIl PT che spinge carico e densità nelle prime settimane non accelera l\'ipertrofia: sposta le risorse proteiche verso la riparazione e riduce la finestra anabolica.\n\nLa domanda operativa non è "quanto sta crescendo" ma "quante sessioni ha completato senza dolore nei 2 giorni successivi" — quello è il marker che il repeated bout effect si sta stabilendo (il fenomeno per cui ripetizioni dello stesso esercizio producono progressivamente meno danno muscolare: il tessuto impara a gestire quello stress specifico).\n\nSotto 2x/settimana la sintesi proteica non viene mantenuta tra le sessioni. Il divario muscolo/connettivo nelle settimane 3-12 è la finestra infortuni: il muscolo cresce più veloce del tendine.'},'interocezione':{meccanismo:'Afferenze muscolari, chemorecettori CO₂/O₂, FC, temperatura cutanea convergono sull\'insula corticale. Il governor legge questi segnali per stimare il rischio e regolare il drive muscolare. Il sedentario non ha un database di esperienze — quegli stati fisiologici sono sconosciuti, quindi vengono letti come pericolo. La fatica percepita allo stesso %VO₂max è più alta nel sedentario non per sforzo reale ma per assenza di riferimenti. Con esposizioni ripetute sicure il cervello costruisce l\'archivio e discrimina sforzo da emergenza (Tucker 2009).',pt:'Il sedentario percepisce le prime sessioni come molto più faticose di quanto siano. Il Talk Test nelle fasi iniziali è più affidabile di qualsiasi scala numerica. I miglioramenti rapidi nelle prime sessioni non sono adattamento fisiologico: è l\'interocezione che si calibra e il governor che allenta il freno. Non confondere questa calibrazione con fitness reale e non aumentare il carico in quella finestra.'},'tre-muri':{meccanismo:'Cinque segnali fisiologici normali che il sedentario non sa ancora leggere: sudore, fiato corto, FC alta, bruciore muscolare e DOMS. I primi tre arrivano insieme durante la sessione. Il quarto si aggiunge quando l\'intensità supera la soglia glicolitica. Il quinto arriva dopo, nelle ore e giorni successivi. Insieme costruiscono un profilo che il cervello non sa distinguere dall\'emergenza.',pt:'Non rispondere al disagio rimuovendo lo stimolo — lo rinforza. Riconoscere la sensazione senza toglierla è l\'intervento. Ogni volta che salvi il cliente da una sensazione normale, comunichi che era un problema.',takeaway:'I 5 muri diventano segnali familiari solo attraverso l\'esposizione ripetuta in contesto sicuro — non attraverso la spiegazione, non attraverso la rimozione. Il Sandbox è il contesto. Il PT non deve salvare — deve stare.'},
-'sandbox':{meccanismo:'Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. Il governor si calibra, l\'interocezione si sviluppa, i circuiti dopaminergici si costruiscono.',pt:'I vincoli del Sandbox (formati, sequenze, regole) non servono a dirigere il risultato — servono a rendere l\'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.'},'sna':{meccanismo:'Simpatico: mobilizzazione (FC alta, cortisolo, glucosio), inibisce digestione e recupero. Parasimpatico: ripristino (FC bassa, HRV alta &mdash; HRV: Heart Rate Variability, la variabilit&agrave; dell\'intervallo tra i battiti, GH, sintesi proteica). Non sono stati on/off — sono un continuum. Il sedentario cronico con stress elevato, sonno scarso e inattività ha la bilancia cronicamente spostata verso il simpatico.',pt:'Prima di leggere la prestazione, leggi lo stato autonomico. Un cliente con HRV mattutina cronicamente bassa, FC a riposo elevata e sonno disturbato non ha un problema di allenamento — ha un problema di sistema. Aumentare il volume in quello stato non accelera l\'adattamento: lo blocca.',takeaway:'Lo stato autonomico è il contesto in cui avviene ogni adattamento. Il parasimpatico non è "relax" — è il sistema che costruisce. Senza di esso l\'allenamento è solo stress accumulato.'},
+'sandbox':{meccanismo:'Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. Il governor si calibra, l\'interocezione si sviluppa, i circuiti dopaminergici si costruiscono.',pt:'I vincoli del Sandbox (protocolli, sequenze, regole) non servono a dirigere il risultato — servono a rendere l\'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.'},'sna':{meccanismo:'Simpatico: mobilizzazione (FC alta, cortisolo, glucosio), inibisce digestione e recupero. Parasimpatico: ripristino (FC bassa, HRV alta &mdash; HRV: Heart Rate Variability, la variabilit&agrave; dell\'intervallo tra i battiti, GH, sintesi proteica). Non sono stati on/off — sono un continuum. Il sedentario cronico con stress elevato, sonno scarso e inattività ha la bilancia cronicamente spostata verso il simpatico.',pt:'Prima di leggere la prestazione, leggi lo stato autonomico. Un cliente con HRV mattutina cronicamente bassa, FC a riposo elevata e sonno disturbato non ha un problema di allenamento — ha un problema di sistema. Aumentare il volume in quello stato non accelera l\'adattamento: lo blocca.',takeaway:'Lo stato autonomico è il contesto in cui avviene ogni adattamento. Il parasimpatico non è "relax" — è il sistema che costruisce. Senza di esso l\'allenamento è solo stress accumulato.'},
 'motivazione':{meccanismo:'La dopamina agisce sugli stessi recettori della droga: non è una metafora, è lo stesso meccanismo. Il rilascio è anticipatorio — avviene prima della sessione, non come sua conseguenza. È quello che fa alzare dal divano.\n\nCon l\'allenamento cronico il circuito si modifica strutturalmente: più recettori, più capacità di rilascio. Chi si allena da anni e si ferma sente fisicamente la mancanza perché il cervello ha imparato ad aspettarsi quello stimolo e lo cerca. Non è abitudine mentale — è un sistema neurale che cerca il suo input.\n\nIl ciclo: rilascio anticipatorio → esercizio → potenziamento del sistema → più desiderio per la sessione successiva. Non serve disciplina per mantenerlo — serve solo non interromperlo.',pt:'Il sedentario non manca di volontà: manca di un sistema dopaminergico già strutturato dall\'esercizio ripetuto. Il desiderio di allenarsi non si impone con la pressione — si costruisce attraverso l\'esposizione ripetuta. È esattamente ciò che il Sandbox è progettato a fare.',takeaway:'Il desiderio di allenarsi non è un tratto caratteriale stabile — è il risultato di un sistema dopaminergico che si struttura attraverso l\'esposizione ripetuta. Si costruisce, non si impone.'}
 };
 
@@ -1089,9 +1167,9 @@ let activeCell=null;
   if(node.id==='sandbox'){
     const sandboxFormats=[
       {id:'open-floor',name:'OPEN',group:false},
-      {id:'pace',name:'PACE',group:false},
-      {id:'buy',name:'BUY',group:false},
-      {id:'skip',name:'SKIP',group:true}
+      {id:'load',name:'LOAD',group:false},
+      {id:'self',name:'SELF',group:false},
+      {id:'move',name:'MOVE',group:false}
     ];
     sandboxFormats.forEach(fmt=>{
       const sub=document.createElement('div');
@@ -1651,7 +1729,7 @@ function renderCrossover(){
      time:"4-8 settimane",color:"rgba(120,200,150,0.75)",
      efficacia:"ALTA",
      meccanismo:"Principale stimolo per la biogenesi mitocondriale e la capillarizzazione. Pi&ugrave; mitocondri = pi&ugrave; capacit&agrave; di ossidare grassi ad alta intensit&agrave;.",
-     pratica:"Camminata, ciclismo o ellittica 30-60 minuti sotto VT1, 3-5 volte/settimana. In OPEN e SKIP: i 40 minuti continui di sessione sono gi&agrave; questo stimolo &mdash; indipendentemente dall'intensit&agrave; delle singole stazioni."},
+     pratica:"Camminata, ciclismo o ellittica 30-60 minuti sotto VT1, 3-5 volte/settimana. In Open: i circa 40 minuti continui di sessione sono gi&agrave; questo stimolo &mdash; indipendentemente dall'intensit&agrave; delle singole stazioni."},
     {label:"HIIT + riposo adeguato",
      time:"6-10 settimane",color:"rgba(200,150,80,0.70)",
      efficacia:"MEDIA",
@@ -1748,7 +1826,7 @@ function renderCrossover(){
     {sessions:"1-3",label:"Non ancora",col:"rgba(200,120,120,0.55)",
      desc:"Il governor &egrave; non calibrato, il rumore percettivo &egrave; alto. Qualsiasi domanda sulle sensazioni riceve risposte approssimative: tutto sembra faticoso o tutto sembra uguale. Educare ora produce confusione, non apprendimento."},
     {sessions:"4-6",label:"Inizio &mdash; sessione di calibrazione",col:"rgba(200,175,90,0.70)",
-     desc:"Il governor ha gi&agrave; incontrato le intensit&agrave; di OPEN o SKIP. Il rumore percettivo inizia a scendere. Qui il PT introduce la prima domanda: &laquo;senti quando il respiro cambia?&raquo; Non chiede di identificare il crossover &mdash; chiede di notare la transizione."},
+     desc:"Il governor ha gi&agrave; incontrato le intensit&agrave; di Open. Il rumore percettivo inizia a scendere. Qui il PT introduce la prima domanda: &laquo;senti quando il respiro cambia?&raquo; Non chiede di identificare il crossover &mdash; chiede di notare la transizione."},
     {sessions:"7-10",label:"Ancoraggio al respiro",col:"rgba(200,175,90,0.80)",
      desc:"Il cliente pu&ograve; iniziare a collegare il respiro alla sensazione di sforzo. Il PT introduce il talk test come strumento attivo: &laquo;riesci a fare frasi complete? &Egrave; il segnale che sei ancora sui grassi.&raquo; Non usare terminologia metabolica &mdash; usare il respiro come proxy."},
     {sessions:"11+",label:"Lettura autonoma",col:"rgba(120,200,150,0.70)",
@@ -2454,108 +2532,27 @@ function renderDetraining(){
     </div>
   </div>`;
 
-  // ── SVG: SANDBOX PROGRESSIONE ──
-  const _sbSVG = (()=>{
-    const W=860,H=260,PL=100,PR=80,PT=20,PB=30;
-    const barH=26,gap=6,rowGap=18;
-    // 3x/sett: 4 formati — OPEN e SKIP paralleli, poi PACE, BUY
-    const row3a=[
-      {label:'OPEN', wStart:0,  wEnd:12, col:'rgba(200,185,140,0.80)'},
-      {label:'PACE', wStart:12, wEnd:24, col:'rgba(200,185,140,0.70)'},
-      {label:'BUY',  wStart:24, wEnd:36, col:'rgba(200,185,140,0.60)'},
-    ];
-    const row3b=[
-      {label:'SKIP', wStart:0,  wEnd:14, col:'rgba(180,210,200,0.65)'},
-    ];
-    // 1x/sett
-    const row1a=[
-      {label:'OPEN', wStart:0,  wEnd:32, col:'rgba(200,185,140,0.45)'},
-      {label:'PACE', wStart:32, wEnd:56, col:'rgba(200,185,140,0.35)'},
-      {label:'BUY',  wStart:56, wEnd:72, col:'rgba(200,185,140,0.25)'},
-    ];
-    const row1b=[
-      {label:'SKIP', wStart:0,  wEnd:36, col:'rgba(180,210,200,0.40)'},
-    ];
-    const maxW=72;
-    const toX=w=>PL+(w/maxW)*(W-PL-PR);
-
-    const y3a=PT;
-    const y3b=PT+barH+gap;
-    const y1a=y3b+barH+rowGap;
-    const y1b=y1a+barH+gap;
-    const totalH=y1b+barH+PB;
-
-    let svg='';
-
-    // grid lines
-    [0,8,16,24,32,40,48,56,64,72].forEach(w=>{
-      const x=toX(w);
-      svg+=`<line x1="${x.toFixed(0)}" y1="${PT}" x2="${x.toFixed(0)}" y2="${y1b+barH}" stroke="rgba(180,195,210,0.06)" stroke-width="1"/>`;
-      if(w%16===0) svg+=`<text x="${x.toFixed(0)}" y="${totalH-8}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="rgba(200,215,228,0.60)">s${w}</text>`;
-    });
-
-    // row labels
-    svg+=`<text x="${PL-8}" y="${y3a+barH*0.68}" text-anchor="end" font-family="Share Tech Mono,monospace" font-size="9" fill="rgba(195,210,225,0.75)">3x/sett</text>`;
-    svg+=`<text x="${PL-8}" y="${y1a+barH*0.68}" text-anchor="end" font-family="Share Tech Mono,monospace" font-size="9" fill="rgba(195,210,225,0.55)">1x/sett</text>`;
-
-    // 3x bars
-    row3a.forEach(p=>{
-      const x1=toX(p.wStart),x2=toX(p.wEnd);
-      svg+=`<rect x="${x1.toFixed(1)}" y="${y3a}" width="${(x2-x1).toFixed(1)}" height="${barH}" fill="${p.col}" rx="2"/>`;
-      svg+=`<text x="${((x1+x2)/2).toFixed(1)}" y="${y3a+barH*0.68}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="10" font-weight="700" fill="rgba(20,15,10,0.90)">${p.label}</text>`;
-    });
-    row3b.forEach(p=>{
-      const x1=toX(p.wStart),x2=toX(p.wEnd);
-      svg+=`<rect x="${x1.toFixed(1)}" y="${y3b}" width="${(x2-x1).toFixed(1)}" height="${barH}" fill="${p.col}" rx="2"/>`;
-      svg+=`<text x="${((x1+x2)/2).toFixed(1)}" y="${y3b+barH*0.68}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="10" font-weight="700" fill="rgba(20,30,25,0.90)">${p.label}</text>`;
-    });
-    // SKIP label for continuation
-    svg+=`<text x="${toX(14)+6}" y="${y3b+barH*0.68}" font-family="Exo 2,sans-serif" font-size="9" fill="rgba(180,210,200,0.45)">↳ poi OPEN / PACE / BUY</text>`;
-
-    // 1x bars
-    row1a.forEach(p=>{
-      const x1=toX(p.wStart),x2=toX(p.wEnd);
-      svg+=`<rect x="${x1.toFixed(1)}" y="${y1a}" width="${(x2-x1).toFixed(1)}" height="${barH}" fill="${p.col}" rx="2" stroke-dasharray="5 3" stroke="${p.col}" stroke-width="1"/>`;
-      svg+=`<text x="${((x1+x2)/2).toFixed(1)}" y="${y1a+barH*0.68}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="10" font-weight="700" fill="rgba(200,185,140,0.65)">${p.label}</text>`;
-    });
-    row1b.forEach(p=>{
-      const x1=toX(p.wStart),x2=toX(p.wEnd);
-      svg+=`<rect x="${x1.toFixed(1)}" y="${y1b}" width="${(x2-x1).toFixed(1)}" height="${barH}" fill="${p.col}" rx="2" stroke-dasharray="5 3" stroke="${p.col}" stroke-width="1"/>`;
-      svg+=`<text x="${((x1+x2)/2).toFixed(1)}" y="${y1b+barH*0.68}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="10" font-weight="700" fill="rgba(180,210,200,0.60)">${p.label}</text>`;
-    });
-    svg+=`<text x="${toX(36)+6}" y="${y1b+barH*0.68}" font-family="Exo 2,sans-serif" font-size="9" fill="rgba(180,210,200,0.38)">↳ poi OPEN / PACE / BUY</text>`;
-
-    return `<svg viewBox="0 0 ${W} ${totalH}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">${svg}</svg>`;
-  })();
-
+  // ── SANDBOX: I PROTOCOLLI NEL TEMPO ──
   h+=`<div style="max-width:884px;margin:0 auto 52px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);">
     <div style="text-align:center;margin-bottom:6px;">
       <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(200,185,140,0.40);display:block;margin-bottom:8px;">Sandbox</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:38px;font-weight:700;letter-spacing:4px;color:rgba(200,185,140,0.85);text-transform:uppercase;display:block;line-height:1;">I format nel tempo</span>
+      <span style="font-family:'Exo 2',sans-serif;font-size:38px;font-weight:700;letter-spacing:4px;color:rgba(200,185,140,0.85);text-transform:uppercase;display:block;line-height:1;">I protocolli nel tempo</span>
     </div>
     <div style="width:32px;height:1px;background:rgba(200,185,140,0.20);margin:18px auto 24px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;">
-      I criteri di avanzamento tra i format non cambiano — cambiano i tempi. I segnali di prontezza restano gli stessi: il governor che si allenta, il buy che scende, la descrizione della fatica che diventa geografica. Arrivano semplicemente con il doppio del tempo.
+      I criteri dei protocolli si contano in sessioni o in visite, non in settimane. A 1x/settimana non cambiano i criteri — cambia quanto tempo serve per arrivarci.
     </div>
-    <div style="background:#0a0c0e;border-radius:3px;padding:8px 12px;margin-bottom:16px;">${_sbSVG}</div>
     <div style="display:flex;flex-direction:column;gap:6px;">
       ${[
-        {format:'OPEN',t3:'tempi standard',t1:'doppio del tempo',nota:'La calibrazione del governor richiede un minimo di sessioni esposte. A 1x/settimana aspettare che i segnali comportamentali emergano — non affrettare il passaggio.'},
-        {format:'SKIP',t3:'E70OM standard',t1:'E90OM',nota:'Come OPEN, SKIP è formato di ingresso. In contesto di gruppo la frequenza individuale può essere inferiore — compensare con continuità del gruppo.'},
-        {format:'PACE',t3:'tempi standard',t1:'doppio/triplo del tempo',nota:'PACE richiede che il cliente sappia trovare lo steady state — un livello di interocezione che si costruisce in OPEN, non si presuppone.'},
-        {format:'BUY',t3:'tempi standard',t1:'molto più lungo',nota:'BUY introduce la domanda cosciente sulle risorse disponibili. Richiede il vocabolario interocettivo più sviluppato — il criterio più esigente del percorso.'},
+        {id:'open-floor',nome:'OPEN',criterio:'Calibrazione e gate si leggono nelle ultime visite alla stazione.',uno:'Meno visite a settimana: ogni gate arriva più tardi. Non anticiparlo.'},
+        {id:'load',nome:'LOAD',criterio:'Un esercizio è maturo dopo 12 sessioni in ipertrofia.',uno:'12 sessioni = 12 settimane.'},
+        {id:'self',nome:'SELF',criterio:'Ciclo di 10 round, 2 a seduta.',uno:'5 sedute = 5 settimane per un cambio.'},
+        {id:'move',nome:'MOVE',criterio:'Prototipo: criterio di passaggio non ancora definito.',uno:'—'}
       ].map(r=>`
-      <div style="display:grid;grid-template-columns:80px 180px 180px 1fr;gap:12px;align-items:center;padding:10px 14px;background:rgba(0,0,0,0.10);border-left:2px solid rgba(200,185,140,0.25);border-radius:0 2px 2px 0;">
-        <div style="font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:700;color:rgba(200,185,140,0.80);">${r.format}</div>
-        <div>
-          <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,215,228,0.72);text-transform:uppercase;margin-bottom:3px;">3x/sett</div>
-          <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(180,195,210,0.60);">${r.t3}</div>
-        </div>
-        <div>
-          <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.40);text-transform:uppercase;margin-bottom:3px;">1x/sett</div>
-          <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(200,185,140,0.60);">${r.t1}</div>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);line-height:1.60;">${r.nota}</div>
+      <div style="display:grid;grid-template-columns:80px 1fr 1fr;gap:16px;align-items:center;padding:10px 14px;background:rgba(0,0,0,0.10);border-left:2px solid rgba(200,185,140,0.25);border-radius:0 2px 2px 0;">
+        <div>${plink(r.id,r.nome)}</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.6;">${r.criterio}</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;color:rgba(222,208,165,0.90);line-height:1.6;"><span style="font-size:10px;letter-spacing:2px;color:rgba(200,185,140,0.45);margin-right:8px;">1X/SETT</span>${r.uno}</div>
       </div>`).join('')}
     </div>
   </div>`;
@@ -2594,7 +2591,7 @@ function renderDetraining(){
           {n:'1',titolo:'Non misurare il VO₂max',nota:'Non migliorerà in modo documentabile. La metrica giusta è la descrizione della fatica e la FC submassimale nel tempo.'},
           {n:'2',titolo:'Connettivo prima di tutto',nota:'Progressione dei carichi lenta e conservativa. A 55 anni la forbice muscolo/connettivo è il rischio principale del periodo di adattamento.'},
           {n:'3',titolo:'Intensità relativa stabile',nota:'Non scendere con i carichi per "facilitare". L\'intensità è la variabile che mantiene il segnale adattivo a bassa frequenza.'},
-          {n:'4',titolo:'Tempi lunghi senza ansia',nota:'Il criterio di avanzamento a PACE potrebbe richiedere 6–8 mesi invece di 3–4. È fisiologia, non fallimento.'},
+          {n:'4',titolo:'Tempi lunghi senza ansia',nota:'A questa frequenza ogni gate di Open arriva più tardi. È fisiologia, non fallimento.'},
         ].map(r=>`
         <div style="display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid rgba(180,195,210,0.05);">
           <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(120,200,150,0.50);padding-top:1px;">${r.n}</div>
@@ -2609,8 +2606,8 @@ function renderDetraining(){
 
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il percorso Sandbox funziona a 1x/settimana. I criteri di avanzamento non cambiano — cambiano i tempi. Non forzare il passaggio a PACE prima che i segnali comportamentali siano comparsi, indipendentemente da quante settimane sono passate.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se esiste la possibilità di fare anche solo 4–6 settimane iniziali a 2–3x in OPEN, usarla: costruisce la base percettiva che poi si mantiene bene anche a 1x/settimana. Se non è possibile, i tempi si dilatano e il tracciamento del buy diventa lo strumento principale per leggere la progressione.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il percorso Sandbox funziona a 1x/settimana. I criteri di avanzamento non cambiano — cambiano i tempi. Non forzare un gate prima che la stazione regga nelle ultime visite, indipendentemente da quante settimane sono passate.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se esiste la possibilità di fare anche solo 4–6 settimane iniziali a 2–3x in Open, usarla: costruisce la base percettiva che poi si mantiene bene anche a 1x/settimana. Se non è possibile, i tempi si dilatano e la calibrazione e i gate di Open diventano lo strumento principale per leggere la progressione.</div>
   </div>`;
 
   h+='</div>';
@@ -3625,116 +3622,6 @@ function renderSubstrati(){
     +"<span style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:600;color:rgba(210,220,230,0.92);'>Costruire capillarizzazione e mitocondri significa rendere accessibile una riserva che gi&agrave; esiste.</span>"
     +"</div>";
 
-  // ── sandbox recomposizione ──
-  var sandboxComp=[
-    {
-      id:"OPEN",num:"01",color:"rgba(120,200,150,0.75)",
-      forza:"Media &mdash; carico auto-selezionato, tendenza al comfort zone",
-      aerobico:"Alta &mdash; 40 min continui costruiscono base aerobica automaticamente",
-      deficit:"Moderato &mdash; ~250&ndash;350 kcal/sessione (variabile per comportamento)",
-      ipertrofia:"Bassa nelle prime 8&ndash;10 sessioni. Il cliente evita i distretti pi&ugrave; costosi metabolicamente",
-      grassi:"Moderata &mdash; crossover basso, ma volume continuo favorisce il fondo aerobico",
-      pf:"Migliore per costruire base aerobica e capillarizzazione. Profilo comportamentale reale come dato diagnostico.",
-      lim:"Lo stimolo di forza dipende da quanto il cliente si espone ai distretti pi&ugrave; intensi."
-    },
-    {
-      id:"PACE",num:"02",color:"rgba(200,180,120,0.75)",
-      forza:"Media-alta &mdash; 4 stazioni con TUT maggiore (Time Under Tension: tempo totale sotto carico per serie), 30s/30s",
-      aerobico:"Media &mdash; treadmill clearance allena lo SS e sposta il crossover",
-      deficit:"Alto &mdash; ~350&ndash;450 kcal/sessione, pi&ugrave; consistente di OPEN",
-      ipertrofia:"Maggiore di OPEN &mdash; stimolo glicolitico sostenuto + clearance riduce acidosi residua",
-      grassi:"Buona &mdash; la clearance a VT1&minus;1 &egrave; la fase di maggiore ossidazione lipidica della sessione",
-      pf:"Il pi&ugrave; bilanciato per ricomposizione. Costruisce abitudine alla clearance e produce stimolo di forza pi&ugrave; strutturato.",
-      lim:"Richiede interocezione minima per trovare lo steady state. Non adatto nelle prime 4&ndash;6 sessioni."
-    },
-    {
-      id:"BUY",num:"03",color:"rgba(180,140,220,0.75)",
-      forza:"Bassa&ndash;media &mdash; l'obiettivo &egrave; la densit&agrave;, non il carico",
-      aerobico:"Alta per stimolo metabolico, bassa per clearance strutturata",
-      deficit:"Il pi&ugrave; alto &mdash; ~400&ndash;500 kcal/sessione, EPOC prolungato",
-      ipertrofia:"Bassa &mdash; acidosi alta, buffer saturo. L'ambiente chimico non &egrave; ottimale per la costruzione",
-      grassi:"Alta come ossidazione assoluta post-sessione (EPOC), ma in sessione il substrato &egrave; quasi interamente glicogeno",
-      pf:"Massima risposta metabolica acuta. Utile per rompere plateau dopo adattamento a OPEN e PACE.",
-      lim:"Non sostenibile come unico formato. Senza clearance strutturata l'acidosi si accumula sessione dopo sessione."
-    },
-    {
-      id:"SKIP",num:"04",color:"rgba(120,180,220,0.75)",
-      forza:"Media — livello assegnato dal PT garantisce un'intensità minima; il cliente non può scegliere qualcosa di troppo facile",
-      aerobico:"Alta — 40 minuti continui come OPEN, con intensità più costante grazie al livello fisso",
-      deficit:"Moderato &mdash; ~280&ndash;350 kcal/sessione, simile a OPEN ma con meno variabilità verso il basso",
-      ipertrofia:"Simile a OPEN nelle prime sessioni. Lo stimolo dipende dal livello assegnato — un E700M o E900M produce più stimolo di un OPEN auto-selezionato in comfort zone",
-      grassi:"Simile a OPEN — il crossover dipende dall'intensità del livello. Un livello alto sposta il substrato verso i carboidrati",
-      pf:"Profilo comportamentale più controllato di OPEN. Le comfort station usate e il livello assegnato sono dati diagnostici precisi sul punto in cui si trova il cliente.",
-      lim:"Richiede al PT di calibrare bene il livello. Troppo alto nelle prime sessioni satura il buffer prima che il cliente impari a leggere il disagio."
-    }
-  ];
-
-  var compHtml="";
-  sandboxComp.forEach(function(s){
-    compHtml+="<div style='padding:16px 18px;background:rgba(0,0,0,0.18);border-left:3px solid "+s.color+";border-radius:0 2px 2px 0;margin-bottom:12px;'>"
-      +"<div style='display:flex;align-items:center;gap:10px;margin-bottom:14px;'>"
-      +"<span style='font-family:Share Tech Mono,monospace;font-size:11px;color:"+s.color+";'>"+s.num+"</span>"
-      +"<span style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;color:"+s.color+";'>"+s.id+"</span>"
-      +"</div>"
-      +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;'>";
-    var fields=[
-      {k:"Stimolo forza",v:s.forza},
-      {k:"Stimolo aerobico",v:s.aerobico},
-      {k:"Deficit energetico",v:s.deficit},
-      {k:"Potenziale ipertrofia",v:s.ipertrofia},
-      {k:"Ossidazione grassi",v:s.grassi}
-    ];
-    fields.forEach(function(f){
-      compHtml+="<div style='padding:8px 10px;background:rgba(0,0,0,0.15);border-radius:2px;'>"
-        +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(210,225,238,0.82);margin-bottom:4px;'>"+f.k+"</div>"
-        +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.50;'>"+f.v+"</div>"
-        +"</div>";
-    });
-    compHtml+="</div>"
-      +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>"
-      +"<div style='padding:8px 10px;background:rgba(120,200,150,0.05);border-radius:2px;'>"
-      +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(120,200,150,0.72);margin-bottom:4px;'>Punto di forza</div>"
-      +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(210,225,238,0.90);line-height:1.50;'>"+s.pf+"</div>"
-      +"</div>"
-      +"<div style='padding:8px 10px;background:rgba(200,120,120,0.05);border-radius:2px;'>"
-      +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(200,120,120,0.72);margin-bottom:4px;'>Limite</div>"
-      +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(210,225,238,0.90);line-height:1.50;'>"+s.lim+"</div>"
-      +"</div>"
-      +"</div></div>";
-  });
-
-  // ── tempi ──
-  var timeRows=[
-    {formato:"OPEN",freq:"3x/sett",kcal:"~300",sett:"~9&ndash;11",note:"Variabile &mdash; dipende molto dal comportamento spontaneo"},
-    {formato:"SKIP",freq:"3x/sett",kcal:"~280&ndash;350",sett:"~9&ndash;12",note:"Simile a OPEN. Il livello assegnato dal PT garantisce che il cliente non scelga un'intensità troppo bassa — meno variabile verso il minimo"},
-    {formato:"PACE",freq:"3x/sett",kcal:"~400",sett:"~7&ndash;8",note:"Pi&ugrave; consistente &mdash; stimolo meno dipendente dal comportamento"},
-    {formato:"BUY",freq:"2&ndash;3x/sett",kcal:"~450",sett:"~6&ndash;7",note:"Pi&ugrave; alto acutamente ma meno sostenibile"}
-  ];
-
-  var COLS = "70px 90px 100px 110px 1fr";
-  var timeHtml="<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(210,225,238,0.90);line-height:1.70;margin-bottom:14px;'>"
-    +"La colonna <strong style='font-weight:500;color:rgba(225,210,165,0.96);'>Settimane</strong> indica le settimane necessarie per perdere 1 kg di grasso puro, assumendo nessuna compensazione alimentare e 3 sessioni settimanali. È un dato di riferimento per calibrare le aspettative del cliente — non una promessa."
-    +"</div>"
-    +"<div style='background:rgba(0,0,0,0.22);border:1px solid rgba(180,195,210,0.12);border-radius:2px;overflow:hidden;'>"
-    +"<div style='display:grid;grid-template-columns:"+COLS+";border-bottom:1px solid rgba(180,195,210,0.10);'>"
-    +["Formato","Frequenza","kcal/sess","Settimane","Note"].map(function(t){
-      return "<div style='padding:9px 12px;font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(195,210,225,0.80);white-space:nowrap;'>"+t+"</div>";
-    }).join("")+"</div>";
-  timeRows.forEach(function(r,i){
-    var bt=i>0?"border-top:1px solid rgba(180,195,210,0.05);":"";
-    timeHtml+="<div style='display:grid;grid-template-columns:"+COLS+";"+bt+"'>"
-      +"<div style='padding:10px 12px;font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;color:rgba(210,220,230,0.90);'>"+r.formato+"</div>"
-      +"<div style='padding:10px 12px;font-family:Share Tech Mono,monospace;font-size:11px;color:rgba(195,210,225,0.82);'>"+r.freq+"</div>"
-      +"<div style='padding:10px 12px;font-family:Share Tech Mono,monospace;font-size:12px;color:rgba(200,175,90,0.85);'>"+r.kcal+"</div>"
-      +"<div style='padding:10px 12px;font-family:Share Tech Mono,monospace;font-size:12px;color:rgba(120,200,150,0.85);font-weight:700;'>"+r.sett+"</div>"
-      +"<div style='padding:10px 12px;font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(205,218,230,0.90);line-height:1.50;'>"+r.note+"</div>"
-      +"</div>";
-  });
-  timeHtml+="</div>"
-    +"<div style='margin-top:10px;padding:12px 14px;background:rgba(180,195,210,0.03);border-left:2px solid rgba(180,195,210,0.12);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.72);line-height:1.65;'>"
-    +"Stima su 1 kg di grasso (~7.700 kcal). I numeri reali sono tipicamente il 50&ndash;70% di quelli teorici per compensazione alimentare spontanea. Sonno e stress impattano pi&ugrave; di qualsiasi variabile di allenamento."
-    +"</div>";
-
   var h="<div class='substrati-section'>";
 
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
@@ -3747,17 +3634,16 @@ function renderSubstrati(){
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
-    +sec("Ricomposizione nei 4 formati Sandbox","rgba(200,175,90,0.85)","stima &mdash; dipende da esercizi, carichi e comportamento")
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,120,120,0.55);margin-bottom:20px;font-style:italic;'>L&rsquo;azzardo del PT: questi numeri sono costruiti su assunzioni. Se il cliente dorme male, mangia in eccesso o evita i distretti pi&ugrave; intensi, tutte le stime collassano.</div>"
-    +compHtml
-    +"</div>";
-
-  h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
-    +sec("Tempi stimati","rgba(120,200,150,0.85)","settimane per 1 kg di grasso")
-    +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;'>"
-    +"Questi sono i numeri da usare per gestire le aspettative &mdash; non da promettere."
+    +sec("Nei protocolli Sandbox","rgba(200,175,90,0.85)","cosa porta ogni famiglia")
+    +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:18px;'>"
+    +"Il substrato dipende dall&#8217;intensit&agrave;, e l&#8217;intensit&agrave; dipende da cosa si fa. Ogni famiglia di esercizi porta una quota diversa di lavoro aerobico, intensit&agrave; e forza (valori della Sandbox: scelte, non misure). Il fondo aerobico si costruisce con il tempo continuo di sessione, come in "+plink('open-floor','Open')+"."
     +"</div>"
-    +timeHtml
+    +"<div class='sbx-mix'><div class='sbx-mix-h'><span></span><span>Aerobico</span><span>Intensit&agrave;</span><span>Forza</span></div>"
+    +[["Upper","#78cd9b",[0.1,0.3,1.0]],["Lower","#f28030",[0.2,0.5,1.0]],["Buffer","#a68cf2",[0.5,1.0,0.3]],["Cardio Tempo","#58d086",[1.0,0.3,0.0]],["Core","#e8e070",[0.2,0.3,0.6]]].map(function(r){
+      return "<div class='sbx-mix-r'><span style='color:"+r[1]+"'>"+r[0]+"</span>"+r[2].map(function(x){return "<span><i style='width:"+(x*100)+"%;background:"+r[1]+"'></i></span>";}).join("")+"</div>";
+    }).join("")
+    +"</div>"
+    +"<div style='margin-top:14px;font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.70);line-height:1.6;'>Le stime di kcal e tempi di ricomposizione per Open, "+plink('load','Load')+", "+plink('self','Self')+" e "+plink('move','Move')+" non ci sono ancora: vanno costruite sui dati delle sessioni.</div>"
     +"</div>";
 
   h+="</div>";
@@ -4020,12 +3906,12 @@ function renderIpertrofia(){
     </div>
     <div style="width:32px;height:1px;background:rgba(120,180,220,0.20);margin:18px auto 28px;"></div>
     <div style="max-width:884px;margin:0 auto 20px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-      Il Sandbox è un ambiente di calibrazione — la struttura serve a rendere l'esperienza leggibile. L'ipertrofia richiede stimolo progressivo specifico. Non è una rottura con il Sandbox, è un'evoluzione: stessa logica, più intenzione sul carico.
+      Il Sandbox è un ambiente di calibrazione — la struttura serve a rendere l'esperienza leggibile. L'ipertrofia richiede stimolo progressivo specifico. Non è una rottura con il Sandbox, è un'evoluzione: stessa logica, più intenzione sul carico. Nel Sandbox l'ipertrofia entra con ${plink('load','Load')}: le stazioni di forza passano in ipertrofia, il resto rimane Open.
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${[
-        {param:'Carico',sandbox:'Autoregolato, minimo 6 rep',iper:'70-80% 1RM, progressione misurabile',color:'rgba(120,180,220,0.70)'},
-        {param:'Rest',sandbox:'30s fisso (OPEN/SKIP) o libero (PACE)',iper:'60-120s — sufficiente per qualità tecnica',color:'rgba(120,180,220,0.65)'},
+        {param:'Carico',sandbox:'Autoregolato, reps libere',iper:'70-80% 1RM, progressione misurabile',color:'rgba(120,180,220,0.70)'},
+        {param:'Rest',sandbox:'40s fisso (Open)',iper:'60-120s — sufficiente per qualità tecnica',color:'rgba(120,180,220,0.65)'},
         {param:'Volume',sandbox:'Reps libere, densità variabile',iper:'Serie definite, TUT consapevole',color:'rgba(120,180,220,0.60)'},
         {param:'Frequenza',sandbox:'Minimo — qualsiasi stimolo è utile',iper:'≥ 2× settimana per distretto — sotto questa soglia la sintesi non si mantiene',color:'rgba(120,180,220,0.55)'},
         {param:'Selezione esercizi',sandbox:'Movimento pattern generali',iper:'Esercizi a tensione costante, range completo, distretto prioritario',color:'rgba(120,180,220,0.50)'},
@@ -4740,7 +4626,7 @@ function renderSteadyState(){
     +"Lo steady state &egrave; la condizione in cui VO&#8322;, frequenza cardiaca e lattato ematico smettono di salire e si stabilizzano. Non &egrave; immediato. Il VO&#8322; sale con una curva esponenziale. Il parametro che la descrive &egrave; il tempo di risposta aerobica (TRA) &mdash; il tempo necessario affinch&eacute; il sistema aerobico raggiunga il 63% della sua capacit&agrave; massima a quell'intensit&agrave;. A 4 TRA si &egrave; al 98%: quello &egrave; il vero stato stazionario.<br><br>"
     +"TRA nel sedentario: <span style='color:rgba(200,120,120,0.85);font-weight:500;'>40&ndash;55 secondi</span> &rarr; 4 TRA = <span style='color:rgba(200,120,120,0.85);font-weight:500;'>160&ndash;220 secondi</span>.<br>"
     +"TRA nell'allenato: <span style='color:rgba(120,200,150,0.85);font-weight:500;'>18&ndash;25 secondi</span> &rarr; 4 TRA = <span style='color:rgba(120,200,150,0.85);font-weight:500;'>70&ndash;100 secondi</span>.<br><br>"
-    +"Nelle prime sessioni di PACE, i primi 2&ndash;3 minuti sul treadmill non clearano quasi nulla &mdash; il sistema sta ancora accelerando verso l'equilibrio."
+    +"Nel sedentario, i primi 2&ndash;3 minuti di cardio a intensit&agrave; costante non clearano quasi nulla &mdash; il sistema sta ancora accelerando verso l'equilibrio."
     +"</div>";
 
   // ── GRAFICO CINETICA ──
@@ -4796,7 +4682,7 @@ function renderSteadyState(){
     +"</div>"
     +pseudoHtml
     +"<div style='margin-top:12px;padding:14px 18px;background:rgba(200,120,120,0.05);border-left:2px solid rgba(200,120,120,0.25);border-radius:0 2px 2px 0;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.70;'>La fase di clearance di PACE diventa un'altra fase di accumulo. Il cliente torna al circuito con pi&ugrave; lattato di prima, non di meno.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.70;'>Il cardio pensato come recupero diventa un'altra fase di accumulo. Il cliente torna alle stazioni con pi&ugrave; lattato di prima, non di meno.</div>"
     +"</div>"
     +"</div>";
 
@@ -4804,7 +4690,7 @@ function renderSteadyState(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("La risposta aerobica migliora prima del fitness","rgba(120,200,150,0.85)","progressione")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:28px;'>"
-    +"Il dato pi&ugrave; utile per programmare PACE viene da Phillips et al. (1995): Il TRA migliora in giorni, non in settimane. VO&#8322;max non era ancora cambiato al giorno 9 &mdash; ma il sistema gi&agrave; consegnava ossigeno ai muscoli il 15% pi&ugrave; velocemente."
+    +"Il dato pi&ugrave; utile per programmare il lavoro aerobico viene da Phillips et al. (1995): Il TRA migliora in giorni, non in settimane. VO&#8322;max non era ancora cambiato al giorno 9 &mdash; ma il sistema gi&agrave; consegnava ossigeno ai muscoli il 15% pi&ugrave; velocemente."
     +"</div>"
     +"<div style='background:rgba(0,0,0,0.22);border:1px solid rgba(180,195,210,0.12);border-radius:3px;overflow:hidden;margin-bottom:16px;'>"
     +"<div style='display:grid;grid-template-columns:120px 1fr 1fr;border-bottom:1px solid rgba(180,195,210,0.08);'>"
@@ -4827,15 +4713,15 @@ function renderSteadyState(){
   h+="</div>";
   h+="<div style='margin-bottom:2px;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Zone di intensit&agrave; come origine</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Le zone non sono percentuali di FC arbitrarie, sono la mappatura operativa delle soglie fisiologiche reali: sotto VT1 il sistema &egrave; in equilibrio (steady state raggiungibile), tra VT1 e VT2 il lattato accumula ma &egrave; gestibile, sopra VT2 l&#8217;accumulo &egrave; incontrollabile. Il pacing in PACE significa stare consapevolmente sotto VT1 durante il treadmill &mdash; non per scelta estetica ma perch&eacute; sopra quella soglia non si cleara, si accumula ancora.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Le zone non sono percentuali di FC arbitrarie, sono la mappatura operativa delle soglie fisiologiche reali: sotto VT1 il sistema &egrave; in equilibrio (steady state raggiungibile), tra VT1 e VT2 il lattato accumula ma &egrave; gestibile, sopra VT2 l&#8217;accumulo &egrave; incontrollabile. Fare pacing per recuperare significa stare consapevolmente sotto VT1 &mdash; non per scelta estetica ma perch&eacute; sopra quella soglia non si cleara, si accumula ancora.</div>";
   h+="</div>";
   h+="<div style='margin-bottom:2px;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Talk test come proxy</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>VT1 non si misura in campo, ma si sente: &egrave; il punto dove il respiro frammenta le frasi. &Egrave; un segnale afferente reale, non una convenzione. In PACE il PT lo usa internamente per calibrare; il cliente impara a usarlo senza saperlo &mdash; &#8220;riesci a parlarmi?&#8221; &egrave; interocezione guidata, non test formale.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>VT1 non si misura in campo, ma si sente: &egrave; il punto dove il respiro frammenta le frasi. &Egrave; un segnale afferente reale, non una convenzione. In sessione il PT lo usa internamente per calibrare; il cliente impara a usarlo senza saperlo &mdash; &#8220;riesci a parlarmi?&#8221; &egrave; interocezione guidata, non test formale.</div>";
   h+="</div>";
   h+="<div style='margin-bottom:0;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Interocezione come prerequisito</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Il pacing richiede di leggere l&#8217;intensit&agrave; corrente e proiettarla nel tempo rimanente. Questo non &egrave; possibile senza un database interocettivo minimo. Ecco perch&eacute; PACE presuppone OPEN: non per questioni di forza o aerobica, ma perch&eacute; il cliente deve aver gi&agrave; incontrato quegli stati abbastanza volte da riconoscerli senza panico.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Il pacing richiede di leggere l&#8217;intensit&agrave; corrente e proiettarla nel tempo rimanente. Questo non &egrave; possibile senza un database interocettivo minimo. Ecco perch&eacute; il pacing viene dopo l&#8217;esposizione di "+plink('open-floor','Open')+": non per questioni di forza o aerobica, ma perch&eacute; il cliente deve aver gi&agrave; incontrato quegli stati abbastanza volte da riconoscerli senza panico. Sulla "+plink('open-floor','mappa dei protocolli')+" &egrave; il passaggio a &#8220;riconosce le sensazioni e si regola&#8221;.</div>";
   h+="</div>";
   h+="</div>";
   h+="</div>";
@@ -5500,188 +5386,154 @@ function switchSandbox(id){
   if(el) el.style.display='block';
   const btn=document.getElementById('snav-'+id);
   if(btn){ btn.style.color='rgba(215,200,165,0.92)'; btn.style.background='rgba(200,185,140,0.06)'; }
-  if(id==='skip') initSkipMatrix();
 }
 
-// ── SKIP MATRIX CHART — called when sfmt-skip becomes visible ──────────────
-var _skipMatrixChart = null;
-function initSkipMatrix(){
-  if(_skipMatrixChart) return; // already inited
-  var canvas = document.getElementById('skipMatrix');
-  if(!canvas || !window.Chart) { setTimeout(initSkipMatrix, 200); return; }
-  var combos = window._skipMatrixCombos;
-  var cats   = window._skipMatrixCats;
-  if(!combos || !cats) return;
-
-  var bgPlugin={id:'skipBg',beforeDraw:function(chart){
-    var ca=chart.chartArea,c=chart.ctx;
-    c.save();
-    var g=c.createLinearGradient(ca.left,ca.bottom,ca.right,ca.top);
-    g.addColorStop(0,   'rgba(88,148,100,0.07)');
-    g.addColorStop(0.32,'rgba(190,145,55,0.055)');
-    g.addColorStop(0.63,'rgba(200,110,55,0.055)');
-    g.addColorStop(1,   'rgba(200,70,70,0.09)');
-    c.fillStyle=g; c.fillRect(ca.left,ca.top,ca.right-ca.left,ca.bottom-ca.top);
-    c.restore();
-  }};
-
-  var lblPlugin={id:'skipLbl',afterDatasetsDraw:function(chart){
-    var c=chart.ctx, meta=chart.getDatasetMeta(0);
-    c.save();
-    combos.forEach(function(combo,i){
-      var pt=meta.data[i]; if(!pt) return;
-      var cc=cats[combo.cat];
-      c.textAlign='center';
-      c.font="600 16px 'Exo 2',sans-serif";
-      c.fillStyle=cc.label; c.globalAlpha=0.82;
-      c.fillText(combo.seq, pt.x, pt.y-14);
-    });
-    c.restore();
-  }};
-
-  _skipMatrixChart = new Chart(canvas.getContext('2d'),{
-    type:'scatter',
-    data:{datasets:[{
-      data: combos.map(function(c){return{x:c.x,y:c.y};}),
-      pointBackgroundColor: combos.map(function(c){return cats[c.cat].dot;}),
-      pointBorderColor:     combos.map(function(c){return cats[c.cat].border;}),
-      pointBorderWidth:1, pointRadius:3, pointHoverRadius:6,
-    }]},
-    options:{
-      responsive:true, maintainAspectRatio:false, animation:{duration:400},
-      plugins:{
-        legend:{display:false},
-        tooltip:{enabled:false, external:function(ctx2){
-          if(!ctx2.tooltip.dataPoints) return;
-          var idx   = ctx2.tooltip.dataPoints[0].dataIndex;
-          var combo = combos[idx];
-          var cc    = cats[combo.cat];
-          var tn=document.getElementById('skipMxName');
-          var tw=document.getElementById('skipMxWin');
-          var tc=document.getElementById('skipMxCat');
-          var tr=document.getElementById('skipMxRec');
-          var tl=document.getElementById('skipMxLoad');
-          var tip=document.getElementById('skipMatrixTip');
-          var to=document.getElementById('skipMxOrder');
-          if(!tn) return;
-          tn.textContent = combo.seq;
-          tn.style.color = cc.label;
-          tw.textContent = combo.win;
-          tw.style.color = cc.label.replace('1)','0.60)');
-          tc.textContent = combo.cat;
-          tc.style.color = cc.label.replace('1)','0.45)');
-          tr.textContent = combo.rec;
-          tr.style.color = 'rgba(200,212,222,0.72)';
-          tl.textContent = 'indice ' + combo.norm;
-          tl.style.color = cc.label.replace('1)','0.40)');
-          if(to){ to.textContent = combo.order; to.style.display='block'; to.style.color=cc.label.replace('1)','0.38)'); }
-          if(tip) tip.style.borderColor = cc.label.replace('1)','0.22)');
-        }}
-      },
-      scales:{
-        x:{
-          min:0.5, max:11,
-          border:{display:false},
-          grid:{color:'rgba(180,195,210,0.05)'},
-          ticks:{display:false},
-          title:{display:true,text:'← meno carico · più carico →',
-            color:'rgba(180,195,210,0.15)',
-            font:{family:"'Exo 2',sans-serif",size:8,weight:'400'}}
-        },
-        y:{
-          min:5, max:14,
-          border:{display:false},
-          grid:{color:'rgba(180,195,210,0.05)'},
-          ticks:{display:false},
-          title:{display:true,text:'← meno giri · più giri →',
-            color:'rgba(180,195,210,0.15)',
-            font:{family:"'Exo 2',sans-serif",size:8,weight:'400'}}
-        }
-      }
-    },
-    plugins:[bgPlugin, lblPlugin]
-  });
+// ── PROTOCOLLI — apertura diretta da qualsiasi pagina ─────────────────────────
+// openProtocol('load') apre il Sandbox sulla scheda del protocollo.
+function openProtocol(id){
+  const sub=document.querySelector(`.sandbox-sub[data-fmt="${id}"]`);
+  const cell=document.querySelector('.node-cell[data-id="sandbox"]');
+  if(sub&&cell) openSandboxFmt(id,sub,cell);
 }
+// Link a un protocollo, da usare dentro le stringhe dei render
+function plink(id,label){
+  return `<span class="sbx-plink" onclick="openProtocol('${id}')">${label}</span>`;
+}
+
+// ── SANDBOX — i protocolli ────────────────────────────────────────────────────
+// Fonte: app Sandbox, branch "ristrutturazione" (index.html, load.html, self.html, move.html).
+// I colori dei protocolli sono quelli della mappa dell'app: scelte, non misure.
+const SBX_COL={open:'#d4a84a',load:'#78a5e1',self:'#e08a6a',move:'#78cd9b',lift:'#c88ad8',grid:'#8a96a2'};
+const SBX_FAM={
+  Upper:'#78cd9b', Lower:'#f28030', Buffer:'#a68cf2', Core:'#e8e070', Cardio:'#58d086'
+};
 
 function renderSandbox(){
+  const C=SBX_COL, F=SBX_FAM;
+  const fam=(n,c)=>`<span class="sbx-fam" style="--c:${c}">${n}</span>`;
+  const step=(n,c,l)=>`<span class="sbx-step" style="--c:${c}">${n}<b>${l}</b></span>`;
+  const sec=t=>`<div class="sbx-sec">${t}</div>`;
 
-  let intro = `
+  // ── MAPPA: difficoltà × autonomia (come nella home dell'app) ──
+  const cell=(col,row,ps)=>`<div class="sbx-mk" style="left:${col*25}%;top:${row*20}%">`+
+    ps.map(p=>p==='lift'
+      ? `<span class="sbx-mp off" style="--c:${C.lift}">Lift</span>`
+      : `<span class="sbx-mp" style="--c:${C[p]}" onclick="openProtocol('${p==='open'?'open-floor':p}')">${p[0].toUpperCase()+p.slice(1)}</span>`
+    ).join('')+`</div>`;
+  const mappa=`
+  <div class="sbx-map-wrap">
+    <div class="sbx-map-ytitle">Difficoltà ↑</div>
+    <div class="sbx-map">
+      ${[25,50,75].map(x=>`<div class="sbx-lv" style="left:${x}%"></div>`).join('')}
+      ${[20,40,60,80].map(y=>`<div class="sbx-lh" style="top:${y}%"></div>`).join('')}
+      ${cell(0,0,['lift'])}${cell(1,0,['lift'])}
+      ${cell(0,1,['lift'])}${cell(1,1,['lift','load'])}${cell(2,1,['load'])}
+      ${cell(1,2,['load','open'])}${cell(2,2,['load','open','self'])}${cell(3,2,['self'])}
+      ${cell(0,3,['move'])}${cell(1,3,['move','open'])}${cell(2,3,['open','self'])}${cell(3,3,['self'])}
+      ${cell(0,4,['move'])}${cell(1,4,['move'])}
+      <div class="sbx-ey" style="top:20%">3/week</div>
+      <div class="sbx-ey" style="top:40%">2/week</div>
+      <div class="sbx-ey" style="top:60%">Basi: aerobica, mobilità, schemi di movimento</div>
+      <div class="sbx-ey" style="top:80%">SRT</div>
+    </div>
+    <div class="sbx-map-x">
+      <div style="left:25%">Ricorda da solo gli esercizi, nel dettaglio</div>
+      <div style="left:50%">Riconosce le sensazioni e si regola: muscolare, cardio, intensità</div>
+      <div style="left:75%">Prova, scopre, propone: parla la lingua del trainer</div>
+    </div>
+    <div class="sbx-map-xtitle">Autonomia →</div>
+  </div>`;
+
+  const card=(p,id,nome,riga)=>`<div class="sbx-card" style="--c:${C[p]}" onclick="openProtocol('${id}')"><b>${nome}</b><span>${riga}</span></div>`;
+
+  let intro=`
 <div style="max-width:884px;margin:0 auto 64px;position:relative;">
 
-  <!-- CITAZIONE -->
   <div style="padding:48px 56px;background:linear-gradient(180deg,rgba(200,185,140,0.04) 0%,transparent 100%);text-align:center;border-top:1px solid rgba(200,185,140,0.18);border-bottom:1px solid rgba(200,185,140,0.10);">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:rgba(200,185,140,0.40);margin-bottom:28px;">premessa</div>
     <p style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;line-height:1.95;color:rgba(225,232,240,0.85);letter-spacing:0.2px;margin:0 auto;max-width:720px;">Il sandbox dei bambini non ha istruzioni perché non ne ha bisogno: i limiti dello spazio proteggono senza dirigere, la sabbia assorbe ogni errore senza conseguenze, e il bambino impara a costruire nell&#8217;unico modo in cui si può imparare davvero&#160;&#8212;&#160;esplorando da solo le conseguenze delle proprie scelte assieme agli altri.</p>
     <div style="width:32px;height:1px;background:rgba(200,185,140,0.30);margin:32px auto 0;"></div>
   </div>
 
-  <!-- MECCANISMO -->
   <div style="padding:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;">
     <div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.62);margin-bottom:14px;">il meccanismo</div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. Il governor si calibra, l'interocezione si sviluppa, i circuiti dopaminergici si costruiscono.</div>
+      <div class="sbx-sec" style="border:none;margin-bottom:14px;padding:0;">il meccanismo</div>
+      <div class="sbx-txt">Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. ${nlink('governor','Il governor')} si calibra, l'${nlink('interocezione','interocezione')} si sviluppa, i ${nlink('motivazione','circuiti dopaminergici')} si costruiscono.</div>
     </div>
     <div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.62);margin-bottom:14px;">per il PT</div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">I vincoli del Sandbox — formati, sequenze, regole — non servono a dirigere il risultato. Servono a rendere l'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.</div>
+      <div class="sbx-sec" style="border:none;margin-bottom:14px;padding:0;">per il PT</div>
+      <div class="sbx-txt">I vincoli del Sandbox — protocolli, sequenze, regole — non servono a dirigere il risultato. Servono a rendere l'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.</div>
     </div>
   </div>
 
-  <!-- MAPPA FORMATI -->
   <div style="margin-top:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.62);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(200,185,140,0.08);">i 4 formati</div>
+    ${sec('la mappa dei protocolli')}
+    <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona: quanto è difficile e quanta autonomia chiede al cliente. Il cliente si sposta sulla mappa — non c'è un ordine fisso. Clicca un nome per aprirlo.</div>
+    ${mappa}
+  </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(200,185,140,0.06);border:1px solid rgba(200,185,140,0.06);">
-
-      <div style="background:#0a0908;padding:20px 24px;">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
-          <span style="font-family:'Exo 2',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(215,200,165,0.90);">OPEN</span>
-          <span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,185,140,0.30);text-transform:uppercase;">personal</span>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;margin-bottom:10px;">Il cliente sceglie cosa fare, quante reps e in che sequenza. Formato di ingresso — il sedentario impara a leggere se stesso senza istruzioni.</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;">autoregola → esercizio · reps · sequenza</div>
-      </div>
-
-      <div style="background:#0a0908;padding:20px 24px;">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
-          <span style="font-family:'Exo 2',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(215,200,165,0.90);">PACE</span>
-          <span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,185,140,0.30);text-transform:uppercase;">personal</span>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;margin-bottom:10px;">Timer fisso 30s/30s, treadmill come uscita autonoma. Il cliente impara a trovare e mantenere lo steady state — primo formato che produce shift metabolico sistematico.</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;">autoregola → sequenza · intensità · quando uscire</div>
-      </div>
-
-      <div style="background:#0a0908;padding:20px 24px;border-top:1px solid rgba(200,185,140,0.06);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
-          <span style="font-family:'Exo 2',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(215,200,165,0.90);">BUY</span>
-          <span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,185,140,0.30);text-transform:uppercase;">personal</span>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;margin-bottom:10px;">Circuito fisso, rest comprato con 30s di inchworm = 120s di recupero. Il cliente decide quando pagare. Il numero di buy è la metrica diagnostica della sessione.</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;">autoregola → quando comprare il recupero</div>
-      </div>
-
-      <div style="background:#0a0908;padding:20px 24px;border-top:1px solid rgba(200,185,140,0.06);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
-          <span style="font-family:'Exo 2',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(215,200,165,0.90);">SKIP</span>
-          <span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,185,140,0.30);text-transform:uppercase;">personal</span><span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(120,180,220,0.60);text-transform:uppercase;border:1px solid rgba(120,180,220,0.20);border-radius:2px;padding:1px 5px;margin-left:6px;">gruppo</span>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;margin-bottom:10px;">E50OM · E70OM · E90OM — formato scelto dal PT, max 4 persone, sequenza unica. Livello assegnato dal PT. Il cliente sceglie quante reps spingere e quando uscire in comfort station. L'unico formato pensato anche per il gruppo, ma pienamente valido su personal.</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;">autoregola → intensità · quando uscire</div>
-      </div>
-
+  <div style="margin-top:40px;">
+    ${sec('i protocolli')}
+    <div class="sbx-cards">
+      ${card('open','open-floor','OPEN','5 stazioni, ordine libero, progressione per livelli')}
+      ${card('load','load','LOAD','Open + ipertrofia su Upper e Lower')}
+      ${card('self','self','SELF','il cliente costruisce il round: il posto decide le serie')}
+      ${card('move','move','MOVE','blocchi da 2 esercizi: 50 movimenti, poi cardio')}
+    </div>
+    <div class="sbx-altri">
+      <div><b style="color:${C.lift}">LIFT</b> in arrivo — non esiste ancora.</div>
+      <div><b style="color:${C.grid}">GRID</b> fuori dal Sandbox: scheda libera scritta dal PT, singolo o gruppo fino a 5.</div>
+      <div><b style="color:${C.grid}">SKIP GRUPPO</b> tolto: va rifatto da capo.</div>
     </div>
   </div>
 
-  <!-- VINCOLO -->
   <div style="margin-top:32px;padding:18px 24px;border-left:3px solid rgba(200,185,140,0.30);background:rgba(200,185,140,0.02);">
-    <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(200,185,140,0.40);text-transform:uppercase;margin-bottom:10px;">NB</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">I formati sostituiscono per intero l'allenamento. Non ci sono compromessi o eccezioni — non c'è il "vabbè ma prima un po' di hip-thrust ci può stare". Comportamenti del genere ufficializzerebbero la mancata comprensione di tutto il percorso.</div>
+    <div class="sbx-sec" style="border:none;margin-bottom:10px;padding:0;">NB</div>
+    <div class="sbx-txt">I protocolli sostituiscono per intero l'allenamento. Non ci sono compromessi o eccezioni — non c'è il "vabbè ma prima un po' di hip-thrust ci può stare". Comportamenti del genere ufficializzerebbero la mancata comprensione di tutto il percorso. Le ${nlink('controindicazioni','red flags')} valgono in tutti i protocolli.</div>
   </div>
 
-</div>`
+</div>`;
 
-  const sData={formats:[
-    {id:'open-floor',num:'01',name:'OPEN',tag:'ordine libero', rules:'40s rest fisso | min 5 rep | ordine libero | ~40 min', autoregulation:'Il cliente sceglie COSA fare e in che SEQUENZA', explanation:'Cinque stazioni, ordine libero, rest fisso 40s, range di reps definito dal PT, ~40 minuti continui. Il PT sceglie esercizi e carichi. Il cliente sceglie sequenza e reps ad ogni visita, mai lo stesso esercizio consecutivamente.<br><br><span style="letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;">STRUTTURA</span><br>40 minuti continui costruiscono base aerobica indipendentemente da come il cliente distribuisce le visite. Sopra a questo fondo aerobico continuo si sovrappongono spike glicolitiche ogni volta che il cliente visita Buffer o esercizi ad alto costo metabolico con frequenza sufficiente. La proporzione fondo aerobico/spike HIIT non è prescritta — emerge dal comportamento spontaneo del cliente ed è il primo dato diagnostico della sessione.<br><br><span style="letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;">SUL SEDENTARIO</span><br>Calibrazione del governor attraverso esposizione sicura ripetuta. FC a 130, affanno, gambe pesanti vengono registrate come sforzo normale anziché come pericolo. Contemporaneamente OPEN raccoglie il profilo comportamentale reale: frequenza di visita per distretto, direzione delle reps nel tempo, . Nessun questionario iniziale produce questi dati.<br><br><span style="letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;">LIMITI</span><br>Lo stimolo metabolico per distretto dipende dalla distribuzione spontanea, che quasi sempre sottostima i distretti ad alto costo metabolico. Il PT compensa con i carichi ma non con la frequenza di visita. OPEN non insegna il pacing e non introduce densità progressiva.<br><br><span style="letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;">UTILIZZO</span><br><b style="color:rgba(205,215,225,0.78);">Sedentario assoluto</b> — Formato di ingresso. Costruisce simultaneamente base aerobica, prima base di forza, calibrazione del governor e profilo comportamentale.<br><b style="color:rgba(205,215,225,0.78);">Meno sedentario</b> — Meno informativo perché il governor è già calibrato. Utile come reset dopo pausa lunga o scarico attivo.<br><b style="color:rgba(205,215,225,0.78);">Dimagrimento</b> — Produce dispendio reale ma non ottimale: il cliente evita spontaneamente i distretti ad alto costo metabolico. Valido come fase iniziale.<br><b style="color:rgba(205,215,225,0.78);">Fitness generale</b> — Costruisce vocabolario motorio, familiarità con lo sforzo e prima base di forza. Senza densità progressiva il cliente rimane nel territorio del comfort nel lungo periodo.<br><br><div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid rgba(200,185,140,0.06);"></div>',     noteOperative:[
+  // ── I PROTOCOLLI ──
+  const P=[
+  {
+    id:'open-floor', c:C.open, num:'01', name:'OPEN', tag:'progressione individuale',
+    sceglie:'Il cliente sceglie l’ordine delle stazioni e quante reps fare.',
+    regole:['5 stazioni','40" rest fisso','ordine libero','reps libere','~40 min'],
+    stazioni:[
+      {n:'Upper',c:F.Upper,es:'Rack Push Up, TRX Row, Easy Australian, Knee Push Up…'},
+      {n:'Lower',c:F.Lower,es:'Goblet Squat, Lunges, Surrenders, Ball Shot…'},
+      {n:'Buffer',c:F.Buffer,es:'Up&Down, Skill Climber, Slam…'},
+      {n:'Core',c:F.Core,es:'Knee Plank, Deadbug, Rollout, Plank, Jack Knife…'},
+      {n:'Focus',c:'rgba(215,200,165,0.9)',es:'la quinta stazione: Cardio Tempo, oppure il doppio di una famiglia'}
+    ],
+    passi:[
+      `<b>Scegli il focus.</b> È la quinta stazione: Cardio Tempo, oppure una seconda stazione di Upper, Lower, Core o Buffer.`,
+      `<b>Calibrazione.</b> Ogni famiglia deve arrivare al suo target in modo stabile: Upper, Lower, Core 8–12 rep · Buffer 6–8 rep · Cardio Tempo ≥ 1'30" continui. In questa fase il cambio esercizio è libero.`,
+      `<b>Progressione.</b> Le stazioni salgono di livello (L1 → L2 → L3) in un ordine fisso, diverso per ogni focus. Si sale solo se il gate è superato.`,
+      `<b>Fine progressione.</b> Si valuta il cambio di protocollo.`
+    ],
+    extra:`${sec('il focus e l’ordine di progressione')}
+      <div class="sbx-focus">
+        ${[
+          ['Cardio Tempo','Il sistema aerobico non regge ancora il lavoro. Di solito prepara il terreno.',[['Upper',2],['Core',2],['Buffer',2],['Lower',2],['Cardio',2],['Core',3],['Buffer',3],['Lower',3],['Cardio',3]]],
+          ['Secondo Lower','Il distretto più grande e più lento da adattare. Partire qui evita di tornare indietro.',[['Core',2],['Upper',2],['Buffer',2],['Lower A',2],['Lower B',2],['Core',3],['Lower A',3],['Lower B',3]]],
+          ['Secondo Core','Se le forze non passano bene tra sopra e sotto, ogni composto perde resa.',[['Core A',2],['Upper',2],['Core B',2],['Buffer',2],['Lower',2],['Upper',3],['Lower',3],['Core A',3],['Core B',3]]],
+          ['Secondo Upper','Meno variabili da gestire: primi risultati visibili più rapidi.',[['Upper A',2],['Upper B',2],['Core',2],['Buffer',2],['Lower',2],['Core',3],['Lower',3],['Upper A',3],['Upper B',3]]],
+          ['Secondo Buffer','La scelta più impegnativa. Difficilmente di partenza.',[['Upper',2],['Core',2],['Buffer A',2],['Lower',2],['Buffer B',2],['Upper',3],['Buffer A',3],['Lower',3],['Buffer B',3]]]
+        ].map(([n,nota,seq])=>`<div class="sbx-frow">
+          <div class="sbx-fname">${n}<span>${nota}</span></div>
+          <div class="sbx-fseq">${seq.map(([f,l])=>step(f,F[f.split(' ')[0]],'L'+l)).join('<i>›</i>')}</div>
+        </div>`).join('')}
+      </div>
+      <div class="sbx-txt sbx-small">Gate = la condizione per salire. Esempi: Upper regge grip, scapole e ROM nelle ultime visite · Core non va in apnea (${nlink('respirazione','competizione respiratoria')}) · Buffer tiene il ritmo tra respiro e gesto (${nlink('buffer','buffer capacity')}).</div>`,
+    guarda:[
+      'Le reps minime non si dicono al cliente: il numero serve al PT.',
+      'Un target è calibrato quando è stabile, non quando è riuscito una volta.',
+      'Il gate si legge nelle ultime visite alla stazione, non nella sessione migliore.'
+    ],
+    link:['governor','interocezione','guadagni-neurali','densita','base-aerobica','respirazione','tre-muri'],
+    note:[
        {title:'Le reps minime non sono un obiettivo',text:'Il numero minimo indicato per ogni stazione è un riferimento orientativo — non va ricordato al cliente, può anche non saperlo, anzi meglio se non lo sa. Il cliente si sente stanco sulla base della percentuale di completamento percepita: nelle reps, nelle serie, nell\'ora intera. L\'unica cosa che deve imparare è sentirsi — e sulla base di come si sente prendere decisioni. \"Io sono qui, prova e dimmi come va. L\'esplorazione è l\'obiettivo. Il numero è un riferimento che servirà più avanti — per ora non ci pensare.\"'},
       {title:'Il cliente che fa il minimo: tre letture possibili',text:'<b style="color:rgba(200,160,100,0.85);">1. Fatica o carico</b> — il corpo non permette di più. Nessun intervento necessario.<br><b style="color:rgba(200,160,100,0.85);">2. Strategia</b> — il cliente gestisce le energie consciamente. È normale, soprattutto nelle prime volte. Nessun intervento necessario.<br><b style="color:rgba(200,160,100,0.85);">3. Blocco esplorativo</b> — il cliente non aderisce all\'approccio per paura (di cosa, è tutto da scoprire). Questo è l\'unico caso che richiede intervento del PT.',highlight:true},
       {title:'Reps basse: il tranello del miglioramento precoce',text:'Lavorare con il sedentario a reps minime o quasi provoca un adattamento controproducente: reps basse migliorano la forza neurale ma non gli adattamenti connettivali. Esiste la reale possibilità di cadere in un tranello — la forza prodotta crea una sensazione di miglioramento nel cliente che può trascinare il PT a sovrastimare la situazione e prendere decisioni affrettate: aprire anticipatamente la porta ad attività di forza, pliometria, componenti esplosive, ROM con angoli nuovi e impegnativi. Ricordarsi che nella Sandbox, soprattutto in OPEN, si gioca — non si costruisce. Finché il cliente avrà il freno a mano tirato non si esce dalla Sandbox.'},
@@ -5689,326 +5541,158 @@ function renderSandbox(){
       {title:'La strategia del cliente non si discute mai',text:"Il PT pone l'ostacolo. Il cliente impara ESPLORANDO se stesso come affrontarlo — a modo suo, nei suoi tempi. La strategia che sceglie, anche se \"inefficiente\", è parte del processo di autoconoscenza. Metterla in discussione interrompe esattamente il meccanismo che il Sandbox è progettato per attivare."},
       {title:'Il rilascio del governor non si può richiedere',text:"Il cliente deve arrivare a capire IN AUTONOMIA cosa succede durante l'allenamento. Il rilascio del governor è un'operazione praticamente esente da feedback interno cosciente — il cliente non lo sente accadere, lo scopre attraverso l'esperienza ripetuta. Non puoi accelerarlo chiedendoglielo."},
       {title:'Valutare le interferenze',text:"Il PT ha l'importante compito di valutare le <span style=\"text-decoration:underline;text-underline-offset:3px;cursor:default;position:relative;\" class=\"interferenze-tt\">interferenze</span>, sia in fase di progettazione sia in fase di sviluppo.<style>.interferenze-tt{display:inline-block;}.interferenze-tt::after{content:'Le interferenze sono la base dei benchmark: sono le difficoltà specifiche pensate in fase di progettazione, richiedono allenamento specifico.';position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:380px;background:#161412;border:1px solid rgba(200,185,140,0.25);border-radius:2px;padding:14px 16px;font-family:\'Exo 2\',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;letter-spacing:0;text-decoration:none;white-space:normal;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:100;}.interferenze-tt:hover::after{opacity:1;}</style>"}
-     ], exercises:[
-       {name:'Row/Push Str',example:'Rack Push Up, TRX Row, Easy Australian, Knee Push Up...',rep:'min 5',color:'rgba(200,150,80,0.7)'},
-      {name:'Buffer',example:'Up&Down, Skill Climber, Slam...',rep:'min 5',color:'rgba(200,120,120,0.6)'},
-      {name:'Lower Str',example:'Goblet Squat, Lunges, Surrenders, Ball Shot...',rep:'min 8',color:'rgba(200,180,120,0.75)'},
-      {name:'Core',example:'Knee Plank, Deadbug, Rollout, Plank, Jack Knife...',rep:'min 8',color:'rgba(120,200,150,0.65)'},
-      {name:'A scelta',example:"Row/Push Str / Buffer / Lower Str / Cardio Tempo >1'",rep:"min 5/8 · >1'",color:'rgba(180,150,220,0.65)',choice:true,cardioNote:"Cardio Tempo: attività cardio (Step, Treadmill, Skillmill, Skierg, Bike) eseguita per almeno 1 minuto a un'andatura sostenuta oltre lo steady state — non pacing. Il cliente mantiene un'intensità che accumula lattato invece di cleararlo: frequenza cardiaca alta, respiro non recuperato, sforzo percepito in salita. Non è un'uscita aerobica — è una spike glicolitica con macchina cardio. La differenza con Cardio Pace è metabolica: Pace lavora sotto VT1 per clearare; Tempo lavora sopra VT1 e produce."}
-     ]},
-      {id:'pace',num:'02',name:'PACE',tag:'sequenza fissa', rules:'30s lavoro | 30s rest | ordine libero | treadmill a uscita autonoma', autoregulation:'Il cliente sceglie SEQUENZA, QUANDO uscire sul treadmill e a che intensità trovare lo steady state', circuit:[
-       {name:'Buffer',example:'Up&Down, Skill Climber, Slam...',time:'30s',rest:'30s',color:'rgba(200,120,120,0.6)'},
-      {name:'Lower Str',example:'Goblet Squat, Lunges, Surrenders, Ball Shot...',time:'30s',rest:'30s',color:'rgba(200,180,120,0.75)'},
-      {name:'Row/Push Str',example:'Rack Push Up, TRX Row, Easy Australian, Knee Push Up...',time:'30s',rest:'30s',color:'rgba(200,150,80,0.7)'}
-     ], noteOperative:[
-       {title:"L'ordine libero è una formalità",text:"Al netto del loop le sequenze possibili sono 2: Row→Buffer→Lower o Lower→Buffer→Row. Il cliente sceglierà sempre una delle due in base alla percezione — e ci resterà. Questo rende PACE molto più prevedibile di OPEN: il PT deve gestire correttamente solo 2 carichi. In entrambe le sequenze esiste un momento in cui Lower arriva con lattato sistemico alto (dopo Buffer) e un momento in cui Row/Push arriva con lattato sistemico alto (dopo Lower o dopo Buffer). Calibrando i carichi tra le sessioni il cliente si trova strutturalmente in trappola: qualunque verso scelga, incontrerà stimoli ad alta densità distribuita su entrambi i distretti. Non c'è via d'uscita — solo gestione."},
-      {title:'La noia è un dato, non un problema',text:"3 esercizi fissi (4 con il treadmill) in 40-60 minuti possono generare senso di monotonia in soggetti predisposti. È previsto. Passare da PACE ha anche l'obiettivo di rendere esplicito che esistono contesti — tecnici, non arbitrari — dove la variabilità degli esercizi è limitata per scelta. Il cliente che lo capisce qui lo accetterà senza resistenza nelle fasi più avanzate del percorso."},
-      {title:'Nessun esercizio "+": stimolo strutturale basso',text:"L'assenza di stazioni \"+\" non è una semplificazione — è la definizione del protocollo. PACE è adatto a un'esplorazione metabolica più evoluta e cosciente rispetto a OPEN, ma non è progettato per produrre modificazioni strutturali solide. A parità di frequenza (2/w) le prime modificazioni strutturali apprezzabili richiedono +6 mesi di esposizione continuativa."}
-     ], recovery:"Treadmill unbroken → SS a VT1-1 (talk test) → 1' SS → 1' recupero → rientra", structure:"Ciclo 30s/30s sugli esercizi. Uscita sul treadmill unbroken — il 30s di recupero non scatta. Trova lo SS, lo tiene 1', poi 1' di rest. Rientra e sceglie.", pacing:"Velocità e inclinazione di riferimento: stage VT1-1 dal talk test — il punto dove il cliente parla ancora in frasi complete ma sente lo sforzo. VT1 diretto è troppo: il cliente arriva già in accumulo e a VT1 non cleara, accumula ancora. Due step sotto è troppo poco: clearance quasi nulla. VT1-1 è la finestra dove il lattato sistemico scende senza produrne di nuovo. Il tempo per trovare e stabilizzare quell'intensità si accorcia nel tempo — è il proxy più diretto di adattamento aerobico che PACE produce.", explanation:"Quattro esercizi con TUT maggiore rispetto a OPEN, rapporto 1:1 (30s carico / 30s rest), treadmill come uscita autonoma del cliente.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>STRUTTURA</span><br>I ~40 minuti complessivi mantengono il fondo aerobico continuo di OPEN. Il rapporto 1:1 garantisce accumulo progressivo di lattato: 30s non bastano per recuperare PCr con τ sedentario di 60-90s.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>PERCHÉ MENO SEDENTARIO</span><br>La combinazione di stimolo glicolitico sostenuto e fasi aerobiche vere crea le condizioni per lo shift del crossover metabolico. PACE è il primo formato che lo produce sistematicamente. In parallelo: capillarizzazione progressiva, miglioramento del lattate shuttle, riduzione del τ di clearance.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>LIMITI</span><br>La clearance sul treadmill è sistemica, non locale. Il sedentario cleara poco anche il sistemico rispetto all'allenato. PACE non elimina il lattato locale — lo gestisce parzialmente e allena la tolleranza al residuo.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>PRESUPPONE OPEN</span><br>Senza la calibrazione del governor fatta in OPEN il cliente non riesce a trovare lo SS — legge ogni intensità sul treadmill come troppa o troppo poca perché non ha ancora i riferimenti interocettivi."},
-      {id:'buy',num:'03',name:'BUY',tag:'compra il recupero', rules:'min 6 reps | 30s inchworm = 120s rest | ordine fisso | buy solo tra stazioni | nessun limite di buy', autoregulation:"Il cliente sceglie QUANDO comprare — è l'unica variabile che gestisce", circuit:[
-       {name:'Push/Row Str',example:'Rack Push Up, Knee Push Up, TRX Row...',rep:'min 6',rest:'30s',color:'rgba(200,150,80,0.7)'},
-      {name:'Lower Str',example:'Goblet Squat, Lunges, Surrenders, Ball Shot...',rep:'min 6',rest:'30s',color:'rgba(200,180,120,0.75)'},
-      {name:'Buffer',example:'Up&Down, Skill Climber, Slam...',rep:'min 6',rest:'30s',color:'rgba(200,120,120,0.6)'}
-     ], buyMechanic:{
-       exercise:'Inchworm · regressione: Mountain Climber', ratio:'30" = 120" rest  (ratio 4:1)', note:"Costo temporale standardizzato: 30\" vale uguale per tutti. Il sedentario fa 2 reps, l'allenato 4 — la dose scala con la capacità motoria senza variabili da impostare. Ratio 4:1 garantisce un recupero reale: PCr ~100%, H⁺ quasi azzerato — il cliente riparte da una base pulita, non da un debito residuo. Questo è il punto: BUY non premia la resistenza alla fatica, premia la lettura della fatica. Nessun limite al numero di buy: non è fallimento, è il dato di quanto è costata la sessione oggi. Acquistabile solo tra stazioni — dentro una stazione il buy interrompe il momento in cui il governor sta imparando che quello stato è sopravvivibile. Mountain Climber come regressione motoria (hip hinge non disponibile), non come facilitazione: fisiologicamente è più stressante dell'inchworm sul diaframma."}, noteOperative:[
-       {title:'Ventilazione-stabilizzazione prima',text:"Senza una buona assimilazione dei pattern ventilazione-stabilizzazione BUY diventa una trappola di densità. Il diaframma già in competizione tra bracing e respirazione, sotto un'ulteriore compressione da lavoro ravvicinato, non riesce a smaltire il debito respiratorio tra le stazioni. Il risultato è accumulo incontrollato, non stimolo. Controproducente."},
-      {title:'Doppio BUY nell\'ora per i più allenati',text:"Il formato è denso e relativamente breve. Per i clienti con base consolidata è possibile inserire 2 sessioni BUY nella stessa ora di allenamento — con le dovute precauzioni. Le precauzioni non sono l'intrattenimento: sono recupero sufficiente tra i due blocchi, lettura del lattato residuo, e la certezza che il secondo blocco non parta con il governor già al limite."},
-      {title:'Due carichi per distretto, non uno',text:"Le pause brevi e la presenza del Buffer escludono l'approccio tipicamente ipertrofico. Ma l'ordine fisso non è arbitrario — rende possibile giocare con stimoli sugli stessi distretti alternando almeno 2 carichi per ogni stazione. Push/Row a 2 carichi diversi in sessioni diverse, Lower idem. Lo stimolo cambia senza cambiare la struttura del formato."},
-      {title:'Chi sa quando comprare sa già allenarsi',text:"BUY richiede conoscenza delle proprie capacità — e le sviluppa ulteriormente. Concettualmente, il cliente che sa quando comprare il recupero conosce le conseguenze delle proprie azioni a lungo termine. È pronto per qualsiasi tipo di attività, perché il meccanismo di autoregolazione è già interiorizzato."},
-      {title:'Fare di meno non è fallire',text:"BUY sviluppa la coscienza che al primo round il buy arriva magari alla settima stazione, al terzo round alla quarta. Questo dato è tutto: il cliente impara che ridurre non è cedere, è modulare. Quando il cliente capisce questo da solo — senza che il PT lo dica — state finalmente parlando la stessa lingua."}
-     ], structure:"Reps libere (min 6), 30s rest fisso tra stazioni. Ordine fisso: Push/Row → Lower → Buffer. Il cliente decide quante reps fare e se comprare alla transizione tra stazioni. Nessun limite di buy.", explanation:"Tre esercizi in circuito a ordine fisso. Reps libere con minimo 6 per tutti. Buy disponibile solo tra stazioni, nessun limite.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>STRUTTURA</span><br>Reps libere, 30s rest fisso. Il 30s non recupera PCr — con τ sedentario di 60-90s il lattato sale progressivamente. L'ordine fisso non è arbitrario: Push/Row apre il giro con il distretto meno costoso metabolicamente, Buffer chiude quando il lattato sistemico è già alto. Ogni round la stessa sequenza arriva in condizioni metaboliche progressivamente peggiori — l'adattamento è leggibile perché il contesto è identico.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>IL BUY — 30\" = 120\" rest</span><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>LA DOMANDA CENTRALE</span><br>Ho le risorse per la prossima stazione, o pago adesso? Non è il corpo che decide — è il cliente che sceglie consapevolmente. I tre distretti separati (upper, lower, sistemico) rendono la fatica geografica e leggibile: il cliente sente dove accumula e quanto, non solo che accumula.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>IL DATO DIAGNOSTICO</span><br>Il numero di buy è la metrica che misura la progressione nel tempo — un numero solo che aggrega carico, densità, recupero e stato del governor senza che il PT debba misurare nulla di extra. Scende da solo nel tempo se il lavoro è corretto. Il cliente che compra sistematicamente dopo la stessa stazione ha un pattern specifico da lavorare. Quello che non compra mai sta lavorando troppo blando. Quello che compra subito alla prima stazione difficile ha un problema di governor o di anticipazione ansiosa.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>PRESUPPONE PACE</span><br>Senza la lettura interocettiva sviluppata in PACE il cliente non riesce a rispondere alla domanda centrale — sente la fatica ma non sa quantificarla per distretto."}
-  ,{id:'skip',num:'04',name:'SKIP',tag:'personal · gruppo · max 4 persone',
-   rules:'E50OM · E70OM · E90OM — scelta PT | reps libere al proprio livello | sequenza unica | max 4 persone | 40 min continui',
-   autoregulation:'Il cliente sceglie quante reps fare al proprio livello e quando uscire in comfort',
-   skipCircuit:[
-     {name:'Row/Push',example:'Rack Push Up, TRX Row, Australian...',color:'rgba(200,150,80,0.7)'},
-     {name:'Lower',example:'Goblet Squat, Lunges, Surrenders...',color:'rgba(200,180,120,0.75)'},
-     {name:'Buffer',example:'Up&Down, Skill Climber, Slam...',color:'rgba(200,120,120,0.6)'},
-     {name:'Core',example:'Knee Plank, Deadbug, Rollout, Plank...',color:'rgba(120,200,150,0.65)'}
-   ],
-   skipMechanic:{
-     label:'Comfort station',
-     note:"Il cliente sceglie assieme al PT la propria stazione comfort prima della sessione — cardio blando o esercizio concordato col PT. Al segnale successivo rientra alla stazione dopo quella saltata. La stazione saltata è persa — non recuperata. Il timer non si interrompe mai. Non si scende al livello di un altro cliente: o si lavora al proprio livello o si esce in comfort.<br><br><u>La comfort station è uno strumento di autoregolazione — non un premio, non una punizione. È un concetto che va chiarito con il cliente fin dalla prima sessione, perché i comportamenti disfunzionali che può generare sono due e opposti.</u><br><br><ul style='margin:10px 0 10px 18px;padding:0;display:flex;flex-direction:column;gap:8px;'><li style='color:rgba(210,222,235,0.94);font-size:16px;font-weight:300;line-height:1.65;'><strong style='color:rgba(210,218,225,0.80);font-weight:400;'>Abuso</strong> — uscire sistematicamente sulla stessa stazione, quasi sempre Buffer, per evitare il disagio. Non perché il livello sia sbagliato, ma perché fa male.</li><li style='color:rgba(210,222,235,0.94);font-size:16px;font-weight:300;line-height:1.65;'><strong style='color:rgba(210,218,225,0.80);font-weight:400;'>Evitamento</strong> — non usarla mai per non ammettere una sconfitta, sacrificando la qualità tecnica sulle altre stazioni pur di non cedere.</li></ul>Il segnale sano è la variabilità: un cliente che usa la comfort su stazioni diverse da una sessione all'altra sta leggendo il proprio stato e regolando di conseguenza. È esattamente quello che il formato chiede — e va rinforzato.",
-     tracking:"Nota: il tracciamento delle uscite per stazione è una funzione prevista ma non ancora attiva. Per ora il PT osserva direttamente durante la sessione. Il segnale da leggere è semplice: se un cliente esce in comfort su meno di 5 stazioni in una sessione da 40 minuti, qualcosa non va — o i livelli sono sovrastimati, o il formato era sbagliato per quel giorno. Se non esce mai, può voler dire che lavora bene, oppure che i livelli sono sottostimati. Con i clienti allenati il secondo caso è più comune."
-   },
-   skipWindows:[
-     {time:'50″',tag:'Alta densità · più giri · recupero corto',
-      giri:'~12 giri in 40 min',
-      desc:'Finestra corta: chi fa le reps previste riposa ~20–30 secondi, chi è lento quasi per niente. La comfort station è quasi un respiro — non un recupero. Adatto a gruppi con buona base, sessioni con obiettivo metabolico, clienti che si muovono velocemente e reggono la densità. Non adatto a prima sessione o a chi ha tecnica ancora instabile sotto fatica.',
-      scegliQuando:'Il gruppo ha già base consolidata, l\'obiettivo è metabolico, tutti i livelli sono calibrati da almeno 3-4 sessioni.'},
-     {time:'70″',tag:'Equilibrio · uso generale · ingresso gruppo',
-      giri:'~8 giri in 40 min',
-      desc:'Finestra media: chi finisce le reps previste riposa 30–45 secondi. Recupero sufficiente per mantenere qualità tecnica per tutta la sessione. Il finestra di riferimento per l\'ingresso in gruppo misto e per il lavoro continuativo. Non forzato, non blando — produce adattamento aerobico e metabolico senza spingere la comfort station all\'uso sistematico.',
-      scegliQuando:'Gruppo misto o prima sessione di SKIP, clienti intermedi, nessuna indicazione specifica verso densità alta o bassa.'},
-     {time:'90″',tag:'Rest lungo · qualità tecnica · forza e apprendimento',
-      giri:'~6–7 giri in 40 min',
-      desc:'Finestra lunga: chi finisce le reps previste riposa 50–70 secondi. Qualità tecnica alta per tutta la sessione — il muscolo recupera abbastanza da produrre forza reale ad ogni finestra. Meno giri totali ma ogni giro ha più valore in termini di stimolo neurale e di forza. Adatto a prima sessione assoluta, a clienti con esigenze di apprendimento motorio, a sessioni con obiettivo di forza. La comfort station viene usata di meno perché c\'è recupero vero dentro ogni finestra.',
-      scegliQuando:'Prima sessione di SKIP, obiettivo forza o tecnica, cliente decondizionato o con forte variabilità nel gruppo, livelli ancora in calibrazione.'}
-   ],
-   sequences:[
-     {name:'Economica',tag:'Lattato sistemico basso · massima sostenibilità · gruppo misto o primo approccio',
-      order:['Row/Push','Buffer','Core','Lower'],
-      prima:'Row/Push precede Buffer ogni giro — distretto upper, smaltimento attivo, nessuna pre-fatica locale sulle gambe. Il lattato sistemico è al minimo all\'ingresso di Buffer ad ogni giro.',
-      dopo:'Core produce poco lattato. Lower smaltisce attivamente prima del giro successivo. La curva di accumulo nel tempo è la più piatta delle quattro.',
-      rationale:'Il sedentario rimane operativo su Buffer per più giri — la comfort station viene usata di meno. Prima scelta in E50OM: meno recupero interno ogni finestra significa che la qualità della sequenza conta ancora di più.'},
-     {name:'Forza',tag:'Stimolo forza su Lower e Row/Push · Buffer non distrugge le stazioni di forza',
-      order:['Buffer','Core','Lower','Row/Push'],
-      prima:'Buffer apre ogni giro quando il cliente è relativamente fresco — massima qualità glicolitica. Core separa Buffer dalle stazioni di forza.',
-      dopo:'Lower e Row/Push lavorano distretti diversi senza interferenza locale. Il lattato sistemico sale lentamente — non ci sono mai due stazioni ad alto costo consecutive.',
-      rationale:'Le stazioni di forza mantengono la qualità per più giri perché arrivano sempre dopo Core, non dopo Buffer. Funziona meglio in E70OM o E90OM — in E50OM il recupero residuo dopo Buffer potrebbe non essere sufficiente per produrre forza reale a Lower.'},
-     {name:'Buffer',tag:'Massima qualità su Buffer · due stazioni a smaltimento attivo prima di ogni giro',
-      order:['Core','Lower','Row/Push','Buffer'],
-      prima:'Lower e Row/Push consecutive prima di Buffer — le uniche due stazioni con smaltimento attivo consecutive. Ogni giro Buffer arriva con il lattato sistemico più basso possibile.',
-      dopo:'Core dopo Buffer: produzione lattato minima. Permette la transizione al giro successivo senza aggiungere accumulo sistemico.',
-      rationale:'Il cliente mantiene la qualità su Buffer più a lungo rispetto a qualsiasi altra sequenza. In E90OM il recupero abbondante dentro ogni ciclo amplifica ulteriormente la qualità glicolitica su Buffer.'},
-     {name:'Metabolica',tag:'Massimo stress sistemico · lattato elevato prolungato · gruppo con base consolidata',
-      order:['Lower','Buffer','Row/Push','Core'],
-      prima:'Lower pre-fatica localmente le gambe prima di Buffer — stesso distretto. Ogni giro Buffer arriva con le gambe già affaticate, forzando dominanza cardiovascolare e upper body sul movimento.',
-      dopo:'Row/Push smaltisce parzialmente il lattato sistemico. Core chiude ma non basta a neutralizzare. La baseline di lattato sale più velocemente delle altre sequenze.',
-      rationale:"L'obiettivo non è ottimizzare una stazione ma massimizzare lo stress metabolico complessivo. In E50OM diventa molto impegnativa — usare solo con gruppi che hanno base consolidata e livelli calibrati da almeno 6–8 sessioni."}
-   ],
-   noteOperative:[
-     {title:'Le 4 variabili del PT',text:"Prima della sessione il PT fissa quattro cose: il formato (E50OM, E70OM o E90OM), gli esercizi per ogni stazione, i carichi per ogni cliente, e la comfort station. Niente si cambia durante la sessione. Le decisioni in tempo reale appartengono al cliente."},
-     {title:'Il livello è fisso',text:"O si lavora al proprio livello o si esce in comfort — non si scende al livello di un altro, non esiste via di mezzo."},
-     {title:'Le reps sono micro-chippabili',text:"Il cliente può inserire micro-pause di max 5 secondi tra una ripetizione e l'altra. Vale per ogni stazione."},
-     {title:'La comfort non è un recupero passivo',text:"Va scelta abbastanza impegnativa da mantenere il movimento. Non deve diventare una sosta, e non deve creare affollamento sulle attrezzature condivise — se i treadmill sono due, non possono essere la comfort di tutti."},
-   ],
-   explanation:"Quattro stazioni in circuito, 40 minuti continui, sequenza unica. Valido su personal e su gruppo — massimo 4 persone.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>STRUTTURA</span><br>ExOM: ogni x secondi il segnale scatta per tutti. Il cliente fa le reps al proprio livello, poi riposa il tempo che avanza fino al segnale. Chi fa meno reps riposa di più — automaticamente. Un solo segnale per tutti, nessun timer individuale.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>IL FORMATO</span><br>E50OM: ~12 giri in 40 minuti. E70OM: ~8 giri. E90OM: ~7 giri. Cambia la densità e il recupero disponibile dentro ogni ciclo — non la struttura.<br><br><span style='letter-spacing:1px;color:rgba(190,205,215,0.55);font-size:0.68rem;text-transform:uppercase;'>POSIZIONE NELLA SANDBOX</span><br>OPEN e SKIP sono i due formati di ingresso. OPEN è solo personal. SKIP funziona su personal e su gruppo — è l'unico formato pensato per entrambi. PACE e BUY sono esclusivi del percorso personal."
+     ],
+    chart:true
+  },
+  {
+    id:'load', c:C.load, num:'02', name:'LOAD', tag:'open + ipertrofia', stato:'prototipo',
+    sceglie:'Nella parte Open il cliente sceglie ancora ordine e reps. In ipertrofia segue serie e carichi.',
+    regole:['6 stazioni','1–3 in ipertrofia','3 serie · pausa 60–120"','Open: 50\' − 10\' per stazione in ipertrofia','maturo a 12 sessioni'],
+    stazioni:[
+      {n:'Upper A',c:F.Upper,es:'può andare in ipertrofia'},
+      {n:'Upper B',c:F.Upper,es:'può andare in ipertrofia'},
+      {n:'Lower',c:F.Lower,es:'può andare in ipertrofia'},
+      {n:'Buffer',c:F.Buffer,es:'resta in Open'},
+      {n:'Core',c:F.Core,es:'resta in Open'},
+      {n:'Cardio',c:F.Cardio,es:'resta in Open'}
+    ],
+    passi:[
+      `<b>Due zone.</b> Le stazioni di forza (Upper A, Upper B, Lower) possono passare in ${nlink('ipertrofia','ipertrofia')}. Buffer, Core e Cardio restano sempre in Open.`,
+      `<b>Almeno una, massimo tre.</b> In ipertrofia c'è sempre almeno una stazione, al massimo tutte e tre.`,
+      `<b>Il tempo si sposta.</b> Ogni stazione in ipertrofia toglie 10 minuti alla parte Open: 1 → 40', 2 → 30', 3 → 20'.`,
+      `<b>In ipertrofia:</b> 3 serie, pausa libera fra 60 e 120", carico e reps segnati.`,
+      `<b>In Open:</b> Buffer, Core e Cardio hanno la loro progressione — quella del focus Cardio Tempo di Open senza i passi di Upper e Lower. Gate uguali a Open.`,
+      `<b>Maturazione.</b> Un esercizio è maturo dopo 12 sessioni in ipertrofia. La barra di maturazione dice quanto manca alla fine di Load.`
+    ],
+    extra:`${sec('passaggi di zona')}
+      <div class="sbx-two">
+        <div><b>Open → ipertrofia</b><span>Basta confermare.</span></div>
+        <div><b>Ipertrofia → Open</b><span>Serve un motivo scritto.</span></div>
+      </div>`,
+    guarda:[
+      'La maturazione si conta in sessioni, non in kg: il carico cresce prima del connettivo (' + nlink('timing','timing adattamenti') + ').',
+      'Il warm-up è una riga libera: va scritto prima della sessione (' + nlink('warmup-cooldown','warm-up') + ').',
+      'Beta-bloccanti: nessuna stazione vietata, ma Load si regola a sensazione e non sulla FC (' + nlink('controindicazioni','red flags') + ').'
+    ],
+    link:['ipertrofia','guadagni-neurali','timing','emodinamica','densita','controindicazioni']
+  },
+  {
+    id:'self', c:C.self, num:'03', name:'SELF', tag:'il cliente costruisce il round', stato:'prototipo',
+    sceglie:'Il cliente decide il posto di ogni famiglia nel round — e quindi quante serie le dà.',
+    regole:['5 famiglie','2 round a seduta','posto = serie','Cardio Tempo 1\'30" per posto','ciclo di 10 round'],
+    stazioni:[
+      {n:'Upper',c:F.Upper,es:'un esercizio per famiglia'},
+      {n:'Lower',c:F.Lower,es:''},
+      {n:'Buffer',c:F.Buffer,es:''},
+      {n:'Core',c:F.Core,es:''},
+      {n:'Cardio Tempo',c:F.Cardio,es:''}
+    ],
+    passi:[
+      `<b>Cinque esercizi,</b> uno per famiglia.`,
+      `<b>Il cliente mette in fila le 5 famiglie.</b> Il posto decide le serie: 1° posto 1 serie … 5° posto 5 serie. Cardio Tempo: 1'30" per posto (1° = 1'30", 5° = 7'30").`,
+      `<b>Regola del primo.</b> Chi apre un round non apre il successivo — anche tra una seduta e l'altra.`,
+      `<b>Ciclo di 10 round</b> (5 sedute da 2 round). Si conta il posto medio di ogni famiglia.`,
+      `<b>Il cambio.</b> A fine ciclo cambia l'esercizio della famiglia con il posto medio più basso: quella che il cliente ha messo più spesso in testa, cioè a cui ha dato meno serie. A pari merito cambiano tutte e due.`
+    ],
+    extra:`${sec('la coda: cosa sta allenando')}
+      <div class="sbx-txt sbx-small" style="margin-bottom:14px;">I posti 3-4-5 sono la coda: lì ci sono più serie e più fatica, è lo stimolo che allena. Ogni famiglia porta tre cose in misura diversa (valori della Sandbox: scelte, non misure).</div>
+      <div class="sbx-mix">
+        <div class="sbx-mix-h"><span></span><span>Aerobico</span><span>Intensità</span><span>Forza</span></div>
+        ${[['Upper',[0.1,0.3,1.0]],['Lower',[0.2,0.5,1.0]],['Buffer',[0.5,1.0,0.3]],['Cardio Tempo',[1.0,0.3,0.0]],['Core',[0.2,0.3,0.6]]].map(([n,v])=>{
+          const c=F[n.split(' ')[0]];
+          return `<div class="sbx-mix-r"><span style="color:${c}">${n}</span>${v.map(x=>`<span><i style="width:${x*100}%;background:${c}"></i></span>`).join('')}</div>`;
+        }).join('')}
+      </div>`,
+    guarda:[
+      'Il posto medio è un dato di ' + nlink('interocezione','interocezione') + ': dice cosa il cliente evita e cosa cerca.',
+      'Non si corregge l\'ordine: la scelta è il protocollo (' + nlink('motivazione','autonomia') + ').',
+      'Se il round 2 salta, i round diventano dispari: il cambio può cadere tra il round 1 e il round 2.'
+    ],
+    link:['interocezione','motivazione','governor','buffer','densita','base-aerobica']
+  },
+  {
+    id:'move', c:C.move, num:'04', name:'MOVE', tag:'basi · blocchi', stato:'prototipo',
+    sceglie:'Il cliente decide come dividere i 50 movimenti tra i due esercizi.',
+    regole:['blocchi: 2 esercizi + cardio','50 movimenti per blocco','divisione libera (25-25, 10-40…)','poi cardio','durata cardio: da decidere'],
+    stazioni:[
+      {n:'In piedi',c:'rgba(215,200,165,0.9)',es:''},
+      {n:'Seduto',c:'rgba(215,200,165,0.9)',es:''},
+      {n:'Prono / Supino',c:'rgba(215,200,165,0.9)',es:'chiede l’SRT'},
+      {n:'Quadrupedia',c:'rgba(215,200,165,0.9)',es:'chiede l’SRT'},
+      {n:'Cardio',c:F.Cardio,es:''}
+    ],
+    passi:[
+      `<b>Il PT costruisce i blocchi:</b> 2 esercizi + 1 cardio. Gli esercizi sono quelli che nella pagina Esercizi hanno una posizione in "Prot. Fil".`,
+      `<b>Posizioni a terra.</b> Un blocco con un esercizio prono/supino o in quadrupedia chiede l'SRT.`,
+      `<b>In seduta</b> il PT mette in fila i blocchi.`,
+      `<b>50 movimenti in tutto</b> tra i due esercizi, divisi come vuole il cliente. Fatti i 50, si passa al cardio.`
+    ],
+    extra:`<div class="sbx-txt sbx-small">Sulla mappa Move sta in basso: basi (aerobica, mobilità, schemi di movimento) e SRT. È il protocollo con la difficoltà più bassa.</div>`,
+    guarda:[
+      'Come divide i 50: è la prima lettura delle sue preferenze.',
+      'Scendere e salire da terra è già lavoro: l\'SRT è parte del protocollo, non un test a parte.'
+    ],
+    link:['base-aerobica','guadagni-neurali','governor','sna','warmup-cooldown']
   }
-  ]};
+  ];
 
   let h=`<div id="sandbox-intro">${intro}</div>`;
-
   h+='<div class="substrati-section">';
 
-  sData.formats.forEach(fmt=>{
-    // ── FORMAT BLOCK ──
-    h+=`<div id="sfmt-${fmt.id}" class="sandbox-fmt" style="display:none;margin-bottom:64px;">`;
+  P.forEach(p=>{
+    h+=`<div id="sfmt-${p.id}" class="sandbox-fmt sbx-p" style="display:none;--pc:${p.c};">`;
 
-    // NAME — large, centered, spaced
+    // testata
     h+=`<div style="text-align:center;margin-bottom:6px;">
-      <span style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;letter-spacing:2px;color:rgba(200,185,140,0.60);display:block;margin-bottom:8px;">${fmt.num} &nbsp;—&nbsp; ${fmt.tag}</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:46px;font-weight:700;letter-spacing:8px;color:rgba(215,200,165,0.92);text-transform:uppercase;display:block;">${fmt.name}</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(205,195,165,0.62);display:block;margin-top:10px;">${fmt.autoregulation}</span>
-    </div>`;
+      <span class="sbx-ptag">${p.num} &nbsp;—&nbsp; ${p.tag}${p.stato?` <em>${p.stato}</em>`:''}</span>
+      <span class="sbx-pname">${p.name}</span>
+      <span class="sbx-psceglie">${p.sceglie}</span>
+    </div>
+    <div style="width:40px;height:1px;background:var(--pc);opacity:.35;margin:20px auto 24px;"></div>`;
 
-    // DIVIDER
-    h+=`<div style="width:40px;height:1px;background:rgba(200,185,140,0.2);margin:20px auto 24px;"></div>`;
+    // regole
+    h+=`<div class="sbx-rules">${p.regole.map(r=>`<span>${r}</span>`).join('')}</div>`;
 
-    // RULES pill row — centered
-    h+=`<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;max-width:884px;margin:0 auto 28px;">
-      ${fmt.rules.split('|').map(r=>`<span style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;letter-spacing:0.5px;color:rgba(190,200,215,0.62);padding:4px 12px;border:1px solid rgba(200,185,140,0.12);border-radius:20px;">${r.trim()}</span>`).join('')}
-    </div>`;
+    // stazioni
+    h+=sec(p.id==='move'?'posizioni':(p.id==='self'?'famiglie':'stazioni'));
+    h+=`<div class="sbx-st">${p.stazioni.map(s=>`<div><span style="color:${s.c}">${s.n}</span><em>${s.es}</em></div>`).join('')}</div>`;
 
-    // EXERCISES
-    if(fmt.exercises){
-      h+=`<div style="max-width:884px;margin:0 auto 28px;">`;
-      fmt.exercises.forEach(ex=>{
-        h+=`<div style="display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(200,185,140,0.06);">
-          <div>
-            <span style="font-family:'Exo 2',sans-serif;font-size:20px;font-weight:600;color:${ex.color};">${ex.name}</span>
-            <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(200,215,228,0.85);margin-left:10px;">${ex.example}</span>
-          </div>
-          <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(190,202,215,0.4);white-space:nowrap;">${ex.rep}</span>
-        </div>`;
-        if(ex.cardioNote){
-          h+=`<div style="padding:8px 12px 10px;margin-bottom:4px;border-left:1px solid rgba(200,185,140,0.12);">
-            <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;display:block;margin-bottom:4px;">Cardio Tempo</span>
-            <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(190,202,215,0.6);line-height:1.7;">${ex.cardioNote}</span>
-          </div>`;
-        }
-      });
-      h+=`</div>`;
-    }
+    // come funziona
+    h+=sec('come funziona');
+    h+=`<ol class="sbx-passi">${p.passi.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 
-    // CIRCUIT (PACE, BUY)
-    if(fmt.circuit){
-      h+=`<div style="max-width:884px;margin:0 auto 28px;">`;
-      fmt.circuit.forEach(ex=>{
-        h+=`<div style="display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(200,185,140,0.06);">
-          <div>
-            <span style="font-family:'Exo 2',sans-serif;font-size:20px;font-weight:600;color:${ex.color};">${ex.name}</span>
-            <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(200,215,228,0.85);margin-left:10px;">${ex.example}</span>
-          </div>
-          <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(190,202,215,0.5);">${ex.time||ex.rep||''}</span>
-          <span style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(190,202,215,0.3);">rest ${ex.rest}</span>
-        </div>`;
-      });
-      h+=`</div>`;
-    }
+    if(p.extra) h+=`<div style="margin-bottom:32px;">${p.extra}</div>`;
 
-    // RECOVERY (PACE)
-    if(fmt.recovery){
-      h+=`<div style="max-width:884px;margin:0 auto 24px;padding:14px 16px;border-left:1px solid rgba(200,185,140,0.15);">
-        <div style="font-family:'Exo 2',sans-serif;font-size:17px;font-weight:500;color:rgba(210,198,165,0.75);margin-bottom:4px;">${fmt.recovery}</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;">${fmt.pacing}</div>
-      </div>`;
-    }
+    // cosa guarda il PT
+    h+=sec('cosa guarda il PT');
+    h+=`<ul class="sbx-guarda">${p.guarda.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 
-    // SKIP CIRCUIT
-    if(fmt.skipCircuit){
-      const colorMap={'Row/Push':'rgba(200,150,80,0.7)','Buffer':'rgba(200,120,120,0.6)','Core':'rgba(120,200,150,0.65)','Lower':'rgba(200,180,120,0.75)'};
-      h+=`<div style="max-width:884px;margin:0 auto 28px;">`;
-      h+=`<div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(200,185,140,0.08);">4 stazioni · sequenza unica · livello assegnato dal PT</div>`;
-      fmt.skipCircuit.forEach(ex=>{
-        h+=`<div style="display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(200,185,140,0.06);">
-          <div>
-            <span style="font-family:'Exo 2',sans-serif;font-size:20px;font-weight:600;color:${ex.color};">${ex.name}</span>
-            <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(200,215,228,0.85);margin-left:10px;">${ex.example}</span>
-          </div>
-          <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;color:rgba(205,218,228,0.72);white-space:nowrap;">livello PT</span>
-        </div>`;
-      });
-      h+=`</div>`;
-    }
-
-    // SKIP COMFORT MECHANIC
-    if(fmt.skipMechanic){
-      const sm=fmt.skipMechanic;
-      h+=`<div style="max-width:884px;margin:0 auto 20px;display:flex;align-items:baseline;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(200,185,140,0.08);border-bottom:1px solid rgba(200,185,140,0.08);">
-        <span style="font-family:'Exo 2',sans-serif;font-size:17px;font-weight:600;color:rgba(215,198,155,0.85);">${sm.label}</span>
-      </div>
-      <div style="max-width:884px;margin:0 auto 12px;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(210,222,235,0.94);line-height:1.75;">${sm.note}</div>
-      </div>
-      <div style="max-width:884px;margin:0 auto 28px;padding:12px 16px;border-left:1px solid rgba(200,185,140,0.15);">
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:6px;">tracciamento PT</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.7;">${sm.tracking}</div>
-      </div>`;
-    }
-
-    // SKIP SEQUENCES
-    if(fmt.sequences){
-      const cMap={'Row/Push':'rgba(200,150,80,0.7)','Buffer':'rgba(200,120,120,0.6)','Core':'rgba(120,200,150,0.65)','Lower':'rgba(200,180,120,0.75)'};
-      h+=`<div style="max-width:884px;margin:0 auto 32px;">`;
-      h+=`<div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid rgba(200,185,140,0.08);">4 sequenze · il PT sceglie prima della sessione</div>`;
-      fmt.sequences.forEach(seq=>{
-        h+=`<div style="margin-bottom:24px;padding:20px 24px;border:1px solid rgba(200,185,140,0.08);border-radius:2px;">`;
-        h+=`<div style="font-family:'Exo 2',sans-serif;font-size:23px;font-weight:600;letter-spacing:3px;color:rgba(215,200,165,0.90);text-transform:uppercase;margin-bottom:4px;">${seq.name}</div>`;
-        h+=`<div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;color:rgba(190,202,215,0.40);letter-spacing:1px;margin-bottom:16px;">${seq.tag}</div>`;
-        h+=`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;"><span style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(205,218,228,0.65);text-transform:uppercase;margin-right:4px;">giro</span>`;
-        seq.order.forEach(st=>{
-          const c=cMap[st]||'rgba(200,185,140,0.5)';
-          const cb=c.replace(/,\s*[\d.]+\)$/,',0.30)');
-          h+=`<span style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:500;padding:4px 10px;border:1px solid ${cb};border-radius:2px;color:${c};">${st}</span><span style="color:rgba(190,202,215,0.22);font-size:13px;">→</span>`;
-        });
-        const fc=cMap[seq.order[0]]||'rgba(200,185,140,0.5)';
-        const fcb=fc.replace(/,\s*[\d.]+\)$/,',0.30)');
-        h+=`<span style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:500;padding:4px 10px;border:1px solid ${fcb};border-radius:2px;color:${fc};">${seq.order[0]}</span><span style="color:rgba(190,202,215,0.18);font-size:11px;margin-left:4px;">→ ...</span>`;
-        h+=`</div>`;
-        h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;">
-          <div style="padding:10px 12px;border-left:1px solid rgba(200,185,140,0.12);">
-            <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:6px;">prima di Buffer ogni giro</div>
-            <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.94);line-height:1.65;">${seq.prima}</div>
-          </div>
-          <div style="padding:10px 12px;border-left:1px solid rgba(200,185,140,0.12);">
-            <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:6px;">dopo Buffer ogni giro</div>
-            <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,235,0.94);line-height:1.65;">${seq.dopo}</div>
-          </div>
-        </div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(198,210,224,0.62);line-height:1.7;padding-top:10px;border-top:1px solid rgba(200,185,140,0.06);">${seq.rationale}</div>`;
-        h+=`</div>`;
-      });
-      h+=`</div>`;
-    }
-
-
-    // SKIP MATRIX CHART
-    if(fmt.id==='skip'){
-      const combos=[
-        // 90″ — pochi giri, recupero abbondante — cluster basso
-        {x:1.8, y:6.2,  seq:'Economica', order:'Row/Push → Buffer → Core → Lower',  win:'E90OM', norm:9,  cat:'ingresso',rec:'Primo approccio. Tecnica in costruzione, governor non calibrato. Livelli da confermare prima di aumentare la finestra o cambiare sequenza.'},
-        {x:4.2, y:7.4,  seq:'Forza', order:'Buffer → Core → Lower → Row/Push',      win:'E90OM', norm:25, cat:'ingresso',rec:'Sessione orientata alla forza con recupero abbondante. Buon ingresso per chi ha base tecnica ma non ancora base aerobica.'},
-        {x:6.5, y:7.0,  seq:'Buffer', order:'Core → Lower → Row/Push → Buffer',     win:'E90OM', norm:37, cat:'generale',rec:'Buona qualit\u00e0 su Buffer con recupero lungo. Sequenza esigente ma ciclo generoso — equilibrio tra stimolo metabolico e recupero.'},
-        {x:9.0, y:6.5,  seq:'Metabolica', order:'Lower → Buffer → Row/Push → Core', win:'E90OM', norm:47, cat:'generale',rec:'Alta intensit\u00e0 per giro ma pochi giri totali. Adatta a chi gestisce bene Buffer ma non ha ancora densit\u00e0 alta.'},
-        // 70″ — cluster medio
-        {x:2.4, y:8.3,  seq:'Economica', order:'Row/Push → Buffer → Core → Lower',  win:'E70OM', norm:16, cat:'ingresso',rec:'Combinazione di ingresso standard. Finestra e sequenza equilibrati — riferimento per prima sessione di gruppo misto.'},
-        {x:5.5, y:9.2,  seq:'Forza', order:'Buffer → Core → Lower → Row/Push',      win:'E70OM', norm:39, cat:'generale',rec:'Uso generale. Buon equilibrio tra qualit\u00e0 delle stazioni di forza e volume. Combinazione pi\u00f9 versatile del formato.'},
-        {x:7.2, y:8.6,  seq:'Buffer', order:'Core → Lower → Row/Push → Buffer',     win:'E70OM', norm:49, cat:'generale',rec:'Buffer con buona qualit\u00e0 per giro. Riferimento per lavoro metabolico controllato su gruppo con base gi\u00e0 costruita.'},
-        {x:9.4, y:9.8,  seq:'Metabolica', order:'Lower → Buffer → Row/Push → Core', win:'E70OM', norm:74, cat:'avanzato',rec:'Primo livello avanzato. Richiede base consolidata e livelli calibrati da almeno 6 sessioni. Monitorare la comfort station.'},
-        // 50″ — alta densit\u00e0 — cluster alto, ma spostato a destra progressivamente
-        {x:3.2, y:11.5, seq:'Economica', order:'Row/Push → Buffer → Core → Lower',  win:'E50OM', norm:30, cat:'ingresso',rec:'Molti giri ma sequenza leggera. Attenzione: il recupero residuo è minimo — calibrare i livelli con attenzione.'},
-        {x:6.0, y:12.3, seq:'Forza', order:'Buffer → Core → Lower → Row/Push',      win:'E50OM', norm:60, cat:'generale',rec:'Alta densit\u00e0 su stazioni di forza. Qualit\u00e0 tecnica sotto pressione — monitorare il cedimento di forma negli ultimi giri.'},
-        {x:7.8, y:13.1, seq:'Buffer', order:'Core → Lower → Row/Push → Buffer',     win:'E50OM', norm:83, cat:'avanzato',rec:'Avanzato. Buffer ad alta frequenza con recupero minimo. Solo con base aerobica solida e livelli gi\u00e0 testati a 70\u2033.'},
-        {x:9.8, y:12.6, seq:'Metabolica', order:'Lower → Buffer → Row/Push → Core', win:'E50OM', norm:100,cat:'estremo', rec:'Massimo stress metabolico del formato. Riservato a clienti con 8+ sessioni, base consolidata e comfort station raramente usata.'},
-      ];
-      const catCols={
-        ingresso:{dot:'rgba(88,148,100,0.92)', border:'rgba(88,148,100,0.30)', label:'rgba(110,175,120,1)'},
-        generale:{dot:'rgba(190,145,55,0.92)',  border:'rgba(190,145,55,0.30)', label:'rgba(210,160,65,1)'},
-        avanzato:{dot:'rgba(200,110,55,0.92)',  border:'rgba(200,110,55,0.30)', label:'rgba(220,130,70,1)'},
-        estremo: {dot:'rgba(200,70,70,0.92)',   border:'rgba(200,70,70,0.30)',  label:'rgba(220,90,90,1)'},
-      };
-      // Store data globally so initSkipMatrix() can access it
-      window._skipMatrixCombos = combos;
-      window._skipMatrixCats   = catCols;
-
-      h+=`<div style="max-width:884px;margin:0 auto 44px;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,185,140,0.35);text-transform:uppercase;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid rgba(200,185,140,0.08);">12 combinazioni · carico totale di sessione</div>
-        <div style="position:relative;height:420px;"><canvas id="skipMatrix"></canvas></div>
-        <div style="display:flex;gap:16px;margin-top:10px;margin-bottom:18px;flex-wrap:wrap;">
-          ${['ingresso','generale','avanzato','estremo'].map(cat=>{
-            const cc=catCols[cat];
-            return `<span style="display:flex;align-items:center;gap:6px;font-family:'Exo 2',sans-serif;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:${cc.label};opacity:0.75;">
-              <span style="width:8px;height:8px;border-radius:50%;background:${cc.dot};display:inline-block;flex-shrink:0;"></span>${cat}</span>`;
-          }).join('')}
-        </div>
-        <div id="skipMatrixTip" style="padding:16px 20px;border:1px solid rgba(200,185,140,0.08);border-radius:2px;background:rgba(0,0,0,0.18);min-height:68px;">
-          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;">
-            <div id="skipMxName" style="font-family:'Exo 2',sans-serif;font-size:20px;font-weight:600;letter-spacing:2px;color:rgba(215,200,165,0.55);">—</div>
-            <div id="skipMxWin"  style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;letter-spacing:1.5px;color:rgba(200,215,228,0.72);">hover su un punto</div>
-            <div id="skipMxCat"  style="font-family:'Exo 2',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(195,210,225,0.80);margin-left:auto;"></div>
-            <div id="skipMxLoad" style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;color:rgba(180,195,210,0.20);"></div>
-          </div>
-          <div id="skipMxRec" style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(190,202,215,0.40);line-height:1.65;">Passa il cursore su una delle 12 combinazioni.</div>
-          <div id="skipMxOrder" style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:400;letter-spacing:1px;color:rgba(200,215,228,0.60);margin-top:8px;padding-top:8px;border-top:1px solid rgba(200,185,140,0.06);display:none;"></div>
-        </div>
-      </div>`;
-    }
-
-    // BUY MECHANIC
-    if(fmt.buyMechanic){
-      const bm=fmt.buyMechanic;
-      h+=`<div style="max-width:884px;margin:0 auto 24px;display:flex;align-items:baseline;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(200,185,140,0.08);border-bottom:1px solid rgba(200,185,140,0.08);">
-        <span style="font-family:'Exo 2',sans-serif;font-size:17px;font-weight:600;color:rgba(215,198,155,0.85);">${bm.exercise}</span>
-        <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(190,202,215,0.5);">${bm.ratio}</span>
-      </div>
-      <div style="max-width:884px;margin:0 auto 20px;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(210,222,235,0.94);line-height:1.75;">${bm.note}</div>
-      </div>`;
-    }
-
-    // EXPLANATION — the main body text
-    if(fmt.explanation){
-      h+=`<div style="max-width:884px;margin:0 auto 24px;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;color:rgba(210,220,230,0.82);line-height:1.9;">${fmt.explanation}</div>
-      </div>`;
-    }
-
-    // ANALISI button (OPEN only)
-    if(fmt.id==='open-floor'){
+    // analisi (solo Open)
+    if(p.chart){
       h+=`<div style="text-align:center;margin:20px 0 28px;">
-        <button onclick="openOpenChart()" style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.6);background:none;border:1px solid rgba(200,185,140,0.18);padding:7px 18px;cursor:pointer;border-radius:2px;">⬡ Analisi fisiologica 5/8 vs 10/12 reps</button>
+        <button onclick="openOpenChart()" style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.6);background:none;border:1px solid rgba(200,185,140,0.2);border-radius:2px;padding:10px 24px;cursor:pointer;">Analisi fisiologica ›</button>
       </div>`;
     }
 
-    // NOTE OPERATIVE
-    if(fmt.noteOperative&&fmt.noteOperative.length){
-      h+=`<div style="max-width:884px;margin:0 auto;">`;
-      h+=`<div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:500;letter-spacing:3px;color:rgba(200,185,140,0.35);text-transform:uppercase;max-width:884px;margin:0 auto 20px;padding-top:4px;border-top:1px solid rgba(200,185,140,0.1);">Note operative</div>`;
-      fmt.noteOperative.forEach(nota=>{
+    // collegamenti mentali
+    h+=sec('collegamenti');
+    h+=`<div class="sbx-links">${p.link.filter(id=>nodeMap[id]).map(id=>nlink(id,nodeMap[id].name)).join('')}</div>`;
+
+    // note operative
+    if(p.note&&p.note.length){
+      h+=sec('note operative');
+      p.note.forEach(n=>{
         h+=`<div style="max-width:884px;margin:0 auto 20px;">
-          <div style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:500;color:rgba(220,228,235,0.90);margin-bottom:8px;text-align:center;">${nota.title}</div>
-          <div style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;font-style:italic;color:rgba(210,220,232,0.92);line-height:1.9;text-align:center;">${nota.text}</div>
+          <div style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:500;color:rgba(220,228,235,0.90);margin-bottom:8px;text-align:center;">${n.title}</div>
+          <div style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;font-style:italic;color:rgba(210,220,232,0.92);line-height:1.9;text-align:center;">${n.text}</div>
         </div>`;
       });
-      h+=`</div>`;
     }
 
     h+=`</div>`;
   });
 
   h+='</div>';
-
   return h;
 }
 
@@ -6162,7 +5846,7 @@ makeChart('ocB', D.b);
 <div id="open-chart-modal">
   <button id="open-chart-close" onclick="document.getElementById('open-chart-modal').classList.remove('active')">✕ CHIUDI</button>
   <div style="padding:20px 24px;min-height:100vh;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;">
-    <div class="header">OPEN · SEQ-A · Core → Row/Push → Lower → Buffer → Row/Push · Sedentario 35 anni</div>
+    <div class="header">OPEN · focus secondo Upper · Core → Upper A → Lower → Buffer → Upper B · Sedentario 35 anni</div>
 
 
 <div class="charts-row">
