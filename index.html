@@ -770,6 +770,14 @@ body::before{
   .sbx-mix-h,.sbx-mix-r{grid-template-columns:90px 1fr 1fr 1fr;}
 }
 
+.sbx-conti{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,185,140,0.06);margin-bottom:12px;}
+.sbx-conti div{background:#0a0908;padding:14px 16px;}
+.sbx-conti b{display:block;font-family:'Exo 2',sans-serif;font-size:26px;font-weight:600;color:var(--pc);margin-bottom:4px;}
+.sbx-conti span{font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;color:rgba(200,212,225,0.72);line-height:1.5;}
+.sbx-attese{display:flex;flex-direction:column;margin-bottom:8px;}
+.sbx-attese div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid rgba(200,185,140,0.05);font-family:'Exo 2',sans-serif;font-size:14px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.6;}
+.sbx-attese b{font-weight:600;color:rgba(230,220,195,0.95);}
+@media(max-width:700px){.sbx-conti{grid-template-columns:1fr;}.sbx-attese div{grid-template-columns:70px 1fr;}}
 /* ── SECTION WRAPPER ── */
 .dp-section{max-width:884px;margin:0 auto 36px;}
 
@@ -2544,10 +2552,10 @@ function renderDetraining(){
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;">
       ${[
-        {id:'open-floor',nome:'OPEN',criterio:'Calibrazione e gate si leggono nelle ultime visite alla stazione.',uno:'Meno visite a settimana: ogni gate arriva più tardi. Non anticiparlo.'},
-        {id:'load',nome:'LOAD',criterio:'Un esercizio è maturo dopo 12 sessioni in ipertrofia.',uno:'12 sessioni = 12 settimane.'},
+        {id:'open-floor',nome:'OPEN',criterio:'Ha una fine. Calibrazione e gate si leggono nelle ultime visite alla stazione.',uno:'Meno visite a settimana: ogni gate arriva più tardi. Non anticiparlo.'},
+        {id:'load',nome:'LOAD',criterio:'Nessuna fine. Un esercizio in ipertrofia è maturo dopo 12 sessioni.',uno:'12 sessioni = 12 settimane.'},
         {id:'self',nome:'SELF',criterio:'Ciclo di 10 round, 2 a seduta.',uno:'5 sedute = 5 settimane per un cambio.'},
-        {id:'move',nome:'MOVE',criterio:'Prototipo: criterio di passaggio non ancora definito.',uno:'—'}
+        {id:'move',nome:'MOVE',criterio:'Si costruisce di volta in volta: non c’è un criterio di passaggio.',uno:'—'}
       ].map(r=>`
       <div style="display:grid;grid-template-columns:80px 1fr 1fr;gap:16px;align-items:center;padding:10px 14px;background:rgba(0,0,0,0.10);border-left:2px solid rgba(200,185,140,0.25);border-radius:0 2px 2px 0;">
         <div>${plink(r.id,r.nome)}</div>
@@ -5476,9 +5484,9 @@ function renderSandbox(){
     ${sec('i protocolli')}
     <div class="sbx-cards">
       ${card('open','open-floor','OPEN','5 stazioni, ordine libero, progressione per livelli')}
-      ${card('load','load','LOAD','Open + ipertrofia su Upper e Lower')}
-      ${card('self','self','SELF','il cliente costruisce il round: il posto decide le serie')}
-      ${card('move','move','MOVE','blocchi da 2 esercizi: 50 movimenti, poi cardio')}
+      ${card('load','load','LOAD','evoluzione di Open: le stazioni muscolari passano all’ipertrofia')}
+      ${card('self','self','SELF','evoluzione di Open: il cliente sceglie dove mettere la fatica')}
+      ${card('move','move','MOVE','per l’anziano: mobilità e attivazioni blande, alternate a cardio')}
     </div>
     <div class="sbx-altri">
       <div><b style="color:${C.lift}">LIFT</b> in arrivo — non esiste ancora.</div>
@@ -5509,9 +5517,9 @@ function renderSandbox(){
     ],
     passi:[
       `<b>Scegli il focus.</b> È la quinta stazione: Cardio Tempo, oppure una seconda stazione di Upper, Lower, Core o Buffer.`,
-      `<b>Calibrazione.</b> Ogni famiglia deve arrivare al suo target in modo stabile: Upper, Lower, Core 8–12 rep · Buffer 6–8 rep · Cardio Tempo ≥ 1'30" continui. In questa fase il cambio esercizio è libero.`,
+      `<b>Calibrazione.</b> Ogni famiglia deve arrivare al suo target in modo stabile: Upper, Lower, Core 8–12 rep · Buffer 6–8 rep · Cardio Tempo ≥ 1'30" continui. `,
       `<b>Progressione.</b> Le stazioni salgono di livello (L1 → L2 → L3) in un ordine fisso, diverso per ogni focus. Si sale solo se il gate è superato.`,
-      `<b>Fine progressione.</b> Si valuta il cambio di protocollo.`
+      `<b>Fine.</b> Ogni progressione di Open ha un inizio, un ordine logico e una fine. Alla fine si valuta il passaggio a ${plink('load','Load')} o ${plink('self','Self')}.`
     ],
     extra:`${sec('il focus e l’ordine di progressione')}
       <div class="sbx-focus">
@@ -5528,6 +5536,7 @@ function renderSandbox(){
       </div>
       <div class="sbx-txt sbx-small">Gate = la condizione per salire. Esempi: Upper regge grip, scapole e ROM nelle ultime visite · Core non va in apnea (${nlink('respirazione','competizione respiratoria')}) · Buffer tiene il ritmo tra respiro e gesto (${nlink('buffer','buffer capacity')}).</div>`,
     guarda:[
+      'Programmazione: poca. Open è flessibile — gli esercizi si possono cambiare anche se la stazione non è ancora salita di livello.',
       'Le reps minime non si dicono al cliente: il numero serve al PT.',
       'Un target è calibrato quando è stabile, non quando è riuscito una volta.',
       'Il gate si legge nelle ultime visite alla stazione, non nella sessione migliore.'
@@ -5545,9 +5554,9 @@ function renderSandbox(){
     chart:true
   },
   {
-    id:'load', c:C.load, num:'02', name:'LOAD', tag:'open + ipertrofia', stato:'prototipo',
+    id:'load', c:C.load, num:'02', name:'LOAD', tag:'evoluzione di Open · ipertrofia', stato:'prototipo',
     sceglie:'Nella parte Open il cliente sceglie ancora ordine e reps. In ipertrofia segue serie e carichi.',
-    regole:['6 stazioni','1–3 in ipertrofia','3 serie · pausa 60–120"','Open: 50\' − 10\' per stazione in ipertrofia','maturo a 12 sessioni'],
+    regole:['6 stazioni','1–3 in ipertrofia','3 serie · pausa 60–120"','Open: 50\' − 10\' per stazione in ipertrofia','nessuna fine'],
     stazioni:[
       {n:'Upper A',c:F.Upper,es:'può andare in ipertrofia'},
       {n:'Upper B',c:F.Upper,es:'può andare in ipertrofia'},
@@ -5557,12 +5566,13 @@ function renderSandbox(){
       {n:'Cardio',c:F.Cardio,es:'resta in Open'}
     ],
     passi:[
-      `<b>Due zone.</b> Le stazioni di forza (Upper A, Upper B, Lower) possono passare in ${nlink('ipertrofia','ipertrofia')}. Buffer, Core e Cardio restano sempre in Open.`,
-      `<b>Almeno una, massimo tre.</b> In ipertrofia c'è sempre almeno una stazione, al massimo tutte e tre.`,
+      `<b>Evoluzione di Open.</b> Dentro restano Buffer, Core e Cardio: è il blocco Open, che continua a lavorare su ${nlink('base-aerobica','base aerobica')} e intensità — media, per il sedentario.`,
+      `<b>Le stazioni muscolari vengono promosse.</b> Upper A, Upper B e Lower passano nel tempo all'${nlink('ipertrofia','ipertrofia')}: lavoro più classico, serie e carichi.`,
+      `<b>Almeno una, massimo tre</b> stazioni in ipertrofia.`,
       `<b>Il tempo si sposta.</b> Ogni stazione in ipertrofia toglie 10 minuti alla parte Open: 1 → 40', 2 → 30', 3 → 20'.`,
       `<b>In ipertrofia:</b> 3 serie, pausa libera fra 60 e 120", carico e reps segnati.`,
-      `<b>In Open:</b> Buffer, Core e Cardio hanno la loro progressione — quella del focus Cardio Tempo di Open senza i passi di Upper e Lower. Gate uguali a Open.`,
-      `<b>Maturazione.</b> Un esercizio è maturo dopo 12 sessioni in ipertrofia. La barra di maturazione dice quanto manca alla fine di Load.`
+      `<b>Nel blocco Open:</b> Buffer, Core e Cardio hanno la loro progressione — quella del focus Cardio Tempo di Open senza i passi di Upper e Lower. Gate uguali a Open.`,
+      `<b>Nessuna fine.</b> Load non è una progressione chiusa come Open. Un esercizio in ipertrofia è maturo dopo 12 sessioni.`
     ],
     extra:`${sec('passaggi di zona')}
       <div class="sbx-two">
@@ -5570,6 +5580,7 @@ function renderSandbox(){
         <div><b>Ipertrofia → Open</b><span>Serve un motivo scritto.</span></div>
       </div>`,
     guarda:[
+      'Programmazione: serve, almeno un po\' — serie, carichi, quando promuovere una stazione.',
       'La maturazione si conta in sessioni, non in kg: il carico cresce prima del connettivo (' + nlink('timing','timing adattamenti') + ').',
       'Il warm-up è una riga libera: va scritto prima della sessione (' + nlink('warmup-cooldown','warm-up') + ').',
       'Beta-bloccanti: nessuna stazione vietata, ma Load si regola a sensazione e non sulla FC (' + nlink('controindicazioni','red flags') + ').'
@@ -5577,8 +5588,8 @@ function renderSandbox(){
     link:['ipertrofia','guadagni-neurali','timing','emodinamica','densita','controindicazioni']
   },
   {
-    id:'self', c:C.self, num:'03', name:'SELF', tag:'il cliente costruisce il round', stato:'prototipo',
-    sceglie:'Il cliente decide il posto di ogni famiglia nel round — e quindi quante serie le dà.',
+    id:'self', c:C.self, num:'03', name:'SELF', tag:'evoluzione di Open · responsabilità', stato:'prototipo',
+    sceglie:'Il cliente prende posizione: sceglie dove mettere la fatica — aerobica, alta intensità o muscolare.',
     regole:['5 famiglie','2 round a seduta','posto = serie','Cardio Tempo 1\'30" per posto','ciclo di 10 round'],
     stazioni:[
       {n:'Upper',c:F.Upper,es:'un esercizio per famiglia'},
@@ -5592,9 +5603,25 @@ function renderSandbox(){
       `<b>Il cliente mette in fila le 5 famiglie.</b> Il posto decide le serie: 1° posto 1 serie … 5° posto 5 serie. Cardio Tempo: 1'30" per posto (1° = 1'30", 5° = 7'30").`,
       `<b>Regola del primo.</b> Chi apre un round non apre il successivo — anche tra una seduta e l'altra.`,
       `<b>Ciclo di 10 round</b> (5 sedute da 2 round). Si conta il posto medio di ogni famiglia.`,
-      `<b>Il cambio.</b> A fine ciclo cambia l'esercizio della famiglia con il posto medio più basso: quella che il cliente ha messo più spesso in testa, cioè a cui ha dato meno serie. A pari merito cambiano tutte e due.`
+      `<b>Il cambio.</b> A fine ciclo cambia l'esercizio della famiglia usata di meno: quella con il posto medio più basso, cioè messa più spesso in testa. A pari merito cambiano tutte e due.`,
+      `<b>Il lato psicologico.</b> Gestendo l'ordine nel tempo, il cliente si tiene gli esercizi che gli piacciono e gli riescono meglio — facendone di più.`
     ],
-    extra:`${sec('la coda: cosa sta allenando')}
+    extra:`${sec('5 sedute: i conti')}
+      <div class="sbx-conti">
+        <div><b>30</b><span>posti a seduta (2 round × 1+2+3+4+5)<br>serie per 4 famiglie, minuti per Cardio Tempo</span></div>
+        <div><b>15–50</b><span>serie per famiglia in 5 sedute<br>(minimo 15: non può aprire due round di fila)</span></div>
+        <div><b>22'30"–75'</b><span>Cardio Tempo in 5 sedute<br>(sempre in testa ↔ sempre in coda)</span></div>
+      </div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:10px;">Conti dalle regole del protocollo, non misure. La fatica sulle 5 serie da qualche parte va messa: la famiglia in coda prende fino a 10 serie a seduta, quella in testa almeno 3 (1 + 2).</div>
+      <div class="sbx-attese">
+        <div><b>Cosa aspettarsi</b><span>5 sedute = 2–3 settimane a 2x, 5 settimane a 1x. Stima dai tempi del blocco ${nlink('timing','Timing')}.</span></div>
+        <div><b style="color:#78cd9b">Sì</b><span>${nlink('guadagni-neurali','Guadagni neurali')} — soprattutto sulla famiglia in coda: più serie, più reclutamento e coordinazione.</span></div>
+        <div><b style="color:#78cd9b">Sì</b><span>Prime risposte aerobiche (volume plasmatico, risposta del VO₂ più rapida) se in coda ci sono Cardio Tempo o Buffer.</span></div>
+        <div><b style="color:#e08a6a">No</b><span>Ipertrofia reale: entro 4 sessioni è edema, la crescita modesta arriva verso le 10 (${nlink('ipertrofia','Ipertrofia')}).</span></div>
+        <div><b style="color:#e08a6a">No</b><span>${nlink('capillarizzazione','Capillari')}, mitocondri, connettivo: settimane, non sedute.</span></div>
+      </div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:26px;">Quello che 5 sedute dicono davvero è la scelta: dove il cliente mette la fatica.</div>
+      ${sec('la coda: cosa sta allenando')}
       <div class="sbx-txt sbx-small" style="margin-bottom:14px;">I posti 3-4-5 sono la coda: lì ci sono più serie e più fatica, è lo stimolo che allena. Ogni famiglia porta tre cose in misura diversa (valori della Sandbox: scelte, non misure).</div>
       <div class="sbx-mix">
         <div class="sbx-mix-h"><span></span><span>Aerobico</span><span>Intensità</span><span>Forza</span></div>
@@ -5604,6 +5631,7 @@ function renderSandbox(){
         }).join('')}
       </div>`,
     guarda:[
+      'Programmazione: poca. La logica di cambio è dentro il protocollo.',
       'Il posto medio è un dato di ' + nlink('interocezione','interocezione') + ': dice cosa il cliente evita e cosa cerca.',
       'Non si corregge l\'ordine: la scelta è il protocollo (' + nlink('motivazione','autonomia') + ').',
       'Se il round 2 salta, i round diventano dispari: il cambio può cadere tra il round 1 e il round 2.'
@@ -5611,9 +5639,9 @@ function renderSandbox(){
     link:['interocezione','motivazione','governor','buffer','densita','base-aerobica']
   },
   {
-    id:'move', c:C.move, num:'04', name:'MOVE', tag:'basi · blocchi', stato:'prototipo',
+    id:'move', c:C.move, num:'04', name:'MOVE', tag:'anziano · mobilità', stato:'prototipo',
     sceglie:'Il cliente decide come dividere i 50 movimenti tra i due esercizi.',
-    regole:['blocchi: 2 esercizi + cardio','50 movimenti per blocco','divisione libera (25-25, 10-40…)','poi cardio','durata cardio: da decidere'],
+    regole:['niente gesti tecnici','niente carico','blocchi: 2 esercizi + cardio','50 movimenti per blocco','divisione libera (25-25, 10-40…)','poi cardio','durata cardio: da decidere'],
     stazioni:[
       {n:'In piedi',c:'rgba(215,200,165,0.9)',es:''},
       {n:'Seduto',c:'rgba(215,200,165,0.9)',es:''},
@@ -5622,13 +5650,16 @@ function renderSandbox(){
       {n:'Cardio',c:F.Cardio,es:''}
     ],
     passi:[
+      `<b>Pensato per l'anziano.</b> Niente gesti tecnici, niente carico: solo mobilità e attivazioni blande, alternate a cardio.`,
+      `<b>Si costruisce di volta in volta.</b> Nelle note si tiene traccia di cosa serve al cliente; poi si creano o si inseriscono blocchi coerenti con i suoi obiettivi e le sue limitazioni.`,
       `<b>Il PT costruisce i blocchi:</b> 2 esercizi + 1 cardio. Gli esercizi sono quelli che nella pagina Esercizi hanno una posizione in "Prot. Fil".`,
       `<b>Posizioni a terra.</b> Un blocco con un esercizio prono/supino o in quadrupedia chiede l'SRT.`,
       `<b>In seduta</b> il PT mette in fila i blocchi.`,
       `<b>50 movimenti in tutto</b> tra i due esercizi, divisi come vuole il cliente. Fatti i 50, si passa al cardio.`
     ],
-    extra:`<div class="sbx-txt sbx-small">Sulla mappa Move sta in basso: basi (aerobica, mobilità, schemi di movimento) e SRT. È il protocollo con la difficoltà più bassa.</div>`,
+    extra:`<div class="sbx-txt sbx-small">Sulla mappa Move sta in basso: basi (aerobica, mobilità, schemi di movimento) e SRT. È il protocollo con la difficoltà più bassa. Non ha una progressione: si adatta seduta per seduta.</div>`,
     guarda:[
+      'Le note del cliente sono la programmazione: lì si scrive cosa gli serve e cosa evitare (' + nlink('controindicazioni','red flags') + ').',
       'Come divide i 50: è la prima lettura delle sue preferenze.',
       'Scendere e salire da terra è già lavoro: l\'SRT è parte del protocollo, non un test a parte.'
     ],
