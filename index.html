@@ -778,6 +778,42 @@ body::before{
 .sbx-attese div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid rgba(200,185,140,0.05);font-family:'Exo 2',sans-serif;font-size:14px;font-weight:300;color:rgba(210,222,235,0.90);line-height:1.6;}
 .sbx-attese b{font-weight:600;color:rgba(230,220,195,0.95);}
 @media(max-width:700px){.sbx-conti{grid-template-columns:1fr;}.sbx-attese div{grid-template-columns:70px 1fr;}}
+
+/* ── COMUNICAZIONE ── */
+.com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
+.com b{font-weight:500;color:rgba(238,226,214,0.98);}
+.com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
+.com-sec{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.75);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(205,130,110,0.10);}
+.com-list{margin-bottom:32px;}
+.com-list p{font-size:16px;font-weight:300;line-height:1.8;color:rgba(218,228,238,0.94);margin:0 0 14px;}
+.com-sala{list-style:none;margin:0 0 32px;padding:0;}
+.com-sala li{position:relative;padding:8px 0 8px 20px;font-size:16px;font-weight:300;line-height:1.7;color:rgba(218,228,238,0.94);border-bottom:1px solid rgba(205,130,110,0.05);}
+.com-sala li::before{content:'';position:absolute;left:0;top:19px;width:8px;height:1px;background:rgba(215,145,125,0.8);}
+.com-grid3,.com-grid2{display:grid;gap:1px;background:rgba(205,130,110,0.08);margin-bottom:32px;}
+.com-grid3{grid-template-columns:repeat(3,1fr);}
+.com-grid2{grid-template-columns:repeat(2,1fr);}
+.com-grid3 div,.com-grid2 div{background:#0a0908;padding:16px 18px;}
+.com-grid3 b,.com-grid2 b{display:block;font-size:15px;font-weight:600;color:rgba(225,160,140,0.95);margin-bottom:4px;}
+.com-grid3 em{display:block;font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.5);margin-bottom:8px;}
+.com-grid3 span,.com-grid2 span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);}
+.com-fasi{display:flex;flex-direction:column;gap:1px;background:rgba(205,130,110,0.08);margin-bottom:32px;}
+.com-fasi div{display:grid;grid-template-columns:28px 150px 1fr;gap:12px;align-items:baseline;background:#0a0908;padding:12px 16px;}
+.com-fasi i{font-style:normal;font-weight:700;color:rgba(225,160,140,0.9);}
+.com-fasi span{font-size:14px;font-weight:300;color:rgba(210,222,235,0.88);}
+.com-frasi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px;}
+.com-frasi>div{padding:14px 18px;border-left:2px solid;display:flex;flex-direction:column;gap:6px;}
+.com-frasi .si{border-color:rgba(120,205,155,0.6);background:rgba(120,205,155,0.03);}
+.com-frasi .no{border-color:rgba(225,110,100,0.6);background:rgba(225,110,100,0.03);}
+.com-frasi b{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,212,225,0.55)!important;}
+.com-frasi span{font-size:15px;font-weight:300;font-style:italic;color:rgba(225,232,240,0.92);}
+.com-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:28px;}
+.com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
+@media(max-width:700px){
+  .com-idea{font-size:18px;padding:20px 12px 24px;}
+  .com-grid3,.com-grid2,.com-frasi{grid-template-columns:1fr;}
+  .com-fasi div{grid-template-columns:22px 1fr;}
+  .com-fasi span{grid-column:2;}
+}
 /* ── SECTION WRAPPER ── */
 .dp-section{max-width:884px;margin:0 auto 36px;}
 
@@ -1087,6 +1123,10 @@ document.addEventListener('keydown',function(e){
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(138,150,162,0.45);"></span>Operatività
     </span>
 
+    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(205,130,110,0.62);">
+      <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(205,130,110,0.62);box-shadow:0 0 5px rgba(205,130,110,0.35);"></span>Comunicazione
+    </span>
+
     <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(210,218,225,0.45);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(215,222,228,0.45);border:1px dashed rgba(215,222,228,0.18);"></span>Neutrali
     </span>
@@ -1137,6 +1177,11 @@ const nodes=[
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
+{id:'proprieta',name:'La Proprietà',practicality:9.2,description:'',connections:[]},
+{id:'parlare-tacere',name:'Parlare e Tacere',practicality:9.25,description:'',connections:[]},
+{id:'mostrare-sentire',name:'Mostrare e Sentire',practicality:9.35,description:'',connections:[]},
+{id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
+{id:'economia',name:'Economia',practicality:9.4,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
 {id:'resoconto',name:'Resoconto',practicality:9.5,description:'',connections:[]},
 {id:'controindicazioni',name:'Red Flags',practicality:7,description:'Le 7 condizioni fisiologiche che il certificato medico non agonistico non filtra e che cambiano radicalmente cosa puoi programmare. Non sei un medico — ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
@@ -1217,6 +1262,12 @@ const nodeCatMap = {
   // ── PSICOFISIOLOGIA ────────────────────────────────────────
   'motivazione':       {border:'rgba(85,128,178,0.36)',  led:'rgba(85,128,178,0.55)'},
   'tre-muri':          {border:'rgba(85,128,178,0.36)',  led:'rgba(85,128,178,0.55)'},
+  // ── COMUNICAZIONE ──────────────────────────────────────────
+  'economia':          {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
+  'mostrare-sentire':  {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
+  'triangolo':         {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
+  'parlare-tacere':    {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
+  'proprieta':         {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   // ── OPERATIVITÀ ────────────────────────────────────────────
   'densita':           {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
   'warmup-cooldown':   {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
@@ -1555,13 +1606,18 @@ function openNode(id,cellEl){
     'emodinamica':    ()=>renderEmodinamica(),
     'respirazione':   ()=>renderRespirazione(),
     'tre-muri':       ()=>renderTreMuri(),
+    'economia':       ()=>renderCom('economia'),
+    'mostrare-sentire':()=>renderCom('mostrare-sentire'),
+    'triangolo':      ()=>renderCom('triangolo'),
+    'parlare-tacere': ()=>renderCom('parlare-tacere'),
+    'proprieta':      ()=>renderCom('proprieta'),
     'sandbox':        ()=>renderSandbox(),
     'resoconto':      ()=>renderResoconto(),
     'controindicazioni':()=>renderControindicazioni(),
   };
   // Nodes that should not have their own name autolinked (self-reference)
   // Sandbox and Governor are fully self-contained — skip autolink entirely
-  const _noAutolink = new Set(['sandbox','governor']);
+  const _noAutolink = new Set(['sandbox','governor','economia','mostrare-sentire','triangolo','parlare-tacere','proprieta']);
 
   if(_renderMap[id]){
     const html = _renderMap[id]();
@@ -4973,6 +5029,173 @@ function renderConnettivo(){
   return h;
 }
 
+// ── COMUNICAZIONE ─────────────────────────────────────────────────────────────
+// Cinque blocchi sulla parte comunicativa del lavoro in sala.
+// Struttura di ogni blocco: idea · cosa succede · in sala · frasi · fonti · collegamenti.
+function sbxlink(){
+  return `<span class="sbx-plink" onclick="toggleSandboxSubs(document.querySelector('.node-cell[data-id=sandbox]'))">Sandbox</span>`;
+}
+const COM = {
+  'economia': {
+    idea: 'Il cliente fa il meno possibile. È normale, è giusto, va bene.',
+    succede: [
+      `Il corpo è costruito per risparmiare energia: l'attività fisica che non serve si evita. Non è pigrizia, è biologia (Lieberman).`,
+      `Nel sedentario il risparmio è anche protezione: ${nlink('governor','il governor')} frena prima di un limite reale.`,
+      `Spingere oltre la soglia ventilatoria abbassa il piacere quasi in tutti, e il cliente ricorda il dispiacere: torna meno volentieri (Ekkekakis, ${nlink('steady-state','steady state')}).`
+    ],
+    sala: [
+      `Non spronare. Chi sprona diventa l'aguzzino (→ ${nlink('triangolo','Il Triangolo')}).`,
+      `L'ostacolo lo mette il protocollo, non il PT. Il cliente decide quanto.`,
+      `Il risparmio è un dato da leggere: dove risparmia, cosa evita. In ${plink('self','Self')} è il posto medio.`,
+      `Le reps minime non si dicono al cliente (${plink('open-floor','Open')}).`
+    ],
+    si: ['Come ti è sembrato?', 'Cosa hai sentito qui?'],
+    no: ['Dai, ancora due!', 'Ce la puoi fare di più.'],
+    fonti: ['Lieberman D. (2020) Exercised', 'Ekkekakis P. et al. (2008) Ann Behav Med — intensità e piacere'],
+    link: ['governor','motivazione','steady-state','tre-muri']
+  },
+
+  'mostrare-sentire': {
+    idea: 'L\'esercizio si guarda da dentro, non da fuori.',
+    succede: [
+      `<b>Far vedere</b> passa la forma esterna: il cliente copia la sagoma, come se si guardasse da fuori. Quello che cerchiamo è altro: cosa succede mentre lo fa, e il respiro.`,
+      `<b>Autoimitazione.</b> Prima di muovermi mi penso mentre lo faccio, poi mi imito. Funziona se l'immagine è in prima persona — sentire il movimento — e non in terza — vedermi fare. Le due immagini usano circuiti diversi.`,
+      `<b>Il limite: gli esercizi con un disturbo.</b> Se la gamba si muove per perturbare e il tronco deve stabilizzare, chi pensa solo a muovere la gamba non farà mai l'esercizio. Lì l'immagine giusta è l'effetto: cosa resta fermo, cosa continua (il ${nlink('respirazione','respiro')}).`,
+      `<b>Nota.</b> Per la prestazione del gesto la ricerca preferisce l'attenzione all'esterno, sull'effetto del movimento (Wulf). Il nostro obiettivo è la percezione. Regola: fuori per il gesto, dentro per respiro e sensazioni.`
+    ],
+    sala: [
+      `Le prime volte si mostra, ma poco: una cosa sola. Poi si guida con la voce.`,
+      `Dopo una dimostrazione si sposta l'attenzione: dal PT al corpo del cliente.`,
+      `Negli esercizi con disturbo il compito è ciò che sta fermo. La gamba viene da sé.`,
+      `Come nel metodo Feldenkrais: ognuno cerca cosa vuol dire l'istruzione nel suo corpo, quel giorno.`
+    ],
+    si: ['Non guardare me: dimmi cosa senti.', 'Il bacino resta lì, il respiro continua.'],
+    no: ['Fai come me.', 'Muovi la gamba più in alto.'],
+    fonti: ['Stins et al. (2015) — immagine cinestesica vs visiva', 'Wulf & Lewthwaite (2016) — teoria OPTIMAL', 'Palmer (2017) — Feldenkrais negli anziani'],
+    link: ['interocezione','respirazione','governor','guadagni-neurali']
+  },
+
+  'triangolo': {
+    idea: 'Il cliente ci cerca come salvatori o ci vede come aguzzini. Noi non entriamo in nessuno dei due.',
+    succede: [
+      `Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima. Non è cattiveria: è una difesa comoda.`,
+      `Se il PT accetta un ruolo il gioco parte, e i ruoli girano. Il salvatore stanco diventa persecutore. La vittima accusa il salvatore.`,
+      `Se non lo vedi subito, la disfunzione arriva dopo: il cliente torna ma non cresce. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il PT gestore del comfort.`
+    ],
+    ruoli: [
+      ['Vittima','il cliente','"Io non ce la faccio." "Dimmi tu." "A me non viene."'],
+      ['Salvatore','il PT','Fa al posto suo, toglie la difficoltà, risponde prima che il cliente provi.'],
+      ['Persecutore','il PT','Sprona, insiste, si irrita se il cliente non migliora.']
+    ],
+    uscita: [
+      ['Vittima → Vulnerabile','"Faccio fatica qui" — senza consegnare il problema al PT.'],
+      ['Salvatore → Premuroso','Ascolta, chiede, sostiene senza portare il peso al posto suo.'],
+      ['Persecutore → Assertivo','Limiti chiari e fermi, senza disprezzo: le regole del protocollo.']
+    ],
+    sala: [
+      `Il recinto del ${sbxlink()} fa da Assertivo: le regole sono del protocollo, non del PT.`,
+      `Quando il cliente chiede "dimmi tu", si restituisce la scelta con una domanda.`,
+      `Accorgersi del proprio ruolo: se il PT sente fastidio o pena, è già dentro.`
+    ],
+    si: ['Cosa ti sembra più giusto adesso?', 'Prova, e poi mi dici.'],
+    no: ['Lascia, faccio io.', 'Te l\'avevo detto.'],
+    fonti: ['Karpman S. (1968) — triangolo drammatico', 'Choy A. (1990) Transactional Analysis Journal — triangolo del vincitore'],
+    link: ['tre-muri','motivazione','interocezione']
+  },
+
+  'parlare-tacere': {
+    idea: 'Il silenzio è lavoro quanto la parola.',
+    succede: [
+      `<b>Dopo una domanda</b> di solito si aspetta meno di un secondo e mezzo. Con almeno 3 secondi le risposte diventano più lunghe e più pensate (Rowe).`,
+      `<b>Una cosa alla volta.</b> La memoria di lavoro è piccola: il secondo consiglio cancella il primo.`,
+      `<b>Correggere ogni ripetizione</b> rende dipendenti dalla voce del PT: il cliente smette di ascoltare le sue sensazioni. Correggere meno lascia spazio alle sue (ricerca non unanime).`,
+      `<b>Il corpo parla prima.</b> Gli atleti danno più peso al non verbale del coach che alle sue parole. Braccia conserte, sguardo al telefono, un sospiro: il cliente lo legge come giudizio.`
+    ],
+    quando: [
+      ['Tacere','Durante lo sforzo. Durante un muro: il PT non salva, sta. Subito dopo una domanda. Quando il cliente sta cercando.'],
+      ['Parlare','A riposo, tra le serie. Per insegnare il respiro prima che serva. Quando è il cliente a chiedere.']
+    ],
+    sala: [
+      `Non aspettare che abbia capito a parole: aspetta che abbia sentito.`,
+      `Una domanda, poi silenzio. Dopo la risposta, ancora un attimo di silenzio.`,
+      `Posizione: di lato, alla sua altezza, rilassato. Non sopra, non a braccia conserte.`
+    ],
+    si: ['(silenzio)', 'Cosa è cambiato rispetto a prima?'],
+    no: ['Spalle giù, petto su, guarda avanti, respira, stringi…'],
+    fonti: ['Rowe M.B. (1986) J Teacher Educ — tempo di attesa', 'Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
+    link: ['tre-muri','respirazione','interocezione','governor']
+  },
+
+  'proprieta': {
+    idea: 'L\'esperienza è del cliente. Noi diamo gli strumenti e la fiducia, e aspettiamo.',
+    succede: [
+      `Il miglioramento che conta non è fisico: è che il cliente è più indipendente, fa le cose, le capisce.`,
+      `<b>Fiducia in sé.</b> La fonte più forte è riuscire in prima persona; le parole del PT contano meno (Bandura). In uno studio su anziani, tra le fonti della fiducia solo i risultati ottenuti hanno predetto l'attività fisica.`,
+      `<b>Il riflesso di correzione.</b> Voler aggiustare o convincere il cliente di solito aumenta la resistenza (colloquio motivazionale).`,
+      `<b>Nota.</b> Dare scelte non fa sempre imparare il gesto più in fretta. Serve ad altro: a far restare il cliente e a farlo sentire padrone di quello che fa (${nlink('motivazione','autonomia')}).`
+    ],
+    fasi: [
+      ['Prime volte','Il PT fa di più: mostra, spiega.'],
+      ['Il recinto',`Il ${sbxlink()}: spazio sicuro, strumenti dentro. Il cliente li gestisce.`],
+      ['Collaborazione','Il cliente prova, sceglie, propone. Il PT accompagna.']
+    ],
+    sala: [
+      `Il ${nlink('respirazione','respiro')} si insegna come strumento suo, non come via di fuga. Se serve a scappare dalla sensazione, il messaggio implicito è "quella sensazione è pericolosa".`,
+      `Il risultato si fa notare al cliente come cosa sua: "l'hai fatto tu".`,
+      `Sulla mappa dei protocolli (nel ${sbxlink()}) l'asse dell'autonomia è proprio questo: da "ricorda gli esercizi" a "prova, scopre, propone".`
+    ],
+    si: ['L\'hai trovato tu, come?', 'Cosa vuoi provare oggi?'],
+    no: ['Visto? Te l\'ho fatto fare io.'],
+    fonti: ['Bandura A. (1977) — autoefficacia', 'Miller & Rollnick — colloquio motivazionale', 'Deci & Ryan — autodeterminazione', 'Deacon et al. (2013) — respiro e esposizione alle sensazioni'],
+    link: ['motivazione','tre-muri','respirazione','interocezione']
+  }
+};
+
+function renderCom(id){
+  const d=COM[id];
+  const C='rgba(205,135,115,';
+  const sec=t=>`<div class="com-sec">${t}</div>`;
+  let h=`<div class="substrati-section"><div class="com">`;
+
+  h+=`<div class="com-idea">${d.idea}</div>`;
+
+  h+=sec('cosa succede');
+  h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
+
+  if(d.ruoli){
+    h+=sec('i ruoli');
+    h+=`<div class="com-grid3">${d.ruoli.map(([r,chi,t])=>`<div><b>${r}</b><em>${chi}</em><span>${t}</span></div>`).join('')}</div>`;
+    h+=sec('l\'uscita — triangolo del vincitore');
+    h+=`<div class="com-grid3">${d.uscita.map(([r,t])=>`<div><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
+  }
+  if(d.quando){
+    h+=sec('quando');
+    h+=`<div class="com-grid2">${d.quando.map(([r,t])=>`<div><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
+  }
+  if(d.fasi){
+    h+=sec('le fasi');
+    h+=`<div class="com-fasi">${d.fasi.map(([r,t],i)=>`<div><i>${i+1}</i><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
+  }
+
+  h+=sec('in sala');
+  h+=`<ul class="com-sala">${d.sala.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+  h+=sec('frasi');
+  h+=`<div class="com-frasi">
+    <div class="si"><b>sì</b>${d.si.map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="no"><b>no</b>${d.no.map(x=>`<span>${x}</span>`).join('')}</div>
+  </div>`;
+
+  h+=sec('collegamenti');
+  h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}${
+    Object.keys(COM).filter(x=>x!==id).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
+
+  h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
+
+  h+=`</div></div>`;
+  return h;
+}
+
 function renderTreMuri(){
 
   function sec(label,color,sub){
@@ -5104,6 +5327,10 @@ function renderTreMuri(){
     +"</div>";
 
 
+
+  h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
+    +"Comunicazione: "+nlink('triangolo','Il Triangolo')+" &middot; "+nlink('parlare-tacere','Parlare e Tacere')+" &middot; "+nlink('proprieta','La Proprietà')
+    +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("I cinque muri","rgba(180,195,210,0.85)","fisiologia, sedentario, meccanismo")
