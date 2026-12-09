@@ -5299,15 +5299,7 @@ function comStrip(id){
 function renderComIntro(){
   const card=id=>`<div class="com-card" onclick="openNodeById('${id}')"><b>${nodeMap[id].name}</b><span>${COM[id].idea}</span></div>`;
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Con il sedentario la seconda pesa spesso più della prima: lo stesso esercizio, proposto in due modi, produce due esperienze diverse.</div>`;
-  h+=`<div class="com-sec">il principio</div>`;
-  h+=`<div class="com-list">
-    <p>Il cliente tende a risparmiare energia. È normale: va rispettato, non alimentato.</p>
-    <p>Il PT non sprona. Fornisce gli strumenti, dà fiducia e aspetta che il cliente, con il suo aiuto, senta di migliorare.</p>
-    <p>Il miglioramento da cercare non è fisico: è che il cliente è più indipendente, fa le cose e le capisce. L'esperienza resta sua.</p>
-  </div>`;
-  h+=`<div class="com-sec">i blocchi</div>`;
-  h+=`<div class="com-cards">${COM_IDS.map(card).join('')}</div>`;
+  h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Questa sezione raccoglie la parte comunicativa, divisa nei blocchi del sottomenu.</div>`;
   h+=`<div class="com-sec">agganci nel file</div>`;
   h+=`<div class="com-list"><p style="font-size:14px;color:rgba(200,212,225,0.70);">Passaggi degli altri nodi che riguardano la comunicazione. Cliccando si apre il nodo sul passaggio.</p></div>`;
   COM_IDS.forEach(b=>{
