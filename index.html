@@ -805,6 +805,7 @@ body::before{
 .com-frasi .si{border-color:rgba(120,205,155,0.6);background:rgba(120,205,155,0.03);}
 .com-frasi .no{border-color:rgba(225,110,100,0.6);background:rgba(225,110,100,0.03);}
 .com-frasi b{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,212,225,0.55)!important;}
+.com-frasi em{display:block;font-style:normal;font-size:11px;letter-spacing:1px;color:rgba(200,212,225,0.45);margin-top:2px;}
 .com-frasi span{font-size:15px;font-weight:300;font-style:italic;color:rgba(225,232,240,0.92);}
 .com-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:28px;}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
@@ -1245,7 +1246,7 @@ let activeCell=null;
 
   // Sotto-celle di Comunicazione, subito dopo la cella madre
   if(node.id==='comunicazione'){
-    ['economia','mostrare-sentire','triangolo','parlare-tacere','proprieta'].forEach(cid=>{
+    ['economia','mostrare-sentire','parlare-tacere','proprieta','triangolo'].forEach(cid=>{
       const sub=document.createElement('div');
       sub.className='sandbox-sub com-sub';
       sub.dataset.id=cid;
@@ -5084,89 +5085,48 @@ const COM = {
     succede: [
       `Il corpo è costruito per risparmiare energia: l'attività fisica non necessaria viene evitata (Lieberman).`,
       `Nel sedentario il risparmio è anche protezione: ${nlink('governor','il governor')} frena prima di un limite reale.`,
-      `Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti. Il ricordo della sessione peggiora e con lui la probabilità che il cliente torni (Ekkekakis, ${nlink('steady-state','steady state')}).`
+      `Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti, e la sessione viene ricordata peggio (Ekkekakis, ${nlink('steady-state','steady state')}).`
     ],
     sala: [
-      `Non spronare: lo sprone mette il PT nel ruolo di persecutore (→ ${nlink('triangolo','Il Triangolo')}).`,
-      `L'ostacolo lo mette il protocollo, non il PT. Il cliente decide quanto.`,
-      `Il risparmio è un dato da leggere: dove risparmia, cosa evita. In ${plink('self','Self')} è il posto medio.`,
-      `Le reps minime non si dicono al cliente (${plink('open-floor','Open')}).`
+      `Il lavoro del PT non è spronare il cliente. È dare gli strumenti, dare fiducia e aspettare.`,
+      `Il cliente che fa il minimo ha tre letture possibili: fatica o carico, strategia, blocco esplorativo. Solo l'ultima richiede un intervento (nota di ${plink('open-floor','Open')}).`
     ],
-    si: ['Come ti è sembrato?', 'Cosa hai sentito qui?'],
-    no: ['Dai, ancora due!', 'Ce la puoi fare di più.'],
     fonti: ['Lieberman D. (2020) Exercised', 'Ekkekakis P. et al. (2008) Ann Behav Med — intensità e piacere'],
-    link: ['governor','motivazione','steady-state','tre-muri']
+    link: ['governor','steady-state','motivazione']
   },
 
   'mostrare-sentire': {
     idea: 'Il cliente deve leggere l\'esercizio dall\'interno: sensazioni e respiro, non la forma vista da fuori.',
     succede: [
-      `<b>Far vedere</b> passa la forma esterna: il cliente copia la sagoma, come se si guardasse da fuori. Quello che cerchiamo è altro: cosa succede mentre lo fa, e il respiro.`,
+      `<b>Far vedere</b> passa la forma esterna: il cliente copia la sagoma, come se si guardasse da fuori. Quello che cerchiamo è altro: cosa succede mentre lo fa, e la gestione del ${nlink('respirazione','respiro')}.`,
       `<b>Autoimitazione.</b> Prima di muovermi mi penso mentre lo faccio, poi mi imito. Funziona se l'immagine è in prima persona — sentire il movimento — e non in terza — vedermi fare. Le due immagini usano circuiti diversi.`,
-      `<b>Il limite: gli esercizi con un disturbo.</b> Se la gamba si muove per perturbare e il tronco deve stabilizzare, chi pensa solo a muovere la gamba non farà mai l'esercizio. Lì l'immagine giusta è l'effetto: cosa resta fermo, cosa continua (il ${nlink('respirazione','respiro')}).`,
-      `<b>Nota.</b> Per la prestazione del gesto la ricerca preferisce l'attenzione all'esterno, sull'effetto del movimento (Wulf). Il nostro obiettivo è la percezione. Regola: fuori per il gesto, dentro per respiro e sensazioni.`
+      `<b>Il limite: gli esercizi con un disturbo.</b> Se la gamba si muove per perturbare e il tronco deve stabilizzare, chi pensa solo a muovere la gamba non farà mai l'esercizio. Il compito è ciò che deve restare fermo.`,
+      `<b>Nota.</b> Per la prestazione del gesto la ricerca preferisce l'attenzione all'esterno, sull'effetto del movimento (Wulf). Il nostro obiettivo è la percezione: fuori per il gesto, dentro per respiro e sensazioni.`
     ],
     sala: [
-      `Le prime volte si mostra, ma poco: una cosa sola. Poi si guida con la voce.`,
-      `Dopo una dimostrazione si sposta l'attenzione: dal PT al corpo del cliente.`,
-      `Negli esercizi con disturbo il compito è ciò che deve restare fermo, non l'arto che si muove.`,
-      `Come nel metodo Feldenkrais: ognuno cerca cosa vuol dire l'istruzione nel suo corpo, quel giorno.`
+      `Le prime volte il PT mostra e spiega di più. Poi l'attenzione passa dal PT al corpo del cliente.`,
+      `Nel metodo Feldenkrais si guida solo con la voce: ognuno cerca cosa vuol dire l'istruzione nel suo corpo, quel giorno.`
     ],
-    si: ['Non guardare me: dimmi cosa senti.', 'Il bacino resta lì, il respiro continua.'],
-    no: ['Fai come me.', 'Muovi la gamba più in alto.'],
     fonti: ['Stins et al. (2015) — immagine cinestesica vs visiva', 'Wulf & Lewthwaite (2016) — teoria OPTIMAL', 'Palmer (2017) — Feldenkrais negli anziani'],
-    link: ['interocezione','respirazione','governor','guadagni-neurali']
-  },
-
-  'triangolo': {
-    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di aguzzino. Il PT non accetta nessuno dei due.',
-    succede: [
-      `Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima. Non è cattiveria: è una difesa comoda.`,
-      `Se il PT accetta un ruolo il gioco parte, e i ruoli girano. Il salvatore stanco diventa persecutore. La vittima accusa il salvatore.`,
-      `Se non viene riconosciuto subito, la disfunzione arriva dopo: il cliente torna ma non cresce. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il PT gestore del comfort.`
-    ],
-    ruoli: [
-      ['Vittima','il cliente','"Io non ce la faccio." "Dimmi tu." "A me non viene."'],
-      ['Salvatore','il PT','Fa al posto suo, toglie la difficoltà, risponde prima che il cliente provi.'],
-      ['Persecutore','il PT','Sprona, insiste, si irrita se il cliente non migliora.']
-    ],
-    uscita: [
-      ['Vittima → Vulnerabile','"Faccio fatica qui" — senza consegnare il problema al PT.'],
-      ['Salvatore → Premuroso','Ascolta, chiede, sostiene senza portare il peso al posto suo.'],
-      ['Persecutore → Assertivo','Limiti chiari e fermi, senza disprezzo: le regole del protocollo.']
-    ],
-    sala: [
-      `Il recinto del ${sbxlink()} fa da Assertivo: le regole sono del protocollo, non del PT.`,
-      `Quando il cliente chiede "dimmi tu", si restituisce la scelta con una domanda.`,
-      `Accorgersi del proprio ruolo: se il PT sente fastidio o pena, è già dentro.`
-    ],
-    si: ['Cosa ti sembra più giusto adesso?', 'Prova, e poi mi dici.'],
-    no: ['Lascia, faccio io.', 'Te l\'avevo detto.'],
-    fonti: ['Karpman S. (1968) — triangolo drammatico', 'Choy A. (1990) Transactional Analysis Journal — triangolo del vincitore'],
-    link: ['tre-muri','motivazione','interocezione']
+    link: ['interocezione','respirazione','guadagni-neurali']
   },
 
   'parlare-tacere': {
     idea: 'Il silenzio è uno strumento di lavoro, non un\'assenza di intervento.',
     succede: [
       `<b>Dopo una domanda</b> di solito si aspetta meno di un secondo e mezzo. Con almeno 3 secondi le risposte diventano più lunghe e più pensate (Rowe).`,
-      `<b>Una cosa alla volta.</b> La memoria di lavoro è piccola: il secondo consiglio cancella il primo.`,
+      `<b>Troppe informazioni.</b> Le istruzioni esplicite pesano sulla memoria di lavoro: chi ne ha meno impara peggio (Buszard). Prima di aggiungere un'informazione, il cliente deve aver capito o percepito la precedente.`,
       `<b>Correggere ogni ripetizione</b> rende dipendenti dalla voce del PT: il cliente smette di ascoltare le sue sensazioni. Correggere meno lascia spazio alle sue (ricerca non unanime).`,
-      `<b>Il non verbale.</b> Gli atleti danno più peso al non verbale del coach che alle sue parole. Braccia conserte, sguardo al telefono, un sospiro: il cliente lo legge come giudizio.`
-    ],
-    quando: [
-      ['Tacere','Durante lo sforzo. Durante un muro: il PT non salva, sta. Subito dopo una domanda. Quando il cliente sta cercando.'],
-      ['Parlare','A riposo, tra le serie. Per insegnare il respiro prima che serva. Quando è il cliente a chiedere.']
+      `<b>Il non verbale.</b> Gli atleti danno più peso al non verbale del coach che alle sue parole. Il file lo dice per il ${nlink('governor','governor')}: tensione, aspettativa e fretta del PT arrivano al cliente prima delle parole.`
     ],
     sala: [
-      `Non aspettare che abbia capito a parole: aspetta che abbia sentito.`,
-      `Una domanda, poi silenzio. Dopo la risposta, ancora un attimo di silenzio.`,
-      `Posizione: di lato, alla sua altezza, rilassato. Non sopra, non a braccia conserte.`
+      `Il respiro si insegna a riposo, tra le serie, prima che serva (${nlink('tre-muri','5 Muri')}).`,
+      `Le sensazioni prevedibili si anticipano prima, non si spiegano dopo: DOMS, calo pressorio post-serie.`
     ],
-    si: ['Cosa è cambiato rispetto a prima?'],
-    no: ['Spalle giù, petto su, guarda avanti, respira, stringi…'],
+    si: [['Tra poco potresti sentire la testa leggera per 30 secondi, è normale, passa.','Pressione']],
+    no: [['Attento alla schiena.','Central Governor']],
     fonti: ['Rowe M.B. (1986) J Teacher Educ — tempo di attesa', 'Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
-    link: ['tre-muri','respirazione','interocezione','governor']
+    link: ['governor','tre-muri','emodinamica','respirazione']
   },
 
   'proprieta': {
@@ -5175,38 +5135,48 @@ const COM = {
       `Il miglioramento che conta non è fisico: è che il cliente è più indipendente, fa le cose, le capisce.`,
       `<b>Fiducia in sé.</b> La fonte più forte è riuscire in prima persona; le parole del PT contano meno (Bandura). In uno studio su anziani, tra le fonti della fiducia solo i risultati ottenuti hanno predetto l'attività fisica.`,
       `<b>Il riflesso di correzione.</b> Voler aggiustare o convincere il cliente di solito aumenta la resistenza (colloquio motivazionale).`,
-      `<b>Nota.</b> Dare scelte non fa sempre imparare il gesto più in fretta. Serve ad altro: a far restare il cliente e a farlo sentire padrone di quello che fa (${nlink('motivazione','autonomia')}).`
+      `<b>Nota.</b> Dare scelte non fa sempre imparare il gesto più in fretta. Serve a far restare il cliente e a farlo sentire padrone di quello che fa (${nlink('motivazione','autonomia')}).`
     ],
     fasi: [
       ['Prime volte','Il PT fa di più: mostra, spiega.'],
       ['Il recinto',`Il ${sbxlink()}: spazio sicuro, strumenti dentro. Il cliente li gestisce.`],
-      ['Collaborazione','Il cliente prova, sceglie, propone. Il PT accompagna.']
+      ['Collaborazione','Il cliente gestisce gli strumenti insieme al PT.']
     ],
     sala: [
-      `Il ${nlink('respirazione','respiro')} si insegna come strumento suo, non come via di fuga. Se serve a scappare dalla sensazione, il messaggio implicito è "quella sensazione è pericolosa".`,
-      `Il risultato si fa notare al cliente come cosa sua: "l'hai fatto tu".`,
-      `Sulla mappa dei protocolli (nel ${sbxlink()}) l'asse dell'autonomia descrive questo passaggio: da "ricorda gli esercizi" a "prova, scopre, propone".`
+      `<b>Nota sul respiro.</b> Nelle terapie di esposizione alle sensazioni si discute se la respirazione controllata, usata per "gestire" una sensazione, comunichi che quella sensazione è pericolosa. Il respiro va dato come strumento di regolazione, non come via di fuga.`
     ],
-    si: ['L\'hai trovato tu, come?', 'Cosa vuoi provare oggi?'],
-    no: ['Visto? Te l\'ho fatto fare io.'],
+    si: [['Io sono qui, prova e dimmi come va.','Open'],['Cosa hai notato nel tuo corpo oggi?','Motivazione e Autonomia']],
+    no: [['Sei soddisfatto?','Motivazione e Autonomia']],
     fonti: ['Bandura A. (1977) — autoefficacia', 'Miller & Rollnick — colloquio motivazionale', 'Deci & Ryan — autodeterminazione', 'Deacon et al. (2013) — respiro e esposizione alle sensazioni'],
-    link: ['motivazione','tre-muri','respirazione','interocezione']
+    link: ['motivazione','governor','interocezione']
+  },
+
+  'triangolo': {
+    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di aguzzino. Il PT non accetta nessuno dei due.',
+    succede: [
+      `Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima — "aiutami". Non è cattiveria: è un meccanismo di difesa comodo.`,
+      `Se il PT accetta un ruolo, i ruoli girano: il salvatore stanco diventa persecutore, la vittima accusa il salvatore.`,
+      `Se non viene riconosciuto subito, la disfunzione arriva dopo. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, il PT gestore del suo comfort.`
+    ],
+    uscita: [
+      ['Vittima → Vulnerabile','Riconosce la difficoltà senza consegnarla al PT.'],
+      ['Salvatore → Premuroso','Ascolta e sostiene senza fare al posto del cliente.'],
+      ['Persecutore → Assertivo','Limiti chiari, senza svalutare il cliente.']
+    ],
+    fonti: ['Karpman S. (1968) — triangolo drammatico', 'Choy A. (1990) Transactional Analysis Journal — triangolo del vincitore'],
+    link: ['tre-muri','motivazione']
   }
 };
 
+
 function renderCom(id){
   const d=COM[id];
-  const C='rgba(205,135,115,';
   const sec=t=>`<div class="com-sec">${t}</div>`;
   let h=`<div class="substrati-section"><div class="com">`;
-
   h+=`<div class="com-idea">${d.idea}</div>`;
-
   h+=sec('cosa succede');
   h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
-
-  if(d.ruoli){
-    // Schema: triangolo drammatico (sinistra) e triangolo del vincitore (destra), entrambi rovesciati come in Karpman
+  if(d.uscita){
     const tri=(x,top1,top2,bot,col,tit)=>`
       <text x="${x+150}" y="22" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" letter-spacing="3" fill="rgba(200,212,225,0.55)">${tit}</text>
       <polygon points="${x+40},70 ${x+260},70 ${x+150},230" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
@@ -5220,38 +5190,29 @@ function renderCom(id){
       ${tri(400,'Assertivo','Premuroso','Vulnerabile','rgba(130,200,160,0.90)','TRIANGOLO DEL VINCITORE')}
       <line x1="318" y1="150" x2="382" y2="150" stroke="rgba(200,212,225,0.35)" stroke-width="1"/>
       <polygon points="382,146 390,150 382,154" fill="rgba(200,212,225,0.35)"/>
-      <text x="150" y="160" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.45)">i ruoli girano</text>
-    </svg>
-    <div style="font-size:13px;font-weight:300;color:rgba(200,212,225,0.6);margin-top:6px;">In alto le posizioni "sopra", in basso quella "sotto". Ogni ruolo del triangolo drammatico ha il suo corrispondente nel triangolo del vincitore.</div></div>`;
-    h+=sec('i ruoli');
-    h+=`<div class="com-grid3">${d.ruoli.map(([r,chi,t])=>`<div><b>${r}</b><em>${chi}</em><span>${t}</span></div>`).join('')}</div>`;
+    </svg></div>`;
     h+=sec('l\'uscita — triangolo del vincitore');
     h+=`<div class="com-grid3">${d.uscita.map(([r,t])=>`<div><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
-  }
-  if(d.quando){
-    h+=sec('quando');
-    h+=`<div class="com-grid2">${d.quando.map(([r,t])=>`<div><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
   }
   if(d.fasi){
     h+=sec('le fasi');
     h+=`<div class="com-fasi">${d.fasi.map(([r,t],i)=>`<div><i>${i+1}</i><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
   }
-
-  h+=sec('in sala');
-  h+=`<ul class="com-sala">${d.sala.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-
-  h+=sec('frasi');
-  h+=`<div class="com-frasi">
-    <div class="si"><b>sì</b>${d.si.map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="no"><b>no</b>${d.no.map(x=>`<span>${x}</span>`).join('')}</div>
-  </div>`;
-
+  if(d.sala&&d.sala.length){
+    h+=sec('in sala');
+    h+=`<ul class="com-sala">${d.sala.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  }
+  if(d.si||d.no){
+    const f=arr=>(arr||[]).map(([t,src])=>`<span>${t}<em>${src}</em></span>`).join('');
+    h+=sec('frasi dal file');
+    h+=`<div class="com-frasi">
+      <div class="si"><b>sì</b>${f(d.si)}</div>
+      <div class="no"><b>no</b>${f(d.no)}</div>
+    </div>`;
+  }
   h+=sec('collegamenti');
-  h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}${
-    Object.keys(COM).filter(x=>x!==id).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
-
+  h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
-
   h+=`</div></div>`;
   return h;
 }
@@ -5259,7 +5220,7 @@ function renderCom(id){
 // ── COMUNICAZIONE · AGGANCI ───────────────────────────────────────────────────
 // Passaggi del file che riguardano la comunicazione, raggruppati per blocco.
 // n = nodo (o p = protocollo Sandbox), t = etichetta, q = testo da trovare nella pagina.
-const COM_IDS=['economia','mostrare-sentire','triangolo','parlare-tacere','proprieta'];
+const COM_IDS=['economia','mostrare-sentire','parlare-tacere','proprieta','triangolo'];
 const AGGANCI=[
   {b:'economia', n:'governor', t:'Il rilascio non si accelera con incoraggiamenti', q:'Non si accelera con incoraggiamenti'},
   {b:'economia', p:'open-floor', n:'sandbox', t:'Open · le reps minime non sono un obiettivo', q:'Le reps minime non sono un obiettivo'},
@@ -5487,7 +5448,7 @@ function renderTreMuri(){
 
 
   h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
-    +"Comunicazione: "+nlink('triangolo','Il Triangolo')+" &middot; "+nlink('parlare-tacere','Parlare e Tacere')+" &middot; "+nlink('proprieta','La Proprietà')
+    +"Comunicazione: "+nlink('parlare-tacere','Parlare e Tacere')+" &middot; "+nlink('proprieta','La Proprietà')+" &middot; "+nlink('triangolo','Il Triangolo')
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
@@ -5922,8 +5883,6 @@ function renderSandbox(){
       <div class="sbx-txt sbx-small">Gate = la condizione per salire. Esempi: Upper regge grip, scapole e ROM nelle ultime visite · Core non va in apnea (${nlink('respirazione','competizione respiratoria')}) · Buffer tiene il ritmo tra respiro e gesto (${nlink('buffer','buffer capacity')}).</div>`,
     guarda:[
       'Programmazione: poca. Open è flessibile — gli esercizi si possono cambiare anche se la stazione non è ancora salita di livello.',
-      'Le reps minime non si dicono al cliente: il numero serve al PT.',
-      'Un target è calibrato quando è stabile, non quando è riuscito una volta.',
       'Il gate si legge nelle ultime visite alla stazione, non nella sessione migliore.'
     ],
     link:['governor','interocezione','guadagni-neurali','densita','base-aerobica','respirazione','tre-muri'],
@@ -5966,7 +5925,6 @@ function renderSandbox(){
       </div>`,
     guarda:[
       'Programmazione: serve, almeno un po\' — serie, carichi, quando promuovere una stazione.',
-      'La maturazione si conta in sessioni, non in kg: il carico cresce prima del connettivo (' + nlink('timing','timing adattamenti') + ').',
       'Il warm-up è una riga libera: va scritto prima della sessione (' + nlink('warmup-cooldown','warm-up') + ').',
       'Beta-bloccanti: nessuna stazione vietata, ma Load si regola a sensazione e non sulla FC (' + nlink('controindicazioni','red flags') + ').'
     ],
@@ -6017,8 +5975,6 @@ function renderSandbox(){
       </div>`,
     guarda:[
       'Programmazione: poca. La logica di cambio è dentro il protocollo.',
-      'Il posto medio è un dato di ' + nlink('interocezione','interocezione') + ': dice cosa il cliente evita e cosa cerca.',
-      'Non si corregge l\'ordine: la scelta è il protocollo (' + nlink('motivazione','autonomia') + ').',
       'Se il round 2 salta, i round diventano dispari: il cambio può cadere tra il round 1 e il round 2.'
     ],
     link:['interocezione','motivazione','governor','buffer','densita','base-aerobica']
@@ -6045,8 +6001,6 @@ function renderSandbox(){
     extra:`<div class="sbx-txt sbx-small">Sulla mappa Move sta in basso: basi (aerobica, mobilità, schemi di movimento) e SRT. È il protocollo con la difficoltà più bassa. Non ha una progressione: si adatta seduta per seduta.</div>`,
     guarda:[
       'Le note del cliente sono la programmazione: lì si scrive cosa gli serve e cosa evitare (' + nlink('controindicazioni','red flags') + ').',
-      'Come divide i 50: è la prima lettura delle sue preferenze.',
-      'Scendere e salire da terra è già lavoro: l\'SRT è parte del protocollo, non un test a parte.'
     ],
     link:['base-aerobica','guadagni-neurali','governor','sna','warmup-cooldown']
   }
