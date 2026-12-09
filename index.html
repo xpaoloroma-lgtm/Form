@@ -808,6 +808,8 @@ body::before{
 .com-frasi em{display:block;font-style:normal;font-size:11px;letter-spacing:1px;color:rgba(200,212,225,0.45);margin-top:2px;}
 .com-frasi span{font-size:15px;font-weight:300;font-style:italic;color:rgba(225,232,240,0.92);}
 .com-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:28px;}
+.com-dato{margin:-12px 0 32px;padding:14px 18px;border-left:2px solid rgba(205,130,110,0.45);background:rgba(205,130,110,0.03);font-size:14px;font-weight:300;line-height:1.7;color:rgba(210,222,235,0.88);}
+.com-dato span{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.7);margin-bottom:6px;}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
 @media(max-width:700px){
   .com-idea{font-size:18px;padding:20px 12px 24px;}
@@ -5081,18 +5083,23 @@ function sbxlink(){
 }
 const COM = {
   'economia': {
-    idea: 'Il cliente tende a fare il meno possibile. È un comportamento normale e va lasciato.',
+    idea: 'Il cliente tende a risparmiare energia. È un comportamento normale: va rispettato, non alimentato.',
     succede: [
       `Il corpo è costruito per risparmiare energia: l'attività fisica non necessaria viene evitata (Lieberman).`,
       `Nel sedentario il risparmio è anche protezione: ${nlink('governor','il governor')} frena prima di un limite reale.`,
-      `Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti, e la sessione viene ricordata peggio (Ekkekakis, ${nlink('steady-state','steady state')}).`
+      `<b>La novità.</b> Uno stimolo che coinvolge tutto il corpo è nuovo per il sedentario e non è ancora stato metabolizzato. Il cervello lo tratta come un potenziale danno e porta il corpo in preallarme.`,
+      `<b>Il margine.</b> Il cliente non sa come si sentirà a fine sessione, né in energia né emotivamente, e ha davanti il resto della giornata. Per questo vuole chiudere l'allenamento vicino a ciò che sa di poter gestire, non sfinito.`,
+      `<b>Sopra soglia.</b> Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti (Ekkekakis). Scoprire che lì non succede niente di grave non si può pretendere dal sedentario: si costruisce nel tempo (${nlink('tre-muri','5 Muri')}).`
     ],
     sala: [
-      `Il lavoro del PT non è spronare il cliente. È dare gli strumenti, dare fiducia e aspettare.`,
-      `Il cliente che fa il minimo ha tre letture possibili: fatica o carico, strategia, blocco esplorativo. Solo l'ultima richiede un intervento (nota di ${plink('open-floor','Open')}).`
+      `<b>Rispettare, non alimentare.</b> La gestione dell'economia è del cliente e non va giudicata: nessun segnale che sta facendo poco. Se però viene solo assecondata, il cliente impara che può fare ciò che vuole e il tentativo di fare di più non arriva.`,
+      `<b>Cosa serve.</b> Un obiettivo di miglioramento, un aiuto emotivo più che pratico, fiducia. Il margine si riduce quando il cliente verifica che lo stimolo è gestibile e che dopo sta meglio. Richiede fiducia nel PT e tempo.`,
+      `<b>Il risparmio è un dato.</b> Quale stazione, famiglia, esercizio o protocollo il cliente evita: se ne tiene conto nella programmazione.`,
+      `<b>Un intervallo, non uno stop.</b> Negli esercizi muscolari si lavora indicativamente tra 8 e 12 ripetizioni: è lo spazio in cui muoversi, non una regola. Un numero preciso diventa il punto in cui il cliente si sente autorizzato a essere stanco. Se arriva più volte a 20 l'esercizio è leggero, e l'ideale è che sia lui a dirlo (${nlink('interocezione','"Fanne 10"')}).`
     ],
-    fonti: ['Lieberman D. (2020) Exercised', 'Ekkekakis P. et al. (2008) Ann Behav Med — intensità e piacere'],
-    link: ['governor','steady-state','motivazione']
+    dato: `Baden (2005): corridori a velocità costante, avvisati di correre 10 minuti e poi fatti proseguire. Tra il minuto 10 e l'11 la fatica percepita sale e l'umore cala, a sforzo invariato. La fatica percepita segue il riferimento dato, non solo il lavoro.`,
+    fonti: ['Lieberman D. (2020) Exercised', 'Ekkekakis P. et al. (2008) Ann Behav Med — intensità e piacere', 'Baden D. et al. (2005) Br J Sports Med — durata attesa e fatica percepita'],
+    link: ['governor','tre-muri','interocezione','steady-state']
   },
 
   'mostrare-sentire': {
@@ -5202,6 +5209,9 @@ function renderCom(id){
     h+=sec('in sala');
     h+=`<ul class="com-sala">${d.sala.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   }
+  if(d.dato){
+    h+=`<div class="com-dato"><span>il dato</span>${d.dato}</div>`;
+  }
   if(d.si||d.no){
     const f=arr=>(arr||[]).map(([t,src])=>`<span>${t}<em>${src}</em></span>`).join('');
     h+=sec('frasi dal file');
@@ -5294,7 +5304,7 @@ function renderComIntro(){
   h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Con il sedentario la seconda pesa spesso più della prima: lo stesso esercizio, proposto in due modi, produce due esperienze diverse.</div>`;
   h+=`<div class="com-sec">il principio</div>`;
   h+=`<div class="com-list">
-    <p>Il cliente tende a risparmiare energia. È normale e va lasciato.</p>
+    <p>Il cliente tende a risparmiare energia. È normale: va rispettato, non alimentato.</p>
     <p>Il PT non sprona. Fornisce gli strumenti, dà fiducia e aspetta che il cliente, con il suo aiuto, senta di migliorare.</p>
     <p>Il miglioramento da cercare non è fisico: è che il cliente è più indipendente, fa le cose e le capisce. L'esperienza resta sua.</p>
   </div>`;
