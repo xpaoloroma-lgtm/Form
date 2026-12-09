@@ -814,6 +814,32 @@ body::before{
   .com-fasi div{grid-template-columns:22px 1fr;}
   .com-fasi span{grid-column:2;}
 }
+
+.com-sub.active{background:linear-gradient(90deg,rgba(205,130,110,0.12) 0%,transparent 100%);border-left-color:rgba(215,140,120,0.85);}
+.com-sub:hover{border-left-color:rgba(205,130,110,0.30);}
+.com-sub.active .sandbox-sub-led{background:rgb(225,140,115);box-shadow:0 0 3px rgba(225,140,115,1),0 0 8px rgba(225,140,115,0.7),0 0 18px rgba(225,140,115,0.4);}
+.com-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(205,130,110,0.08);margin-bottom:36px;}
+.com-card{background:#0a0908;padding:16px 20px;cursor:pointer;border-left:2px solid rgba(205,130,110,0.55);transition:background .15s;}
+.com-card:hover{background:#12100d;}
+.com-card:last-child:nth-child(odd){grid-column:1/-1;}
+.com-card b{display:block;font-size:16px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(225,160,140,0.95);margin-bottom:6px;}
+.com-card span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.85);}
+.com-ag{margin-bottom:22px;}
+.com-ag-h{font-size:15px;font-weight:500;margin-bottom:6px;}
+.com-ag-r{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:8px 10px;font-size:14px;font-weight:300;line-height:1.55;color:rgba(212,222,233,0.90);border-bottom:1px solid rgba(205,130,110,0.06);cursor:pointer;transition:background .15s;}
+.com-ag-r:hover{background:rgba(205,130,110,0.06);}
+.com-ag-r span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(215,145,125,0.75);padding-top:2px;}
+.com-strip{max-width:884px;margin:24px auto 40px;padding:16px 20px;border-left:2px solid rgba(205,130,110,0.45);background:rgba(205,130,110,0.03);font-family:'Exo 2',sans-serif;}
+.com-strip-h{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.75);margin-bottom:10px;}
+.com-strip-r{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:14px;font-weight:300;color:rgba(212,222,233,0.88);border-bottom:1px solid rgba(205,130,110,0.05);}
+.com-strip-a{white-space:nowrap;}
+@keyframes comHit{0%{background:rgba(225,140,115,0.22);}100%{background:transparent;}}
+.com-hit{animation:comHit 2.2s ease-out;border-radius:2px;}
+@media(max-width:700px){
+  .com-cards{grid-template-columns:1fr;}
+  .com-ag-r{grid-template-columns:1fr;gap:2px;}
+  .com-strip-r{flex-direction:column;gap:2px;}
+}
 /* ── SECTION WRAPPER ── */
 .dp-section{max-width:884px;margin:0 auto 36px;}
 
@@ -1177,6 +1203,7 @@ const nodes=[
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
+{id:'comunicazione',name:'Comunicazione',practicality:9.7,description:'',connections:[]},
 {id:'proprieta',name:'La Proprietà',practicality:9.2,description:'',connections:[]},
 {id:'parlare-tacere',name:'Parlare e Tacere',practicality:9.25,description:'',connections:[]},
 {id:'mostrare-sentire',name:'Mostrare e Sentire',practicality:9.35,description:'',connections:[]},
@@ -1203,7 +1230,7 @@ const grid=document.getElementById('cells-grid');
 let activeCell=null;
 
 // sort P10→P1 descending; Situazione appended separately at bottom
-[...nodes].filter(n=>n.id!=='situazione').sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
+[...nodes].filter(n=>n.id!=='situazione' && !['economia','mostrare-sentire','triangolo','parlare-tacere','proprieta'].includes(n.id)).sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
   const cell=document.createElement('div');
   const isOther = node.id !== 'situazione';
   cell.className='node-cell';
@@ -1216,6 +1243,18 @@ let activeCell=null;
   }
   grid.appendChild(cell);
 
+  // Sotto-celle di Comunicazione, subito dopo la cella madre
+  if(node.id==='comunicazione'){
+    ['economia','mostrare-sentire','triangolo','parlare-tacere','proprieta'].forEach(cid=>{
+      const sub=document.createElement('div');
+      sub.className='sandbox-sub com-sub';
+      sub.dataset.id=cid;
+      sub.dataset.catLed='rgba(205,130,110,0.58)';
+      sub.innerHTML=`<span class="sandbox-sub-name">${nodeMap[cid].name}</span><div class="sandbox-sub-led"></div>`;
+      sub.addEventListener('click',()=>openNode(cid,sub));
+      grid.appendChild(sub);
+    });
+  }
   // Add sandbox sub-cells right after the sandbox cell
   if(node.id==='sandbox'){
     const sandboxFormats=[
@@ -1263,6 +1302,7 @@ const nodeCatMap = {
   'motivazione':       {border:'rgba(85,128,178,0.36)',  led:'rgba(85,128,178,0.55)'},
   'tre-muri':          {border:'rgba(85,128,178,0.36)',  led:'rgba(85,128,178,0.55)'},
   // ── COMUNICAZIONE ──────────────────────────────────────────
+  'comunicazione':     {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'economia':          {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'mostrare-sentire':  {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'triangolo':         {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
@@ -1396,7 +1436,7 @@ const FLOW_EDGES = [
 // ── END FLOWCHART ─────────────────────────────────────────────────────────────
 
 function openNodeById(id){
-  const cell = document.querySelector(`.node-cell[data-id="${id}"]`);
+  const cell = document.querySelector(`.node-cell[data-id="${id}"]`) || document.querySelector(`.com-sub[data-id="${id}"]`);
   if(cell) openNode(id, cell);
 }
 
@@ -1606,6 +1646,7 @@ function openNode(id,cellEl){
     'emodinamica':    ()=>renderEmodinamica(),
     'respirazione':   ()=>renderRespirazione(),
     'tre-muri':       ()=>renderTreMuri(),
+    'comunicazione':  ()=>renderComIntro(),
     'economia':       ()=>renderCom('economia'),
     'mostrare-sentire':()=>renderCom('mostrare-sentire'),
     'triangolo':      ()=>renderCom('triangolo'),
@@ -1617,17 +1658,19 @@ function openNode(id,cellEl){
   };
   // Nodes that should not have their own name autolinked (self-reference)
   // Sandbox and Governor are fully self-contained — skip autolink entirely
-  const _noAutolink = new Set(['sandbox','governor','economia','mostrare-sentire','triangolo','parlare-tacere','proprieta']);
+  const _noAutolink = new Set(['sandbox','governor','comunicazione','economia','mostrare-sentire','triangolo','parlare-tacere','proprieta']);
 
   if(_renderMap[id]){
     const html = _renderMap[id]();
     wrap.innerHTML = _noAutolink.has(id) ? html : autolink(html, id);
+    wrap.insertAdjacentHTML('beforeend', comStrip(id));
   } else if(extras){
     let h='';
     if(extras.meccanismo) h+=`<div class="dp-section"><div class="dp-section-title">Meccanismo</div><div class="dp-meccanismo">${extras.meccanismo.replace(/\n/g,'<br><br>')}</div></div>`;
     if(extras.pt)         h+=`<div class="dp-section"><div class="dp-section-title">Implicazione PT</div><div class="dp-pt">${extras.pt.replace(/\n/g,'<br><br>')}</div></div>`;
     if(extras.takeaway)   h+=`<div class="dp-section"><div class="dp-section-title">Takeaway</div><div class="dp-takeaway">${extras.takeaway}</div></div>`;
     wrap.innerHTML = autolink(h, id);
+    wrap.insertAdjacentHTML('beforeend', comStrip(id));
   }
 
   const connSection=document.getElementById('dp-conn-section');
@@ -5037,14 +5080,14 @@ function sbxlink(){
 }
 const COM = {
   'economia': {
-    idea: 'Il cliente fa il meno possibile. È normale, è giusto, va bene.',
+    idea: 'Il cliente tende a fare il meno possibile. È un comportamento normale e va lasciato.',
     succede: [
-      `Il corpo è costruito per risparmiare energia: l'attività fisica che non serve si evita. Non è pigrizia, è biologia (Lieberman).`,
+      `Il corpo è costruito per risparmiare energia: l'attività fisica non necessaria viene evitata (Lieberman).`,
       `Nel sedentario il risparmio è anche protezione: ${nlink('governor','il governor')} frena prima di un limite reale.`,
-      `Spingere oltre la soglia ventilatoria abbassa il piacere quasi in tutti, e il cliente ricorda il dispiacere: torna meno volentieri (Ekkekakis, ${nlink('steady-state','steady state')}).`
+      `Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti. Il ricordo della sessione peggiora e con lui la probabilità che il cliente torni (Ekkekakis, ${nlink('steady-state','steady state')}).`
     ],
     sala: [
-      `Non spronare. Chi sprona diventa l'aguzzino (→ ${nlink('triangolo','Il Triangolo')}).`,
+      `Non spronare: lo sprone mette il PT nel ruolo di persecutore (→ ${nlink('triangolo','Il Triangolo')}).`,
       `L'ostacolo lo mette il protocollo, non il PT. Il cliente decide quanto.`,
       `Il risparmio è un dato da leggere: dove risparmia, cosa evita. In ${plink('self','Self')} è il posto medio.`,
       `Le reps minime non si dicono al cliente (${plink('open-floor','Open')}).`
@@ -5056,7 +5099,7 @@ const COM = {
   },
 
   'mostrare-sentire': {
-    idea: 'L\'esercizio si guarda da dentro, non da fuori.',
+    idea: 'Il cliente deve leggere l\'esercizio dall\'interno: sensazioni e respiro, non la forma vista da fuori.',
     succede: [
       `<b>Far vedere</b> passa la forma esterna: il cliente copia la sagoma, come se si guardasse da fuori. Quello che cerchiamo è altro: cosa succede mentre lo fa, e il respiro.`,
       `<b>Autoimitazione.</b> Prima di muovermi mi penso mentre lo faccio, poi mi imito. Funziona se l'immagine è in prima persona — sentire il movimento — e non in terza — vedermi fare. Le due immagini usano circuiti diversi.`,
@@ -5066,7 +5109,7 @@ const COM = {
     sala: [
       `Le prime volte si mostra, ma poco: una cosa sola. Poi si guida con la voce.`,
       `Dopo una dimostrazione si sposta l'attenzione: dal PT al corpo del cliente.`,
-      `Negli esercizi con disturbo il compito è ciò che sta fermo. La gamba viene da sé.`,
+      `Negli esercizi con disturbo il compito è ciò che deve restare fermo, non l'arto che si muove.`,
       `Come nel metodo Feldenkrais: ognuno cerca cosa vuol dire l'istruzione nel suo corpo, quel giorno.`
     ],
     si: ['Non guardare me: dimmi cosa senti.', 'Il bacino resta lì, il respiro continua.'],
@@ -5076,11 +5119,11 @@ const COM = {
   },
 
   'triangolo': {
-    idea: 'Il cliente ci cerca come salvatori o ci vede come aguzzini. Noi non entriamo in nessuno dei due.',
+    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di aguzzino. Il PT non accetta nessuno dei due.',
     succede: [
       `Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima. Non è cattiveria: è una difesa comoda.`,
       `Se il PT accetta un ruolo il gioco parte, e i ruoli girano. Il salvatore stanco diventa persecutore. La vittima accusa il salvatore.`,
-      `Se non lo vedi subito, la disfunzione arriva dopo: il cliente torna ma non cresce. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il PT gestore del comfort.`
+      `Se non viene riconosciuto subito, la disfunzione arriva dopo: il cliente torna ma non cresce. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il PT gestore del comfort.`
     ],
     ruoli: [
       ['Vittima','il cliente','"Io non ce la faccio." "Dimmi tu." "A me non viene."'],
@@ -5104,12 +5147,12 @@ const COM = {
   },
 
   'parlare-tacere': {
-    idea: 'Il silenzio è lavoro quanto la parola.',
+    idea: 'Il silenzio è uno strumento di lavoro, non un\'assenza di intervento.',
     succede: [
       `<b>Dopo una domanda</b> di solito si aspetta meno di un secondo e mezzo. Con almeno 3 secondi le risposte diventano più lunghe e più pensate (Rowe).`,
       `<b>Una cosa alla volta.</b> La memoria di lavoro è piccola: il secondo consiglio cancella il primo.`,
       `<b>Correggere ogni ripetizione</b> rende dipendenti dalla voce del PT: il cliente smette di ascoltare le sue sensazioni. Correggere meno lascia spazio alle sue (ricerca non unanime).`,
-      `<b>Il corpo parla prima.</b> Gli atleti danno più peso al non verbale del coach che alle sue parole. Braccia conserte, sguardo al telefono, un sospiro: il cliente lo legge come giudizio.`
+      `<b>Il non verbale.</b> Gli atleti danno più peso al non verbale del coach che alle sue parole. Braccia conserte, sguardo al telefono, un sospiro: il cliente lo legge come giudizio.`
     ],
     quando: [
       ['Tacere','Durante lo sforzo. Durante un muro: il PT non salva, sta. Subito dopo una domanda. Quando il cliente sta cercando.'],
@@ -5120,14 +5163,14 @@ const COM = {
       `Una domanda, poi silenzio. Dopo la risposta, ancora un attimo di silenzio.`,
       `Posizione: di lato, alla sua altezza, rilassato. Non sopra, non a braccia conserte.`
     ],
-    si: ['(silenzio)', 'Cosa è cambiato rispetto a prima?'],
+    si: ['Cosa è cambiato rispetto a prima?'],
     no: ['Spalle giù, petto su, guarda avanti, respira, stringi…'],
     fonti: ['Rowe M.B. (1986) J Teacher Educ — tempo di attesa', 'Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
     link: ['tre-muri','respirazione','interocezione','governor']
   },
 
   'proprieta': {
-    idea: 'L\'esperienza è del cliente. Noi diamo gli strumenti e la fiducia, e aspettiamo.',
+    idea: 'L\'esperienza deve restare del cliente. Il PT fornisce strumenti e contesto, poi lascia gestire.',
     succede: [
       `Il miglioramento che conta non è fisico: è che il cliente è più indipendente, fa le cose, le capisce.`,
       `<b>Fiducia in sé.</b> La fonte più forte è riuscire in prima persona; le parole del PT contano meno (Bandura). In uno studio su anziani, tra le fonti della fiducia solo i risultati ottenuti hanno predetto l'attività fisica.`,
@@ -5142,7 +5185,7 @@ const COM = {
     sala: [
       `Il ${nlink('respirazione','respiro')} si insegna come strumento suo, non come via di fuga. Se serve a scappare dalla sensazione, il messaggio implicito è "quella sensazione è pericolosa".`,
       `Il risultato si fa notare al cliente come cosa sua: "l'hai fatto tu".`,
-      `Sulla mappa dei protocolli (nel ${sbxlink()}) l'asse dell'autonomia è proprio questo: da "ricorda gli esercizi" a "prova, scopre, propone".`
+      `Sulla mappa dei protocolli (nel ${sbxlink()}) l'asse dell'autonomia descrive questo passaggio: da "ricorda gli esercizi" a "prova, scopre, propone".`
     ],
     si: ['L\'hai trovato tu, come?', 'Cosa vuoi provare oggi?'],
     no: ['Visto? Te l\'ho fatto fare io.'],
@@ -5163,6 +5206,23 @@ function renderCom(id){
   h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
 
   if(d.ruoli){
+    // Schema: triangolo drammatico (sinistra) e triangolo del vincitore (destra), entrambi rovesciati come in Karpman
+    const tri=(x,top1,top2,bot,col,tit)=>`
+      <text x="${x+150}" y="22" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" letter-spacing="3" fill="rgba(200,212,225,0.55)">${tit}</text>
+      <polygon points="${x+40},70 ${x+260},70 ${x+150},230" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="${x+40}" cy="70" r="4" fill="${col}"/><circle cx="${x+260}" cy="70" r="4" fill="${col}"/><circle cx="${x+150}" cy="230" r="4" fill="${col}"/>
+      <text x="${x+40}" y="54" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${top1}</text>
+      <text x="${x+260}" y="54" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${top2}</text>
+      <text x="${x+150}" y="256" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${bot}</text>`;
+    h+=sec('schema');
+    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 700 270" style="width:100%;height:auto;display:block;">
+      ${tri(0,'Persecutore','Salvatore','Vittima','rgba(225,120,105,0.90)','TRIANGOLO DRAMMATICO')}
+      ${tri(400,'Assertivo','Premuroso','Vulnerabile','rgba(130,200,160,0.90)','TRIANGOLO DEL VINCITORE')}
+      <line x1="318" y1="150" x2="382" y2="150" stroke="rgba(200,212,225,0.35)" stroke-width="1"/>
+      <polygon points="382,146 390,150 382,154" fill="rgba(200,212,225,0.35)"/>
+      <text x="150" y="160" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.45)">i ruoli girano</text>
+    </svg>
+    <div style="font-size:13px;font-weight:300;color:rgba(200,212,225,0.6);margin-top:6px;">In alto le posizioni "sopra", in basso quella "sotto". Ogni ruolo del triangolo drammatico ha il suo corrispondente nel triangolo del vincitore.</div></div>`;
     h+=sec('i ruoli');
     h+=`<div class="com-grid3">${d.ruoli.map(([r,chi,t])=>`<div><b>${r}</b><em>${chi}</em><span>${t}</span></div>`).join('')}</div>`;
     h+=sec('l\'uscita — triangolo del vincitore');
@@ -5192,6 +5252,104 @@ function renderCom(id){
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
 
+  h+=`</div></div>`;
+  return h;
+}
+
+// ── COMUNICAZIONE · AGGANCI ───────────────────────────────────────────────────
+// Passaggi del file che riguardano la comunicazione, raggruppati per blocco.
+// n = nodo (o p = protocollo Sandbox), t = etichetta, q = testo da trovare nella pagina.
+const COM_IDS=['economia','mostrare-sentire','triangolo','parlare-tacere','proprieta'];
+const AGGANCI=[
+  {b:'economia', n:'governor', t:'Il rilascio non si accelera con incoraggiamenti', q:'Non si accelera con incoraggiamenti'},
+  {b:'economia', p:'open-floor', n:'sandbox', t:'Open · le reps minime non sono un obiettivo', q:'Le reps minime non sono un obiettivo'},
+  {b:'economia', n:'emodinamica', t:'Peak-End: la sessione si ricorda dal suo momento peggiore', q:'Peak-End Rule'},
+  {b:'economia', n:'interocezione', t:'"Sono stanco quindi devo fermarmi"', q:'Sono stanco quindi'},
+
+  {b:'mostrare-sentire', n:'base-aerobica', t:'Il cue sul respiro: non serve spiegare la fisiologia', q:'Non serve spiegare la fisiologia'},
+  {b:'mostrare-sentire', n:'steady-state', t:'"Riesci a parlarmi?" è interocezione guidata', q:'interocezione guidata'},
+  {b:'mostrare-sentire', n:'crossover', t:'Quando educare il cliente: la prima domanda sul respiro', q:'senti quando il respiro cambia'},
+  {b:'mostrare-sentire', n:'interocezione', t:'Stimare la FC prima di guardarla', q:'stimare la propria frequenza'},
+
+  {b:'triangolo', n:'tre-muri', t:'Il cliente vittima, il PT gestore del comfort', q:'gestore del suo comfort'},
+  {b:'triangolo', n:'resoconto', t:'Richiede un supporto, non un soccorritore', q:'non un soccorritore'},
+  {b:'triangolo', n:'governor', t:'Trainer apprensivo, trainer distaccato', q:'trainer apprensivo'},
+  {b:'triangolo', p:'open-floor', n:'sandbox', t:'Open · la strategia del cliente non si discute', q:'La strategia del cliente non si discute'},
+
+  {b:'parlare-tacere', n:'governor', t:'Comunicazione nocebo: "attento alla schiena"', q:'attento alla schiena'},
+  {b:'parlare-tacere', n:'governor', t:'Il non verbale del PT', q:'non verbale conta'},
+  {b:'parlare-tacere', n:'emodinamica', t:'Il calo post-serie si anticipa, non si spiega dopo', q:'va anticipato verbalmente'},
+  {b:'parlare-tacere', n:'tre-muri', t:'DOMS: anticipare prima, non rassicurare dopo', q:'va anticipato esplicitamente'},
+  {b:'parlare-tacere', n:'tre-muri', t:'Il respiro si insegna a riposo', q:'va insegnata a riposo'},
+  {b:'parlare-tacere', n:'sna', t:'Il respiro lento non richiede spiegazioni teoriche', q:'Non richiede spiegazioni'},
+  {b:'parlare-tacere', n:'interocezione', t:'"Fanne 10": le istruzioni quantitative', q:'Fanne 10'},
+  {b:'parlare-tacere', n:'warmup-cooldown', t:'La parte comunicativa prima del warm-up', q:'parte comunicativa'},
+  {b:'parlare-tacere', n:'controindicazioni', t:'"Parlane col tuo medico"', q:'parlane col tuo medico'},
+
+  {b:'proprieta', n:'motivazione', t:'Non chiedere "sei soddisfatto?"', q:'Non chiedere "sei soddisfatto?"'},
+  {b:'proprieta', n:'motivazione', t:'Il PT che non lascia spazio all\'errore', q:'spazio all\'errore'},
+  {b:'proprieta', n:'governor', t:'Il rilascio del governor non si può richiedere', q:'Il rilascio del governor non si può richiedere'},
+  {b:'proprieta', p:'open-floor', n:'sandbox', t:'Open · un test di fiducia, per entrambi', q:'test di fiducia'},
+  {b:'proprieta', n:'sandbox', t:'La mappa dei protocolli: l\'asse dell\'autonomia', q:'Ricorda da solo gli esercizi'},
+  {b:'proprieta', n:'warmup-cooldown', t:'Il cooldown come momento di feedback', q:'Momento di feedback'}
+];
+
+// Apre un nodo (o un protocollo) e porta la pagina al passaggio indicato.
+function openNodeAt(i){
+  const a=AGGANCI[i]; if(!a) return;
+  if(a.p) openProtocol(a.p); else openNodeById(a.n);
+  let tries=0;
+  const seek=()=>{
+    const wrap=document.getElementById('dp-extras-wrap');
+    let best=null;
+    if(wrap){
+      wrap.querySelectorAll('*').forEach(el=>{
+        if(el.offsetParent===null) return;
+        const tx=el.textContent||'';
+        if(tx.includes(a.q) && (!best || tx.length<=best.textContent.length)) best=el;
+      });
+    }
+    if(best){
+      best.scrollIntoView({behavior:'smooth',block:'center'});
+      best.classList.remove('com-hit'); void best.offsetWidth; best.classList.add('com-hit');
+    } else if(++tries<12){ setTimeout(seek,150); }
+  };
+  setTimeout(seek,450);
+}
+
+// Striscia in fondo ai nodi che hanno agganci: porta ai blocchi di Comunicazione.
+function comStrip(id){
+  const items=AGGANCI.map((a,i)=>({...a,i})).filter(a=>a.n===id);
+  if(!items.length) return '';
+  return `<div class="com-strip"><div class="com-strip-h">Comunicazione</div>${
+    items.map(a=>`<div class="com-strip-r"><span class="com-strip-t">${a.t}</span><span class="com-strip-a">→ ${nlink(a.b,nodeMap[a.b].name)}</span></div>`).join('')
+  }</div>`;
+}
+
+// Pagina d'ingresso della sezione
+function renderComIntro(){
+  const card=id=>`<div class="com-card" onclick="openNodeById('${id}')"><b>${nodeMap[id].name}</b><span>${COM[id].idea}</span></div>`;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Con il sedentario la seconda pesa spesso più della prima: lo stesso esercizio, proposto in due modi, produce due esperienze diverse.</div>`;
+  h+=`<div class="com-sec">il principio</div>`;
+  h+=`<div class="com-list">
+    <p>Il cliente tende a risparmiare energia. È normale e va lasciato.</p>
+    <p>Il PT non sprona. Fornisce gli strumenti, dà fiducia e aspetta che il cliente, con il suo aiuto, senta di migliorare.</p>
+    <p>Il miglioramento da cercare non è fisico: è che il cliente è più indipendente, fa le cose e le capisce. L'esperienza resta sua.</p>
+  </div>`;
+  h+=`<div class="com-sec">i blocchi</div>`;
+  h+=`<div class="com-cards">${COM_IDS.map(card).join('')}</div>`;
+  h+=`<div class="com-sec">agganci nel file</div>`;
+  h+=`<div class="com-list"><p style="font-size:14px;color:rgba(200,212,225,0.70);">Passaggi degli altri nodi che riguardano la comunicazione. Cliccando si apre il nodo sul passaggio.</p></div>`;
+  COM_IDS.forEach(b=>{
+    h+=`<div class="com-ag"><div class="com-ag-h">${nlink(b,nodeMap[b].name)}</div>`;
+    AGGANCI.forEach((a,i)=>{
+      if(a.b!==b) return;
+      const nome=a.p?'Sandbox':nodeMap[a.n].name;
+      h+=`<div class="com-ag-r" onclick="openNodeAt(${i})"><span>${nome}</span>${a.t}</div>`;
+    });
+    h+=`</div>`;
+  });
   h+=`</div></div>`;
   return h;
 }
@@ -5703,7 +5861,7 @@ function renderSandbox(){
 
   <div style="margin-top:48px;">
     ${sec('la mappa dei protocolli')}
-    <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona: quanto è difficile e quanta autonomia chiede al cliente. Il cliente si sposta sulla mappa — non c'è un ordine fisso. Clicca un nome per aprirlo.</div>
+    <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona: quanto è difficile e quanta autonomia chiede al cliente. Clicca un nome per aprirlo.</div>
     ${mappa}
   </div>
 
@@ -5847,7 +6005,7 @@ function renderSandbox(){
         <div><b style="color:#e08a6a">No</b><span>Ipertrofia reale: entro 4 sessioni è edema, la crescita modesta arriva verso le 10 (${nlink('ipertrofia','Ipertrofia')}).</span></div>
         <div><b style="color:#e08a6a">No</b><span>${nlink('capillarizzazione','Capillari')}, mitocondri, connettivo: settimane, non sedute.</span></div>
       </div>
-      <div class="sbx-txt sbx-small" style="margin-bottom:26px;">Quello che 5 sedute dicono davvero è la scelta: dove il cliente mette la fatica.</div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:26px;">In 5 sedute il dato leggibile è la scelta: dove il cliente mette la fatica.</div>
       ${sec('la coda: cosa sta allenando')}
       <div class="sbx-txt sbx-small" style="margin-bottom:14px;">I posti 3-4-5 sono la coda: lì ci sono più serie e più fatica, è lo stimolo che allena. Ogni famiglia porta tre cose in misura diversa (valori della Sandbox: scelte, non misure).</div>
       <div class="sbx-mix">
