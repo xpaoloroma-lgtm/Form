@@ -5086,7 +5086,7 @@ const COM = {
   'memoria': {
     idea: 'Il bisogno del cliente è emotivo. La parte tecnica serve a soddisfarlo.',
     custom: true,
-    fonti: ['Kahneman D. et al. (1993); Zenko Z. et al. (2016) — picco e fine','Segar M. et al. (2011) — obiettivi','Brand R., Ekkekakis P. (2018) — valutazione automatica'],
+    fonti: ['Salmoni A.W., Schmidt R.A., Walter C.B. (1984) Psychol Bull — ipotesi della guida','Guadagnoli M.A., Kohl R.M. (2001) J Mot Behav — stima dell\'errore e feedback'],
     link: ['motivazione','warmup-cooldown','interocezione']
   },
 
@@ -5131,18 +5131,20 @@ function renderMemoria(){
     <text x="428" y="182" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">la memoria decide se il cliente torna</text>
   </svg></div>`;
   const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
-  h+=sec('il nostro cliente');
+  h+=sec('"gliel\'ho detto cento volte"');
   h+=`<div class="com-list">
-    ${p('Cosa cerca.','Ha più di 35 anni, è fermo da tempo e non sa da dove partire. Viene perché vuole stare meglio e non vuole essere lasciato solo. Può dire che vuole perdere peso: è l\'obiettivo che si dice, non quello che lo fa tornare.')}
-    ${p('Cosa gli diamo.','Programma, esercizi, protocolli, numeri. È la parte tecnica: va fatta bene, ma è il mezzo con cui rispondiamo a quello che cerca.')}
-    ${p('Cosa si porta a casa.','Non le serie e le ripetizioni: come è stato. Se si è sentito capace, se si è sentito seguito, come è finita la sessione. È questo che decide se torna, soprattutto nei giorni in cui è stanco.')}
+    ${p('Il cliente che non capisce.',`Il trainer ripete la stessa indicazione e conclude che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','interocezione')}) e un forte risparmio di energia bastano da soli a rendere l'esecuzione scadente. Ma la prestazione non è il nostro obiettivo.`)}
+    ${p('Cosa resta.','Il cliente non ricorda cosa gli è stato detto di fare. Ricorda come si è sentito mentre glielo spiegavano.')}
   </div>`;
-  h+=sec('in sala');
+  h+=sec('il giudice');
   h+=`<div class="com-list">
-    ${p('La scelta è sua.',`In ${plink('open-floor','Open')} sceglie l'ordine, in ${plink('self','Self')} dove mettere la fatica. Quello che riesce a fare è suo, e la soddisfazione anche.`)}
-    ${p('Non solo istruzioni.',`Una sessione fatta solo di indicazioni operative funziona sulla parte tecnica e lascia vuoto il resto (${nlink('interocezione','"Fanne 10"')}).`)}
-    ${p('La fine pesa.',`Della sessione si ricorda soprattutto il momento più duro e la chiusura. Il ${nlink('warmup-cooldown','cooldown')} è l'ultima cosa che vive.`)}
-    ${p('Le piccole cose.','Come lo accogli, uno sguardo, un gesto. Il PT non le controlla del tutto, il cliente le registra comunque.')}
+    ${p('Il giudice è fuori.','Quando prova un esercizio, il sedentario non ascolta il corpo: guarda il trainer e aspetta il verdetto. L\'attenzione è lì, e l\'istruzione non entra.')}
+    ${p('Resta il verdetto.','Del momento gli resta "ho sbagliato, e lui l\'ha visto". Ogni correzione ripetuta conferma che il giudice è il trainer. Con il tempo il cliente si mette in gioco sempre meno.')}
+  </div>`;
+  h+=sec('costruire il giudice interno');
+  h+=`<div class="com-list">
+    ${p('Prima lui, poi il trainer.','Dopo il tentativo, la prima valutazione è del cliente: "com\'è andata? cosa hai sentito?". Il parere del trainer arriva dopo. Chi stima da solo il proprio errore prima di ricevere il feedback impara di più; senza questa stima, il feedback frequente fa da guida e il cliente ci si appoggia.')}
+    ${p('Nel Sandbox.',`È già il funzionamento di ${plink('open-floor','Open')} e ${plink('self','Self')}: il cliente decide e il cliente valuta. Lo stesso vale per ${nlink('interocezione','"Fanne 10"')}.`)}
   </div>`;
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
