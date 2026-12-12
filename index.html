@@ -1244,7 +1244,7 @@ const nodes=[
 {id:'densita',name:'Densità',practicality:8,description:'La densità è il lavoro diviso per il tempo. La stessa sessione può essere leggera o molto pesante a seconda dei recuperi. Si usa alta per il lavoro metabolico e bassa per la forza: non esiste un valore valido sempre.',connections:[]},
 {id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti di origine nervosa: il cliente recluta più fibre, coordina meglio i muscoli e riduce i freni che il sistema nervoso mette al movimento.',connections:[]},
 {id:'timing',name:'Timing Adattamenti',practicality:6,description:'Ogni sistema del corpo si adatta con tempi diversi e conserva l\'adattamento per durate diverse. Conoscere questi tempi è la base per programmare.',connections:[]},
-{id:'warmup-cooldown',name:'Warm-up / Cooldown',practicality:9,description:'Il warm-up prepara fisiologia e mente. Il cooldown è più rituale che fisiologico. Sapere cosa funziona davvero evita sprechi di tempo.',connections:[]},
+{id:'warmup-cooldown',name:'Warm-up / Cooldown',practicality:9,description:'Il warm-up prepara il corpo e la mente al lavoro. Il cooldown ha un valore più rituale e relazionale che fisiologico. Sapere cosa funziona davvero evita di sprecare tempo.',connections:[]},
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
@@ -3798,41 +3798,41 @@ function renderWarmup(){
   const effects=[
     {effect:'+1°C temperatura muscolare',result:'Potenza +2-5%, velocità di conduzione nervosa aumenta',color:'rgba(200,120,120,0.75)'},
       {effect:'Riduzione viscosità tissutale',result:'Muscoli e tendini più elastici, meno resistenza interna al movimento',color:'rgba(200,160,100,0.70)'},
-      {effect:'Cinetica O₂ accelerata',result:'Meno deficit di ossigeno nei primi minuti, meno fatica precoce',color:'rgba(100,180,160,0.70)'},
-      {effect:'Attivazione SNC',result:'Miglior reclutamento motorio, coordinazione, reattività',color:'rgba(120,180,220,0.70)'}
+      {effect:'Cinetica O₂ accelerata',result:'Minore deficit di ossigeno nei primi minuti, meno fatica all\'inizio',color:'rgba(100,180,160,0.70)'},
+      {effect:'Attivazione SNC',result:'Reclutamento delle fibre, coordinazione e reattività migliori',color:'rgba(120,180,220,0.70)'}
   ];
   const types=[
-    {type:'Generale',tag:'sempre — è la base',what:'Cardio leggero: bike, camminata veloce, skip',duration:'5–10 min',goal:'Alzare la temperatura core e muscolare, aumentare il flusso sanguigno. Niente di complicato — il corpo deve accorgersi che sta per lavorare.',color:'rgba(200,160,100,0.75)'},
-      {type:'Specifico',tag:'sempre — dopo il generale',what:'Pattern di movimento della sessione a carico ridotto',duration:'5–8 min',goal:'Attivare le catene cinetiche che userai. Non è ripetizione tecnica — è "provare il gesto" a intensità che non affatica, così il pattern è già disponibile quando serve.',color:'rgba(120,180,220,0.70)'},
-      {type:'(Attivazione Neurale)',tag:'(prima di forza o potenza — non per sedentari)',what:'Serie brevi ad alta intensità — 2-3 rep pesanti, o scatti brevi',duration:'2–5 min',goal:'PAP (Post-Activation Potentiation): il SNC appena stimolato ad alta intensità risponde meglio nelle successive 3-8 minuti. Non adatto a sedentari o sessioni a volume alto.',color:'rgba(120,200,150,0.45)'}
+    {type:'Generale',tag:'sempre — è la base',what:'Cardio leggero: bike, camminata veloce, skip',duration:'5–10 min',goal:'Alzare la temperatura del corpo e dei muscoli e aumentare il flusso di sangue. Non serve niente di complicato: il corpo deve accorgersi che sta per lavorare.',color:'rgba(200,160,100,0.75)'},
+      {type:'Specifico',tag:'sempre — dopo il generale',what:'I movimenti della sessione con un carico ridotto',duration:'5–8 min',goal:'Attivare le catene muscolari che userai. Non è un esercizio di tecnica: si prova il gesto a un\'intensità che non affatica, così il movimento è già pronto quando serve.',color:'rgba(120,180,220,0.70)'},
+      {type:'(Attivazione Neurale)',tag:'(prima di forza o potenza, non per sedentari)',what:'Serie brevi ad alta intensità: 2-3 ripetizioni pesanti, o scatti brevi',duration:'2–5 min',goal:'PAP (Post-Activation Potentiation): il sistema nervoso, appena stimolato ad alta intensità, risponde meglio nei 3-8 minuti successivi. Non è adatto ai sedentari né alle sessioni con molto volume.',color:'rgba(120,200,150,0.45)'}
   ];
   const arousalZones=[
     {level:'BASSO',state:'Letargico, distaccato, lento',performance:'Sotto-ottimale',color:'rgba(120,180,220,0.75)'},
       {level:'OTTIMALE',state:'Attento, energico, focalizzato',performance:'Massima',color:'rgba(120,200,150,0.80)'},
-      {level:'ALTO',state:'Ansioso, rigido, overthinking',performance:'Sotto-ottimale',color:'rgba(200,120,120,0.75)'}
+      {level:'ALTO',state:'Ansioso, rigido, pensa troppo',performance:'Sotto-ottimale',color:'rgba(200,120,120,0.75)'}
   ];
   const cooldownMyths=[
-    {myth:'"Previene i DOMS"',reality:'Falso. I DOMS dipendono dal danno muscolare eccentrico, non dal lattato. Il cooldown non li riduce.'},
-      {myth:'"Accelera il recupero muscolare"',reality:'Effetto minimo. Il recupero dipende da sonno, nutrizione e tempo — non da 10 minuti di camminata.'},
-      {myth:'"Smaltisce il lattato"',reality:'Vero ma irrilevante. Il lattato si smaltisce comunque in ~30 min — e non è lui a causare la fatica.'},
-      {myth:'"Riduce l\'EPOC"',reality:'Falso. L\'EPOC è proporzionale all\'intensità della sessione, non modificabile dal cooldown.'}
+    {myth:'"Previene i DOMS"',reality:'Falso. I DOMS dipendono dal danno muscolare della fase eccentrica, non dal lattato, e il cooldown non li riduce.'},
+      {myth:'"Accelera il recupero muscolare"',reality:'Effetto minimo. Il recupero dipende da sonno, alimentazione e tempo, non da 10 minuti di camminata.'},
+      {myth:'"Smaltisce il lattato"',reality:'Vero, ma poco importante. Il lattato si smaltisce comunque in circa 30 minuti, e non è lui a causare la fatica.'},
+      {myth:'"Riduce l\'EPOC"',reality:'Falso. L\'EPOC dipende dall\'intensità della sessione e il cooldown non lo modifica.'}
   ];
   const cooldownValue=[
-    {value:'Ritorno venoso',detail:'Evita il pooling (accumulo per gravit&agrave; nelle vene delle gambe quando i muscoli smettono di pompare) di sangue nelle gambe dopo lavoro intenso. Riduce il rischio di capogiri post-sessione.'},
-      {value:'Transizione psicologica',detail:'Segnala al cervello "è finita". Utile per clienti ad alta attivazione — abbassa il cortisolo percepito.'},
-      {value:'Rituale di chiusura',detail:'Crea struttura e prevedibilità. Il cervello si fida degli ambienti prevedibili — è un segnale di sicurezza.'},
-      {value:'Momento di feedback',detail:'Tempo per parlare, valutare la sessione, pianificare la prossima. Non è tempo perso — è il momento in cui il cliente processa.'}
+    {value:'Ritorno venoso',detail:'Evita che il sangue si accumuli nelle vene delle gambe (pooling) quando, dopo un lavoro intenso, i muscoli smettono di spingerlo verso il cuore. Riduce il rischio di capogiri alla fine della sessione.'},
+      {value:'Transizione psicologica',detail:'Comunica al cervello che la sessione è finita. È utile con i clienti molto attivati, perché li aiuta a calmarsi.'},
+      {value:'Rituale di chiusura',detail:'Dà struttura e prevedibilità. Il cervello si fida degli ambienti prevedibili, e questo è per lui un segnale di sicurezza.'},
+      {value:'Momento di feedback',detail:'È il momento per parlare, valutare la sessione e pianificare la prossima. Non è tempo perso: è il momento in cui il cliente elabora quello che ha fatto.'}
   ];
   const template={
     warmup:[
-      {phase:'Generale',time:'5 min',example:'Bike o camminata veloce fino a leggera sudorazione'},
+      {phase:'Generale',time:'5 min',example:'Bici o camminata veloce fino a una leggera sudorazione'},
       {phase:'Mobilità dinamica',time:'3–5 min',example:'Leg swings, hip circles, thoracic rotations'},
       {phase:'Specifico',time:'5 min',example:'Pattern della sessione a carico crescente (40% → 60% → 80%)'},
       {phase:'Attivazione',time:'2–3 min',example:'Opzionale — se forza/potenza: 2-3 rep al 85-90%'}
     ], cooldown:[
       {phase:'Cardio leggero',time:'3–5 min',example:'Camminata, bike lenta fino a FC < 100 bpm'},
       {phase:'Stretching statico',time:'5 min',example:'Muscoli principali usati, 30" per posizione'},
-      {phase:'Feedback',time:'2 min',example:'Come ti senti? Cosa ha funzionato? Prossima sessione?'}
+      {phase:'Feedback',time:'2 min',example:'Come ti senti? Cosa ha funzionato? Cosa facciamo la prossima volta?'}
     ]
   };
 
@@ -3914,16 +3914,16 @@ function renderWarmup(){
 
   // ── INTRO centrato ──
   h+=`<div style="text-align:center;margin-bottom:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:620px;margin:0 auto;">Il riscaldamento non è "fare cardio prima".<br>È preparare sistemi specifici per quello che verrà.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:620px;margin:0 auto;">Il riscaldamento non è "fare un po' di cardio prima".<br>Serve a preparare i sistemi che lavoreranno dopo.</div>
   </div>`;
 
   h+=`<div style="max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Nel sedentario il warm-up non è opzionale — è una condizione necessaria per iniziare a lavorare. La cinetica dell'ossigeno è rallentata: i muscoli impiegano molto più tempo a ricevere l'O₂ necessario. La sudorazione è rallentata: la termoregolazione non è pronta, e la temperatura muscolare sale lentamente, riducendo efficienza e plasticità dei tessuti. Il rilascio del governor è rallentato: il sistema nervoso non ha ancora ricevuto abbastanza segnali di sicurezza da quell'ambiente e da quell'intensità — frena in anticipo. L'interocezione è macchinosa: il sedentario non ha ancora "sentito" il proprio corpo in movimento, e i segnali interni sono rumore, non informazione.<br><br>Non sono condizioni che permettono l'inizio delle attività con fatica.
+    Nel sedentario il warm-up non è facoltativo: è una condizione necessaria per cominciare a lavorare. L'ossigeno arriva lentamente, perché i muscoli impiegano molto più tempo a ricevere l'O₂ di cui hanno bisogno. Anche la sudorazione parte tardi: la termoregolazione non è pronta e la temperatura dei muscoli sale lentamente, per cui i tessuti sono meno efficienti ed elastici. Il governor allenta il freno lentamente, perché il sistema nervoso non ha ancora ricevuto abbastanza segnali di sicurezza da quell'ambiente e da quell'intensità. Infine l'interocezione è poco precisa: il sedentario non ha ancora "sentito" il proprio corpo in movimento, e i segnali interni gli arrivano confusi.<br><br>In queste condizioni non si può cominciare con un lavoro faticoso.
   </div>
   <div style="max-width:884px;margin:0 auto 48px;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.70;margin-bottom:14px;">Prima del warm-up c'è la parte comunicativa — il solito chiacchericcio che giustamente trova posto nella relazione PT-Cliente. Durante il warm-up invece c'è l'organizzazione della sala, in modo che finito si possa iniziare subito.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.70;">Alcuni clienti arrivano già attivati (stressati), altri spenti. Il warm-up deve adattarsi: energizzante per chi arriva sotto, calmante per chi arriva sopra. La stessa routine per tutti non è neutralità — è ignorare il punto di partenza.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.70;margin-bottom:14px;">Prima del warm-up c'è la parte di dialogo, la normale chiacchierata che ha il suo posto nella relazione tra trainer e cliente. Durante il warm-up organizzi la sala, in modo da poter cominciare subito appena finito.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.70;">Alcuni clienti arrivano già molto attivati, per esempio stressati, altri arrivano spenti. Il warm-up si adatta: più stimolante per chi arriva scarico, più calmante per chi arriva agitato. Usare la stessa routine per tutti significa ignorare la condizione di partenza del cliente.</div>
   </div>`;
 
   // ── 3 TIPI — ognuno col titolo grande ──
@@ -3950,7 +3950,7 @@ function renderWarmup(){
   h+=`<div style="max-width:884px;margin:32px auto 64px;padding:18px 24px 18px 20px;background:rgba(200,120,120,0.05);border-left:3px solid rgba(200,120,120,0.45);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(220,130,130,0.55);text-transform:uppercase;margin-bottom:10px;">ATTENZIONE</div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(220,150,150,0.90);line-height:1.65;margin-bottom:6px;">Stretching statico prima della sessione: no.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.55;">Riduce la forza massima (−5-8%) e la potenza esplosiva. Usa mobilità dinamica: leg swings, arm circles, world's greatest stretch, inchworm.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.55;">Riduce la forza massima (−5-8%) e la potenza esplosiva. Usa la mobilità dinamica: leg swings, arm circles, world's greatest stretch, inchworm.</div>
   </div>`;
 
   // ── AROUSAL ──
@@ -3974,7 +3974,7 @@ function renderWarmup(){
   h+=`<div style="max-width:884px;margin:0 auto 48px;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(200,215,228,0.68);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
       <span style="display:inline-block;width:4px;height:4px;background:rgba(180,195,210,0.22);border-radius:1px;flex-shrink:0;"></span>
-      Cinetica O₂ — perché il warm-up funziona
+      Cinetica dell'O₂: perché il warm-up funziona
     </div>
     ${O2svg}
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
@@ -3982,8 +3982,8 @@ function renderWarmup(){
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
       ${[
-        {title:'ON-KINETICS',sub:'partenza da zero — τ pieno',note:'La cinetica parte da FC bassa, il τ è massimo. I sistemi anaerobici compensano il deficit O₂.',color:'rgba(200,160,100,0.70)'},
-      {title:'OFF-KINETICS',sub:'sistema già attivo — τ dimezzato',note:'Se il warm-up ha pre-caricato la cinetica, il τ si dimezza. I primi minuti del lavoro reale costano meno.',color:'rgba(120,200,150,0.75)'}
+        {title:'ON-KINETICS',sub:'partenza da zero — τ pieno',note:'Si parte con la frequenza cardiaca bassa e il τ (tempo di risposta) è massimo. I sistemi anaerobici coprono il deficit di ossigeno.',color:'rgba(200,160,100,0.70)'},
+      {title:'OFF-KINETICS',sub:'sistema già attivo — τ dimezzato',note:'Se il warm-up ha già messo in moto il sistema, il τ si dimezza e i primi minuti del lavoro vero costano meno.',color:'rgba(120,200,150,0.75)'}
       ].map(k=>`<div style="padding:14px 16px;border-radius:0 2px 2px 0;background:rgba(0,0,0,0.15);border-left:3px solid ${k.color};">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:${k.color};margin-bottom:6px;">${k.title}</div>
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;color:rgba(205,215,225,0.85);margin-bottom:5px;">${k.sub}</div>
@@ -3991,7 +3991,7 @@ function renderWarmup(){
       </div>`).join('')}
     </div>
     <div style="padding:18px 24px;background:rgba(180,195,210,0.04);border:1px solid rgba(180,195,210,0.12);border-radius:2px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">
-      Senza warm-up, i primi 2-3 minuti di ogni stazione i sistemi anaerobici compensano il deficit O₂ — con costi metabolici evitabili. Il sedentario parte già con un debito di PCr dal primo secondo.
+      Senza warm-up, nei primi 2-3 minuti di ogni stazione sono i sistemi anaerobici a coprire il deficit di ossigeno, con un costo metabolico che si potrebbe evitare. Il sedentario parte con un debito di fosfocreatina fin dal primo secondo.
     </div>
   </div>`;
 
@@ -4029,7 +4029,7 @@ function renderWarmup(){
     </div>
 
     <div style="padding:18px 24px;background:rgba(120,200,150,0.04);border:1px solid rgba(120,200,150,0.14);border-top:2px solid rgba(120,200,150,0.30);border-radius:0 0 2px 2px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(120,200,150,0.78);line-height:1.70;">
-      Stretching statico post-workout: ok — nessun danno, può mantenere mobilità e ha valore psicologico. Il momento in cui il cliente elabora la sessione.
+      Lo stretching statico dopo l'allenamento va bene: non fa danni, aiuta a mantenere la mobilità e ha un valore psicologico, perché è il momento in cui il cliente elabora la sessione.
     </div>
   </div>`;
 
