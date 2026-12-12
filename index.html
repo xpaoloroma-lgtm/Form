@@ -5148,15 +5148,15 @@ function renderMemoria(){
 
   h+=sec('meccanismo');
   const ev=[
-    ['Decisione','Le scelte usano segnali emotivi legati all\'esperienza passata. Con lesione prefrontale ventromediale l\'intelligenza resta integra e le decisioni quotidiane peggiorano.','Bechara, Damasio'],
-    ['Obiettivi','Obiettivi di peso e salute, lontani nel tempo, si associano a meno attività rispetto a obiettivi di benessere immediato.','Segar 2008, 2011'],
-    ['Aderenza','L\'aderenza a lungo termine è predetta dalla motivazione intrinseca. Un approccio prescrittivo e utilitaristico è associato all\'abbandono.','Teixeira 2012; Rodrigues 2018'],
-    ['Consolidamento','L\'attivazione emotiva rinforza il consolidamento della memoria, tramite amigdala e ormoni dello stress.','McGaugh 2004'],
-    ['Picco e fine','Il ricordo dipende dal picco e dalla chiusura, poco dalla durata. Una chiusura a intensità decrescente migliora il piacere ricordato.','Kahneman 1993; Zenko 2016'],
-    ['Ritorno','L\'esperienza passata produce una valutazione automatica dell\'allenamento: con risorse basse è questa a decidere se il cliente viene.','Brand & Ekkekakis 2018'],
-    ['Segnali minimi','Pochi secondi di comportamento non verbale bastano a orientare il giudizio su una persona.','Ambady 1993']
+    ['Le scelte passano dalle emozioni.',`Ci sono persone che, per un danno in una zona del cervello, non riescono più a collegare le emozioni alle decisioni. Nei test restano intelligenti come prima, ma nella vita di tutti i giorni decidono male: faticano a scegliere anche tra opzioni semplici e ripetono gli stessi errori. Ragionare non basta per decidere: serve il segnale emotivo legato a com'è andata le volte precedenti. Anche la scelta di venire ad allenarsi funziona così.`,'Bechara, Damasio 1999, 2004'],
+    ['L\'obiettivo dichiarato non è quello che tiene.',`Donne tra i 40 e i 60 anni: chi si allenava per perdere peso o per la salute, nel corso di un anno, si è allenato meno di chi lo faceva per stare meglio nella giornata. Peso e salute sono risultati lontani; sentirsi meglio arriva subito. Il cliente spesso dichiara un obiettivo razionale, ma a farlo tornare è come si sente.`,'Segar 2008, 2011'],
+    ['Chi continua lo fa perché gli fa bene, non perché deve.',`Chi si allena per anni è chi lo fa perché gli piace o perché lo fa stare bene. Chi lo fa perché deve, o perché gli è stato detto, tende a smettere. Tra le cause degli abbandoni viene indicato anche il professionista che tratta la persona come una prescrizione da eseguire.`,'Teixeira 2012; Rodrigues 2018'],
+    ['Si ricorda quello che ha emozionato.',`Un fatto vissuto con un'emozione si ricorda meglio e più a lungo: l'emozione attiva l'amigdala e gli ormoni dello stress, che rinforzano il ricordo. Della sessione resta quindi come il cliente si è sentito, più di cosa ha fatto.`,'McGaugh 2004'],
+    ['Conta il momento più forte e conta la fine.',`Mano in acqua molto fredda per 60 secondi, oppure per 60 secondi più altri 30 in acqua appena meno fredda. Dovendo ripetere una delle due prove, la maggior parte sceglie la più lunga, perché finisce meglio. Il ricordo si forma sul momento più intenso e sulla chiusura, quasi non sulla durata. Nell'esercizio: a parità di lavoro, una sessione che chiude scendendo di intensità viene ricordata come più piacevole di una che chiude salendo.`,'Kahneman 1993; Zenko 2016'],
+    ['Nei giorni pesanti decide l\'istinto.',`Ogni sessione lascia un'associazione automatica: allenarsi è piacevole, oppure è spiacevole. Quando il cliente decide se venire lavorano due cose insieme: il ragionamento ("so che mi fa bene") e quella associazione ("come mi sento all'idea"). Se è stanco, stressato o ha poco tempo, il ragionamento pesa meno e decide l'associazione. Le sessioni passate decidono le presenze dei giorni difficili.`,'Brand & Ekkekakis 2018'],
+    ['Bastano pochi secondi.',`Alcune persone hanno guardato video muti di 30 secondi di insegnanti mai visti prima. Il loro giudizio coincideva con le valutazioni date a fine semestre dagli studenti che avevano seguito il corso. Il giudizio su una persona si forma su postura, espressione, gesti: cose che chi le fa spesso non controlla. Il cliente si fa un'idea del PT allo stesso modo.`,'Ambady & Rosenthal 1993']
   ];
-  h+=`<div class="mem-sys">${ev.map(([t,x,src])=>`<div><b>${t}</b><span>${x} <em style="font-style:normal;font-size:11px;color:rgba(200,212,225,0.45);">${src}</em></span></div>`).join('')}</div>`;
+  h+=`<div class="com-list">${ev.map(([t,x,src])=>`<p><b>${t}</b> ${x} <em style="font-style:normal;font-size:12px;color:rgba(200,212,225,0.45);">(${src})</em></p>`).join('')}</div>`;
 
   h+=sec('nel sistema');
   const sys=[
