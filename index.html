@@ -1254,7 +1254,7 @@ const nodes=[
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
 {id:'resoconto',name:'Resoconto',practicality:9.5,description:'',connections:[]},
 {id:'controindicazioni',name:'Red Flags',practicality:7,description:'Sono 7 condizioni che il certificato medico non agonistico non intercetta e che cambiano in modo radicale quello che puoi programmare. Non sei un medico, ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
-{id:'emodinamica',name:'Pressione',practicality:7,description:'Ogni contrazione contro resistenza genera un picco di pressione arteriosa. Capire questi picchi — come si accumulano, come cadono, e cosa producono nel sedentario — cambia il modo in cui si leggono fatica, cedimento e risposta al carico.',connections:[]},
+{id:'emodinamica',name:'Pressione',practicality:7,description:'Ogni contrazione contro una resistenza produce un picco di pressione arteriosa. Capire come questi picchi si sommano, come scendono e che effetto hanno sul sedentario cambia il modo in cui si leggono la fatica, il cedimento e la risposta al carico.',connections:[]},
 {id:'respirazione',name:'Competizione Respiratoria',practicality:7,description:'Il diaframma stabilizza la colonna E ventila i polmoni. Non può fare entrambe al massimo. Nel push up, nello squat caricato, nel plank sceglie di stabilizzare — e gli accessori respiratori compensano male. Se un carico preme sull\'addome il problema peggiora: non è più una scelta, è compressione meccanica. Il debito di O₂ si scarica sulla stazione dopo, non su quella corrente.',connections:[]},
 {id:'governor',name:'Central Governor',practicality:8,description:'',connections:[]},
 {id:'sna',name:'Sistema Nervoso Autonomo',practicality:7,description:'Simpatico e parasimpatico come stati fisiologici reali, non metafore. Il sedentario cronico spesso si presenta già in attivazione simpatica: cortisolo alto, variabilità cardiaca bassa, sonno frammentato. In quello stato il recupero, l\'adattamento e l\'apprendimento motorio sono sistematicamente compressi — prima ancora di iniziare.',connections:[]},
@@ -4559,13 +4559,13 @@ function renderEmodinamica(){
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:32px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Un esercizio locale è un evento sistemico.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Anche un esercizio che lavora su un solo distretto coinvolge tutto il sistema cardiovascolare.</div>
   </div>`;
 
   // ── SVG ──
   h+=`<div style="max-width:884px;margin:0 auto 12px;">${svg}</div>`;
   h+=`<div style="max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,215,228,0.78);line-height:1.60;">
-    L'hip thrust parte a 118 mmHg. Gli addominali in isometria alzano il pavimento a 128. Ogni rep produce un picco fino a 162-170. All'ultima rep il sistema rilascia tutto e la pressione scende sotto il riferimento. Non è un problema. Va nominata prima che succeda.
+    Nell'hip thrust la pressione parte da 118 mmHg. L'isometria degli addominali alza il valore minimo a 128, e ogni ripetizione produce un picco fino a 162-170. Dopo l'ultima ripetizione il sistema si rilascia e la pressione scende sotto il valore di partenza. Non è un problema, ma va annunciato al cliente prima che succeda.
   </div>`;
 
   // ── PICCHI E CALO ──
@@ -4577,15 +4577,15 @@ function renderEmodinamica(){
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 18px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(200,150,80,0.60);border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:500;color:rgba(220,228,235,0.88);">Il picco per rep</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Ogni contrazione concentrica spinge sangue contro resistenza periferica. Sopra un baseline già alzato dall'isometria del core. Il governor può raggiungere la soglia pressoria prima che il muscolo ceda — il cliente si ferma non perché i glutei non reggono, ma perché il sistema cardiovascolare ha già frénato.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Ogni contrazione concentrica spinge il sangue contro la resistenza dei vasi periferici, partendo da un livello già alzato dall'isometria del core. La pressione può arrivare alla soglia del governor prima che il muscolo ceda: il cliente si ferma non perché i glutei non reggono, ma perché il sistema cardiovascolare ha già frenato.</div>
       </div>
       <div style="display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 18px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(100,180,210,0.50);border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:500;color:rgba(220,228,235,0.88);">Il calo post-serie</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Finita la serie i muscoli si rilassano, la resistenza periferica crolla, il sangue si redistribuisce. La pressione scende sotto il riferimento per 30-60 secondi. Il cuore risponde con tachicardia compensatoria per recuperare la gittata — ma quella tachicardia non è isolata. Si somma alla tachicardia da clearance del lattato accumulato durante la serie, che a sua volta si somma alla risposta cardiovascolare da deficit energetico ancora aperto. Il sedentario sente tutto questo in simultanea come un unico segnale caotico — cuore che accelera, testa leggera, fiato corto — e lo legge come pericolo. Il PT che non lo ha anticipato lascia che diventi un motivo per smettere.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Finita la serie i muscoli si rilassano, la resistenza dei vasi periferici crolla e il sangue si redistribuisce. Per 30-60 secondi la pressione scende sotto il valore di partenza. Il cuore risponde accelerando per recuperare la portata, ma questa accelerazione si somma a quella necessaria per smaltire il lattato accumulato durante la serie e a quella dovuta al deficit energetico ancora da recuperare. Il sedentario sente tutto questo insieme come un unico segnale confuso, con il cuore che accelera, la testa leggera e il fiato corto, e lo interpreta come pericolo. Se non lo hai anticipato, rischia di diventare un motivo per smettere.</div>
       </div>
       <div style="display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 18px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(180,140,220,0.45);border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:500;color:rgba(220,228,235,0.88);">Cosa sente il sedentario</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Pressione bassa e frequenza alta in simultanea producono sensazioni che una persona predisposta può leggere come preallarme — testa leggera, gambe pesanti, cuore che accelera. Non è pericoloso, ma viene ricordato come tale. La Peak-End Rule di Kahneman lo spiega: l'esperienza viene codificata nella memoria dal suo picco emotivo negativo, non dalla media. Una singola sessione che finisce così diventa "mi fa stare male" — e quella narrazione è difficile da correggere.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.60;">Pressione bassa e frequenza alta nello stesso momento producono sensazioni che una persona predisposta può leggere come un allarme: testa leggera, gambe pesanti, cuore che accelera. Non è pericoloso, ma viene ricordato come tale. Lo spiega la Peak-End Rule di Kahneman: un'esperienza viene ricordata soprattutto per il suo momento emotivo più negativo e per la sua fine, non per la media. Una sola sessione che finisce così diventa "l'allenamento mi fa stare male", ed è un'idea difficile da correggere.</div>
       </div>
     </div>
   </div>`;
@@ -4595,7 +4595,7 @@ function renderEmodinamica(){
     <div style="padding:20px 24px;background:rgba(200,120,120,0.04);border:1px solid rgba(200,120,120,0.18);border-radius:2px;text-align:center;">
       <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;color:rgba(220,130,110,0.82);text-transform:uppercase;margin-bottom:12px;">⚠ attenzione</div>
       <div style="font-family:'Exo 2',sans-serif;font-size:22px;font-weight:500;letter-spacing:2px;color:rgba(220,140,130,0.85);line-height:1.4;">Apnea da sforzo + ipertensione</div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,212,222,0.45);margin-top:10px;line-height:1.7;">La manovra di Valsalva sommata al picco pressorio da contrazione<br>può raggiungere valori pericolosi nel cliente iperteso.</div>
+      <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,212,222,0.45);margin-top:10px;line-height:1.7;">Nel cliente iperteso la manovra di Valsalva, sommata al picco di pressione<br>della contrazione, può portare a valori pericolosi.</div>
     </div>
   </div>`;
 
@@ -4603,22 +4603,22 @@ function renderEmodinamica(){
   h+=`<div style="max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(200,215,228,0.68);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
       <span style="display:inline-block;width:4px;height:4px;background:rgba(180,195,210,0.22);border-radius:1px;flex-shrink:0;"></span>
-      Redistribuzione tra stazioni — perché l'ordine non è arbitrario
+      Il sangue tra una stazione e l'altra: perché l'ordine non è casuale
     </div>
     <div style="max-width:884px;margin:0 auto 20px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-      Quando cambi stazione, il distretto precedente mantiene il flusso per 30-60 secondi — i vasi sono ancora dilatati, il sangue ancora lì. Il nuovo distretto parte mal perfuso: meno O₂ disponibile, clearance locale più lenta. Con rest da 30 secondi la competizione per la gittata cardiaca è massima.<br><br>
-      Alternare distretti non è varietà — è gestione del flusso. Stesso distretto consecutivo significa clearance locale dimezzata nella seconda stazione. Il cuore sta ancora servendo i glutei mentre gli chiedi di servire anche i dorsali.
+      Quando cambi stazione, il distretto precedente continua a ricevere sangue per 30-60 secondi, perché i vasi sono ancora dilatati. Il nuovo distretto parte con poco sangue, quindi con meno ossigeno e uno smaltimento locale più lento. Con recuperi di 30 secondi i distretti competono al massimo per la portata del cuore.<br><br>
+      Alternare i distretti non serve a fare varietà, ma a gestire il flusso di sangue. Lavorare due volte di seguito sullo stesso distretto dimezza lo smaltimento locale nella seconda stazione. E se passi dai glutei ai dorsali, il cuore sta ancora mandando sangue ai glutei mentre gli chiedi di mandarlo anche ai dorsali.
     </div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);font-style:italic;text-align:center;padding:8px 0;">
-      Prima di costruire qualsiasi sequenza: disegna dove va il sangue in ogni stazione.
+      Prima di costruire una sequenza, chiediti dove va il sangue in ogni stazione.
     </div>
   </div>`;
 
   // ── IMPLICAZIONE PT ──
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Caldo, isometria, carico esterno, distretto precedente ancora perfuso: il sedentario le sente tutte insieme come "fatica" senza distinguerle. Il PT che le conosce sa quando fermarsi ha senso e quando il cliente sta semplicemente leggendo male un segnale fisiologico normale.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Il calo post-serie va anticipato verbalmente prima che succeda — non spiegato dopo. "Tra poco potresti sentire la testa leggera per 30 secondi, è normale, passa" è l'unica frase che impedisce che diventi un motivo per smettere.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Caldo, isometria, carico esterno, distretto precedente che riceve ancora sangue: il sedentario sente tutto insieme come "fatica", senza distinguere. Se conosci questi fattori, sai quando ha senso fermarsi e quando il cliente sta semplicemente leggendo male un segnale fisiologico normale.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Il calo di pressione dopo la serie va annunciato prima che succeda, non spiegato dopo. Una frase come "tra poco potresti sentire la testa leggera per 30 secondi, è normale e passa" evita che diventi un motivo per smettere.</div>
   </div>`;
 
   h+='</div>';
