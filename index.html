@@ -1237,7 +1237,7 @@ const nodes=[
 {id:'buffer',name:'Buffer Capacity',practicality:3,description:'Il buffer è la capacità del muscolo di tamponare gli ioni H⁺ prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Nel sedentario è di circa 164 mmol, nella persona allenata di circa 194 mmol (+18%). È una condizione chimica necessaria per ipertrofia e forza: l\'acidosi inibisce mTORC1, il principale segnale che avvia la sintesi proteica nel muscolo, e accorcia il tempo utile alla crescita.',connections:[]},
 {id:'lactate-shuttle',name:'Lactate Shuttle',practicality:3,description:'Il lattato prodotto dalla glicolisi non resta nel muscolo: viene redistribuito e usato come carburante dalle fibre lente, dal cuore e dal fegato (Brooks, 1984). Il bruciore è causato dagli ioni H⁺, non dal lattato. L\'ordine degli esercizi decide dove il lattato si accumula e quanto velocemente viene smaltito.',connections:[]},
 {id:'capillarizzazione',name:'Capillarizzazione',practicality:2,description:'I capillari sono la rete di vasi microscopici in cui avviene lo scambio vero e proprio: ossigeno, nutrienti, lattato e CO₂. Il sedentario ha 1 capillare ogni 3-4 fibre, quindi una distanza di diffusione doppia rispetto alla persona allenata. Lo stimolo principale per aumentarli non è l\'intensità, ma il tempo in cui il muscolo riceve un flusso di sangue elevato.',connections:[]},
-{id:'base-aerobica',name:'Base Aerobica',practicality:6,description:'Volume a bassa intensità nel tempo: cresce la rete capillare, i mitocondri, l\'efficienza del cuore. È il prerequisito silenzioso — senza non c\'è intensità che regga.',connections:[]},
+{id:'base-aerobica',name:'Base Aerobica',practicality:6,description:'La base aerobica si costruisce con volume a bassa intensità nel tempo: aumentano i capillari, i mitocondri e l\'efficienza del cuore. È una condizione necessaria per tutto il resto, anche se il cliente non la percepisce: senza base aerobica nessuna intensità è sostenibile.',connections:[]},
 
 {id:'recupero-epoc',name:'Recupero & EPOC',practicality:3,description:'Costo metabolico del ripristino dell\'omeostasi cellulare post-esercizio: PCr (fosfocreatina — la riserva energetica immediata del muscolo, esauribile in 8-15 secondi di sforzo massimale, ricostituibile in 2-3 minuti di riposo), mioglobina, lattato, temperatura, ormoni. Non è un meccanismo brucia-grassi — è il costo di ritornare al basale. Rappresenta il 6-15% del costo energetico della sessione.',connections:[]},
 {id:'detraining',name:'Monosettimanale',practicality:5,description:'',connections:[]},
@@ -2968,20 +2968,20 @@ function renderBaseAerobica(){
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">L'infrastruttura che determina quanto velocemente il corpo smaltisce quello che produce.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">La base aerobica decide quanto velocemente il corpo smaltisce quello che produce durante lo sforzo.</div>
   </div>`;
 
   // ── CORPO ──
   h+=`<div style="max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Tre componenti in parallelo: più capillari portano ossigeno dentro e lattato fuori più velocemente, più mitocondri processano quell'ossigeno dentro le cellule muscolari, un cuore che pompa con più volume a parità di battiti fa arrivare tutto con meno fatica cardiovascolare.<br><br>
-    Senza questa infrastruttura ogni sforzo intenso produce debito più velocemente di quanto venga smaltito. I rest diventano insufficienti, il lattato sale di serie in serie, il lavoro degrada.<br><br>
-    L'HIIT migliora questa infrastruttura, ma richiede che esista già una base di partenza — senza di essa il sistema non regge l'intensità necessaria per produrre l'adattamento. È uno strumento da usare dopo, non da subito.<br><br>
-    Lo stesso vale per l'ipertrofia: il muscolo cresce meglio in un ambiente metabolicamente efficiente. Un sistema aerobico sviluppato migliora il recupero tra le serie, mantiene la qualità del lavoro più a lungo e riduce l'acidosi che interferisce con il segnale anabolico.
+    La base aerobica è fatta di tre componenti che migliorano insieme. Più capillari portano dentro il muscolo l'ossigeno e portano fuori il lattato più in fretta. Più mitocondri usano quell'ossigeno all'interno delle fibre. Un cuore che pompa più sangue a ogni battito fa arrivare tutto con meno fatica per il sistema cardiovascolare.<br><br>
+    Senza questa base, ogni sforzo intenso produce più debito di quanto il corpo riesca a smaltire. I recuperi diventano insufficienti, il lattato sale di serie in serie e la qualità del lavoro peggiora.<br><br>
+    Anche l'HIIT migliora la base aerobica, ma richiede un livello di partenza: senza, il sistema non regge l'intensità necessaria a produrre l'adattamento. Per questo va usato dopo, non dalla prima settimana.<br><br>
+    Lo stesso vale per l'ipertrofia: il muscolo cresce meglio se il metabolismo è efficiente. Un sistema aerobico sviluppato migliora il recupero tra le serie, mantiene più a lungo la qualità del lavoro e riduce l'acidosi, che interferisce con il segnale di crescita.
   </div>`;
 
   // ── FRASE CENTRALE ──
   h+=`<div style="text-align:center;margin:0 auto 52px;">
-    <span style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;font-style:italic;color:rgba(220,228,235,0.45);">Il cliente non sente i mitocondri crescere.<br>Lo sente quando smette di fiatare tra una serie e l'altra.</span>
+    <span style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;font-style:italic;color:rgba(220,228,235,0.45);">Il cliente non si accorge che i mitocondri aumentano.<br>Se ne accorge quando smette di avere il fiatone tra una serie e l'altra.</span>
   </div>`;
 
   // ── GRAFICO 6 MESI ──
@@ -3062,12 +3062,12 @@ function renderBaseAerobica(){
   </div>`;
 
   h+=`<div style="max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;line-height:1.75;color:rgba(195,210,225,0.80);">
-    Curve stimate su dati di letteratura. Fase neurale identica per entrambi (~w1-8). La divergenza emerge quando la densità sostenibile diventa il fattore limitante: chi ha base aerobica recupera più PCr tra le serie, sostiene più volume, e accumula più stimolo ipertrofico. Fonte: Mikkola 2012 (CSA +11% concurrent vs +6% solo-forza); Petré 2021; meccanismo PCr — Tomlin & Wenger 2001.
+    Le curve sono stime costruite su dati di letteratura. La fase neurale è uguale per entrambi (settimane 1-8 circa). La differenza compare quando il fattore limitante diventa la densità di lavoro sostenibile: chi ha una base aerobica recupera più fosfocreatina (PCr) tra le serie, regge più volume e accumula più stimolo per l'ipertrofia. Fonte: Mikkola 2012 (CSA +11% concurrent vs +6% solo-forza); Petré 2021; meccanismo PCr — Tomlin & Wenger 2001.
   </div>`;
 
   // ── TRASFERIMENTO ──
   h+=`<div style="max-width:884px;margin:0 auto 52px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Compiti che prima portavano solo fiatone — una rampa di scale, portare la spesa, tenere un ritmo in una camminata — iniziano a costare meno. Se il fiatone arriva ancora, è meno intenso e più familiare. È una delle poche cose dell'allenamento che si trasferisce direttamente alla vita di tutti i giorni senza che il cliente debba accorgersene consapevolmente.
+    Attività che prima davano il fiatone, come una rampa di scale, portare la spesa o mantenere il passo in una camminata, cominciano a costare meno. Se il fiatone arriva ancora, è meno intenso e più familiare. È uno dei pochi effetti dell'allenamento che si trasferisce direttamente alla vita quotidiana, anche senza che il cliente ci faccia caso.
   </div>`;
 
   // ── ZONE E TALK TEST ──
@@ -3075,11 +3075,11 @@ function renderBaseAerobica(){
     <div style="text-align:center;margin-bottom:6px;">
       <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(120,200,150,0.40);display:block;margin-bottom:8px;">intensità</span>
       <span style="font-family:'Exo 2',sans-serif;font-size:38px;font-weight:700;letter-spacing:4px;color:rgba(120,200,150,0.85);text-transform:uppercase;display:block;line-height:1;">Zone e Talk Test</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.40);display:block;margin-top:10px;">dove sei non dipende dal numero sul cardiofrequenzimetro</span>
+      <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.40);display:block;margin-top:10px;">l'intensità non si legge sul cardiofrequenzimetro</span>
     </div>
     <div style="width:32px;height:1px;background:rgba(120,200,150,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;">
-      Le zone non sono percentuali di frequenza cardiaca — sono soglie fisiologiche reali. VT1 (prima soglia ventilatoria, equivalente operativo di LT1) segna dove la ventilazione inizia ad aumentare in modo sproporzionato. VT2 segna dove l'accumulo di lattato diventa incontrollabile. Nel sedentario queste soglie si trovano a intensità assolute molto basse — a volte già durante una camminata veloce.
+      Le zone non sono percentuali di frequenza cardiaca, ma corrispondono a soglie fisiologiche reali. VT1, la prima soglia ventilatoria, che in pratica corrisponde a LT1, è il punto in cui la respirazione comincia ad aumentare più del lavoro. VT2 è il punto oltre il quale l'accumulo di lattato non è più controllabile. Nel sedentario queste soglie si trovano a intensità molto basse, a volte già durante una camminata veloce.
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:24px;">
       ${[
@@ -3096,7 +3096,7 @@ function renderBaseAerobica(){
     </div>
     <div style="padding:16px 20px;background:rgba(120,200,150,0.04);border-left:3px solid rgba(120,200,150,0.30);border-radius:0 2px 2px 0;">
       <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(120,200,150,0.45);text-transform:uppercase;margin-bottom:10px;">Talk Test — ICC 0.94</div>
-      <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.85;">Il Talk Test identifica VT1 con affidabilità superiore a qualsiasi formula basata sulla frequenza cardiaca — e non costa niente. Chiedi al cliente di parlare a frasi complete: se riesce senza difficoltà è in Zona 1, se fa fatica è in Zona 2, se non riesce è in Zona 3. Per costruire la base aerobica il target è Zona 1, sempre. Foster et al. (2012) documentano ICC = 0.94 per VT1 e ICC = 0.97 per VT2 (ICC: Intraclass Correlation Coefficient &mdash; indice di riproducibilit&agrave; da 0 a 1; sopra 0.90 significa che lo strumento &egrave; pi&ugrave; preciso della maggior parte dei test da laboratorio) — più riproducibile del gold standard di laboratorio.</div>
+      <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.85;">Il Talk Test individua VT1 in modo più affidabile di qualsiasi formula basata sulla frequenza cardiaca, e non richiede strumenti. Chiedi al cliente di parlarti a frasi complete: se ci riesce senza difficoltà è in Zona 1, se fa fatica è in Zona 2, se non ci riesce è in Zona 3. Per costruire la base aerobica l'obiettivo è sempre la Zona 1. Foster e colleghi (2012) riportano un ICC di 0,94 per VT1 e di 0,97 per VT2. L'ICC (Intraclass Correlation Coefficient) è un indice di riproducibilit&agrave; che va da 0 a 1: sopra 0,90 lo strumento &egrave; pi&ugrave; preciso della maggior parte dei test di laboratorio.</div>
     </div>
   </div>`;
 
@@ -3105,21 +3105,21 @@ function renderBaseAerobica(){
     <div style="text-align:center;margin-bottom:6px;">
       <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(120,180,220,0.40);display:block;margin-bottom:8px;">biomeccanica</span>
       <span style="font-family:'Exo 2',sans-serif;font-size:38px;font-weight:700;letter-spacing:4px;color:rgba(120,180,220,0.85);text-transform:uppercase;display:block;line-height:1;">Respirazione e gesto</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.40);display:block;margin-top:10px;">il respiro non accompagna il movimento — lo struttura</span>
+      <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.40);display:block;margin-top:10px;">il respiro dà il ritmo al movimento</span>
     </div>
     <div style="width:32px;height:1px;background:rgba(120,180,220,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;">
-      Il diaframma si attiva 20 ms prima del muscolo prime mover. Quando la domanda ventilatoria aumenta, il sistema nervoso fa una scelta: ventila o stabilizza. Sceglie di stabilizzare, perché il danno strutturale è irreversibile, l'acidosi no.<br><br>
-      Questo ha una conseguenza diretta sul gesto: la respirazione non è accessoria al movimento, è la sua architettura temporale. Abbinarla al gesto in modo intenzionale significa usare qualcosa che il sistema nervoso fa già automaticamente — ma portarlo al livello cosciente finché diventa schema consolidato.
+      Il diaframma si attiva 20 millisecondi prima del muscolo principale del movimento. Quando aumenta il bisogno di respirare, il sistema nervoso deve scegliere tra ventilare e stabilizzare, e sceglie di stabilizzare, perché un danno alla struttura è irreversibile mentre l'acidosi no.<br><br>
+      Questo ha una conseguenza diretta sul gesto: la respirazione non è un accessorio del movimento, ne scandisce i tempi. Abbinare in modo intenzionale respiro e gesto significa usare qualcosa che il sistema nervoso fa già da solo, e renderlo consapevole finché diventa un'abitudine.
     </div>
     <div style="text-align:center;margin:0 auto 28px;">
-      <span style="font-family:'Exo 2',sans-serif;font-size:17px;font-weight:500;color:rgba(220,228,235,0.88);line-height:1.5;">Non è un muscolo respiratorio che fa anche stabilizzazione.<br>È un muscolo posturale che fa anche respirazione.</span>
+      <span style="font-family:'Exo 2',sans-serif;font-size:17px;font-weight:500;color:rgba(220,228,235,0.88);line-height:1.5;">Il diaframma è prima di tutto un muscolo posturale,<br>e solo in secondo luogo un muscolo respiratorio.</span>
       <div style="margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(200,215,228,0.68);letter-spacing:1px;">Hodges et al., 1997 — Journal of Physiology<br>EMG diaframma precede il deltoide di ~20 ms, indipendentemente dalla fase respiratoria</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${[
-        {fase:'Eccentrica',respiro:'Inspirazione nasale controllata',perche:'Il diaframma pre-attiva la stabilizzazione prima del carico. Il volume inspiratorio crea la pressione intra-addominale che irrigidisce il rachide.',color:'rgba(120,180,220,0.70)'},
-        {fase:'Concentrica',respiro:'Espirazione controllata',perche:'Il rilascio del respiro mantiene la pressione attiva durante la fase di sforzo. L\'inspirazione in questa fase riduce significativamente il volume di lavoro completabile (Deniz & Erdemir 2025, p < 0.001).',color:'rgba(200,160,100,0.70)'},
+        {fase:'Eccentrica',respiro:'Inspirazione nasale controllata',perche:'Il diaframma attiva la stabilizzazione prima che arrivi il carico. L\'aria inspirata crea la pressione addominale che rende rigida la colonna.',color:'rgba(120,180,220,0.70)'},
+        {fase:'Concentrica',respiro:'Espirazione controllata',perche:'Espirare in modo controllato mantiene la pressione durante la fase di sforzo. Inspirare in questa fase riduce in modo significativo il lavoro che si riesce a completare (Deniz e Erdemir, 2025, p < 0,001).',color:'rgba(200,160,100,0.70)'},
       ].map(r=>`
       <div style="display:grid;grid-template-columns:120px 180px 1fr;gap:14px;padding:14px 18px;background:rgba(0,0,0,0.12);border-left:3px solid ${r.color};border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;color:${r.color};">${r.fase}</div>
@@ -3128,14 +3128,14 @@ function renderBaseAerobica(){
       </div>`).join('')}
     </div>
     <div style="margin-top:12px;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;line-height:1.7;color:rgba(195,210,225,0.72);">
-      La rigidità spinale aumenta del +42% all'80% di IAP (Cholewicki et al. 1999). Il cue verbale più semplice: <em>"inspira scendendo, espira salendo"</em>. Non serve spiegare la fisiologia. Serve che il cliente lo faccia abbastanza volte da non doverci pensare.
+      Con la pressione addominale all'80% la rigidità della colonna aumenta del 42% (Cholewicki e colleghi, 1999). L'indicazione verbale più semplice è <em>"inspira scendendo, espira salendo"</em>. Non serve spiegare la fisiologia al cliente: serve che lo faccia abbastanza volte da non doverci più pensare.
     </div>
   </div>`;
 
   // ── IMPLICAZIONE PT ──
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">La base aerobica non è un obiettivo da dichiarare — è un prerequisito da costruire in silenzio. Chi arriva senza di essa non è pronto per densità alta, HIIT o lavoro ipertrofico serio. Costruirla prima non è perdere tempo: è rendere efficace tutto quello che viene dopo.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">La base aerobica non è un obiettivo da presentare al cliente, ma una condizione da costruire mentre lui lavora su altro. Chi non ce l'ha non è pronto per una densità alta, per l'HIIT o per un lavoro di ipertrofia impegnativo. Costruirla prima non fa perdere tempo: rende efficace tutto quello che viene dopo.</div>
   </div>`;
 
   h+='</div>';
