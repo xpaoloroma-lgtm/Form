@@ -1245,7 +1245,7 @@ const nodes=[
 {id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti di origine nervosa: il cliente recluta più fibre, coordina meglio i muscoli e riduce i freni che il sistema nervoso mette al movimento.',connections:[]},
 {id:'timing',name:'Timing Adattamenti',practicality:6,description:'Ogni sistema del corpo si adatta con tempi diversi e conserva l\'adattamento per durate diverse. Conoscere questi tempi è la base per programmare.',connections:[]},
 {id:'warmup-cooldown',name:'Warm-up / Cooldown',practicality:9,description:'Il warm-up prepara il corpo e la mente al lavoro. Il cooldown ha un valore più rituale e relazionale che fisiologico. Sapere cosa funziona davvero evita di sprecare tempo.',connections:[]},
-{id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
+{id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Secondo il modello di Damas (2018) l\'ipertrofia passa per tre fasi. Nella fase 1 (fino a 4 sessioni) l\'aumento di volume del muscolo è edema dovuto al danno muscolare, non crescita. Nella fase 2 (circa 10 sessioni) a questo edema si aggiunge una crescita modesta. Nella fase 3 (dalla sessione 18) prevale la sintesi di nuove proteine muscolari. La crescita si vede con gli strumenti dopo 3-4 settimane, ma il cliente la nota solo dopo 8-12 settimane: questa distanza va gestita quando si parla di aspettative. L\'ipertrofia arriva dopo i guadagni neurali: nelle prime 4-6 settimane il sistema nervoso recluta meglio le fibre che ci sono già, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
 {id:'comunicazione',name:'Nella testa del cliente',practicality:9.7,description:'',connections:[]},
@@ -4049,15 +4049,15 @@ function renderIpertrofia(){
     </div>
     <div style="width:32px;height:1px;background:rgba(120,180,220,0.20);margin:18px auto 28px;"></div>
     <div style="max-width:884px;margin:0 auto 20px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-      Il Sandbox è un ambiente di calibrazione — la struttura serve a rendere l'esperienza leggibile. L'ipertrofia richiede stimolo progressivo specifico. Non è una rottura con il Sandbox, è un'evoluzione: stessa logica, più intenzione sul carico. Nel Sandbox l'ipertrofia entra con ${plink('load','Load')}: le stazioni di forza passano in ipertrofia, il resto rimane Open.
+      Il Sandbox serve a calibrare: la sua struttura rende l'esperienza comprensibile per il cliente. L'ipertrofia richiede invece uno stimolo progressivo e specifico. Non è un distacco dal Sandbox, ma la sua evoluzione: la logica resta la stessa, cambia l'attenzione al carico. Nel Sandbox l'ipertrofia entra con ${plink('load','Load')}: le stazioni di forza passano in ipertrofia, il resto resta Open.
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${[
         {param:'Carico',sandbox:'Autoregolato, reps libere',iper:'70-80% 1RM, progressione misurabile',color:'rgba(120,180,220,0.70)'},
-        {param:'Rest',sandbox:'40s fisso (Open)',iper:'60-120s — sufficiente per qualità tecnica',color:'rgba(120,180,220,0.65)'},
+        {param:'Rest',sandbox:'40s fisso (Open)',iper:'60-120 s, abbastanza per mantenere la qualità tecnica',color:'rgba(120,180,220,0.65)'},
         {param:'Volume',sandbox:'Reps libere, densità variabile',iper:'Serie definite, TUT consapevole',color:'rgba(120,180,220,0.60)'},
-        {param:'Frequenza',sandbox:'Minimo — qualsiasi stimolo è utile',iper:'≥ 2× settimana per distretto — sotto questa soglia la sintesi non si mantiene',color:'rgba(120,180,220,0.55)'},
-        {param:'Selezione esercizi',sandbox:'Movimento pattern generali',iper:'Esercizi a tensione costante, range completo, distretto prioritario',color:'rgba(120,180,220,0.50)'},
+        {param:'Frequenza',sandbox:'Minima: qualsiasi stimolo è utile',iper:'Almeno 2 volte a settimana per distretto: sotto questa soglia la sintesi proteica non si mantiene',color:'rgba(120,180,220,0.55)'},
+        {param:'Selezione esercizi',sandbox:'Schemi di movimento generali',iper:'Esercizi a tensione costante, range completo, distretto prioritario',color:'rgba(120,180,220,0.50)'},
       ].map(r=>`
       <div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;padding:12px 16px;background:rgba(0,0,0,0.12);border-left:3px solid ${r.color};border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;color:${r.color};">${r.param}</div>
@@ -4077,15 +4077,15 @@ function renderIpertrofia(){
     <div style="text-align:center;margin-bottom:6px;">
       <span style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(200,215,228,0.68);display:block;margin-bottom:8px;">perché</span>
       <span style="font-family:'Exo 2',sans-serif;font-size:38px;font-weight:700;letter-spacing:4px;color:rgba(218,228,238,0.96);text-transform:uppercase;display:block;line-height:1;">RIR</span>
-      <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,215,228,0.68);display:block;margin-top:10px;">Repetitions In Reserve — ripetizioni residue a fine serie</span>
+      <span style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,215,228,0.68);display:block;margin-top:10px;">Repetitions In Reserve, le ripetizioni che restano a fine serie</span>
     </div>
     <div style="width:32px;height:1px;background:rgba(180,195,210,0.15);margin:18px auto 28px;"></div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;">
       ${[
-        {num:'01',titolo:'Il %1RM è impreciso per definizione',corpo:'Al 70% 1RM, tra soggetti allenati, il range reale di ripetizioni eseguibili va da 6 a 26. Il 1RM stesso fluttua del 4–12% da sessione a sessione per sonno, stress, recupero. La stessa prescrizione non descrive lo stesso stimolo per due persone diverse, né per la stessa persona in due giorni diversi. Il RIR si adatta automaticamente: se il cliente è stanco o in recupero, il peso che usa per lavorare a RIR 2 sarà diverso da quello di una giornata piena — e lo stimolo effettivo rimane costante.',fonte:'Cooke et al., 2019 · Grgic et al., 2020'},
-        {num:'02',titolo:'Conta la distanza dal cedimento, non il carico',corpo:'L\'ipertrofia aumenta man mano che la serie si avvicina al cedimento — indipendentemente dal carico assoluto. Con carichi tra 30% e 90% 1RM i risultati sono identici se lo sforzo è equiparato.',fonte:'Robinson et al., 2024 (55 studi) · Morton et al., 2016'},
-        {num:'03',titolo:'Le stime RIR sono abbastanza accurate',corpo:'Errore medio di ~1 ripetizione in soggetti allenati. Paragonabile — o inferiore — all\'incertezza intrinseca del %1RM stesso. L\'accuratezza migliora avvicinandosi al cedimento e con l\'esperienza di allenamento.',fonte:'Halperin et al., 2022 (414 soggetti)'},
+        {num:'01',titolo:'Il %1RM è impreciso per definizione',corpo:'Al 70% del 1RM, tra persone allenate, il numero di ripetizioni che si riescono a fare va da 6 a 26. Lo stesso 1RM varia del 4–12% da una sessione all\'altra in base a sonno, stress e recupero. La stessa prescrizione, quindi, non corrisponde allo stesso stimolo per due persone diverse, né per la stessa persona in due giorni diversi. Il RIR si adatta da solo: se il cliente è stanco, il peso con cui lavora a RIR 2 sarà diverso da quello di una giornata buona, e lo stimolo effettivo resta lo stesso.',fonte:'Cooke et al., 2019 · Grgic et al., 2020'},
+        {num:'02',titolo:'Conta la distanza dal cedimento, non il carico',corpo:'L\'ipertrofia aumenta quanto più la serie si avvicina al cedimento, indipendentemente dal carico. Con carichi tra il 30% e il 90% del 1RM i risultati sono uguali, se lo sforzo è lo stesso.',fonte:'Robinson et al., 2024 (55 studi) · Morton et al., 2016'},
+        {num:'03',titolo:'Le stime RIR sono abbastanza accurate',corpo:'Nelle persone allenate l\'errore medio è di circa 1 ripetizione, simile o inferiore all\'incertezza del %1RM. La stima diventa più precisa vicino al cedimento e con l\'esperienza di allenamento.',fonte:'Halperin et al., 2022 (414 soggetti)'},
       ].map(r=>`
       <div style="padding:16px 18px;background:rgba(0,0,0,0.15);border-top:2px solid rgba(180,195,210,0.15);border-radius:0 0 3px 3px;">
         <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(200,215,228,0.60);letter-spacing:2px;margin-bottom:8px;">${r.num}</div>
@@ -4096,7 +4096,7 @@ function renderIpertrofia(){
     </div>
 
     <div style="padding:14px 20px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(180,195,210,0.15);">
-      <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,232,0.90);line-height:1.75;">Il RIR non sostituisce il carico, lo calibra. Il %1RM dice dove sei, il RIR dice se stai davvero lavorando.</div>
+      <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(210,222,232,0.90);line-height:1.75;">Il RIR non sostituisce il carico, serve a calibrarlo. Il %1RM indica il livello di partenza, il RIR indica se lo stimolo è davvero sufficiente.</div>
     </div>
   </div>`;
 
@@ -4105,65 +4105,65 @@ function renderIpertrofia(){
     {
       fase:'Fase 1', col:'rgba(120,200,150,0.85)',
       sub:'adattamento strutturale · in uscita dal Sandbox',
-      intro:'Tre protocolli alternativi. A volume equalizzato producono ipertrofia identica — la scelta dipende dal profilo del cliente.',
+      intro:'Tre protocolli alternativi. A parità di volume producono la stessa ipertrofia: la scelta dipende dal tipo di cliente.',
       list:[
         { num:'P1', nome:'Serie rette',          col:'rgba(100,210,150,0.90)',
           rows:[['Schema','4 serie'],['Intensità','70% 1RM'],['Rest','2 min'],['Sforzo','RIR 2-3']],
-          note:'Doppia progressione: reps fino al tetto, poi carico. Il più semplice da tracciare. Adatto a tutti i profili in uscita dal Sandbox.' },
+          note:'Doppia progressione: prima si aumentano le ripetizioni fino al limite stabilito, poi il carico. È il più semplice da seguire ed è adatto a tutti i clienti che escono dal Sandbox.' },
         { num:'P2', nome:'Piramidale crescente',  col:'rgba(80,180,130,0.85)',
           rows:[['Schema','4 serie · 65→80%'],['Intensità','12/10/8/6'],['Rest','2 min'],['Sforzo','RIR 3→1']],
-          note:'Le prime serie fungono da riscaldamento specifico. Carico massimo quando il muscolo è già attivato.' },
+          note:'Le prime serie fanno da riscaldamento specifico, e il carico massimo arriva quando il muscolo è già attivato.' },
         { num:'P3', nome:'Superset antagonisti',  col:'rgba(60,155,110,0.80)',
           rows:[['Schema','3 superset'],['Intensità','70% 1RM'],['Rest','90 sec'],['Sforzo','RIR 2-3']],
-          note:'Push + pull in sequenza immediata. Adatto a chi esce dal Sandbox con recupero rapido e buona base aerobica.' },
+          note:'Un esercizio di spinta e uno di tirata eseguiti uno dopo l\'altro. È adatto a chi esce dal Sandbox con un recupero rapido e una buona base aerobica.' },
       ]
     },
     {
       fase:'Fase 2', col:'rgba(220,140,60,0.85)',
-      sub:'sviluppo ipertrofico · tecnica consolidata, gap connettivo superato',
-      intro:'Tre protocolli alternativi. Intensità e volume crescono rispetto alla fase 1.',
+      sub:'sviluppo dell\'ipertrofia · tecnica consolidata, il connettivo ha recuperato il ritardo',
+      intro:'Tre protocolli alternativi. Intensità e volume aumentano rispetto alla fase 1.',
       list:[
         { num:'P4', nome:'Piramidale inverso',       col:'rgba(230,150,60,0.90)',
           rows:[['Schema','4 serie · 80→65%'],['Intensità','6/8/10/12'],['Rest','3 min (S1) · 2 min'],['Sforzo','RIR 1→3']],
-          note:'Carico massimo a fresco. Serie successive accumulano volume senza compromettere la serie pesante.' },
+          note:'Il carico massimo si usa quando il muscolo è fresco. Le serie successive aggiungono volume senza compromettere la serie pesante.' },
         { num:'P5', nome:'GVT modificato (German Volume Training)',            col:'rgba(210,120,50,0.85)',
           rows:[['Schema','5 serie'],['Intensità','60% 1RM'],['Rest','90 sec'],['Sforzo','RIR 4→0']],
-          note:'RIR scende per fatica cumulativa. Su un distretto prioritario, non su tutto il corpo.' },
+          note:'Il RIR diminuisce per effetto della fatica che si accumula. Si usa su un distretto prioritario, non su tutto il corpo.' },
         { num:'P6', nome:'Serie rette — vol. alto',   col:'rgba(185,100,40,0.80)',
           rows:[['Schema','5 serie'],['Intensità','75% 1RM'],['Rest','2 min'],['Sforzo','RIR 2']],
-          note:'Progressione diretta di P1. Stesso concetto, una serie in più, intensità più alta.' },
+          note:'È la naturale evoluzione di P1: stesso principio, una serie in più e intensità più alta.' },
       ]
     },
     {
       fase:'Fase 3', col:'rgba(220,75,55,0.85)',
-      sub:'forza come strumento · allarga il range ipertrofico',
-      intro:'Tre protocolli alternativi. Il lavoro di forza aumenta il 1RM — ogni protocollo delle fasi precedenti diventa più produttivo a parità di percentuale.',
+      sub:'la forza come strumento · amplia il margine per l\'ipertrofia',
+      intro:'Tre protocolli alternativi. Il lavoro di forza aumenta il 1RM, e così ogni protocollo delle fasi precedenti diventa più efficace alla stessa percentuale.',
       list:[
         { num:'P7', nome:'Forza pura',              col:'rgba(230,80,60,0.92)',
           rows:[['Schema','5 serie'],['Intensità','85% 1RM'],['Rest','3 min'],['Sforzo','RIR 1']],
-          note:'Stimolo neurale puro. Su 1-2 esercizi fondamentali. Aumenta il 1RM e allarga il range di tutti i protocolli precedenti.' },
+          note:'Stimolo puramente nervoso, su 1-2 esercizi fondamentali. Aumenta il 1RM e quindi il carico usabile in tutti i protocolli precedenti.' },
         { num:'P8', nome:'Forza-ipertrofia',        col:'rgba(205,65,50,0.85)',
           rows:[['Schema','4 serie · 85→70%'],['Intensità','5/5/8/10'],['Rest','3→2 min'],['Sforzo','RIR 1→2']],
-          note:'Prime due serie forza, ultime due volume. Un protocollo che copre entrambi gli adattamenti nella stessa sessione.' },
+          note:'Le prime due serie sono di forza, le ultime due di volume: un solo protocollo copre entrambi gli adattamenti nella stessa sessione.' },
         { num:'P9', nome:'Forza neurale pura',      col:'rgba(175,55,45,0.78)',
           rows:[['Schema','3 serie'],['Intensità','90-92% 1RM'],['Rest','4 min'],['Sforzo','RIR 0-1']],
-          note:'Massimizzazione del 1RM prima del cambio blocco. Volume bassissimo, intensità massima. Prepara il terreno per cui il blocco di volume successivo parte da un soffitto più alto.' },
+          note:'Porta il 1RM al massimo prima di cambiare blocco: volume molto basso, intensità massima. Così il blocco di volume successivo parte da un livello di forza più alto.' },
       ]
     },
     {
       fase:'Fase 4', col:'rgba(99,179,237,0.85)',
-      sub:'volume shock post-forza · loop con Fase 3',
-      intro:'Tre protocolli alternativi. Ogni ciclo forza→volume lavora su un 1RM più alto del precedente — il volume della Fase 4 produce più tensione meccanica a parità di percentuale.',
+      sub:'volume alto dopo il blocco di forza · si alterna con la fase 3',
+      intro:'Tre protocolli alternativi. Ogni ciclo forza-volume lavora su un 1RM più alto del precedente, per cui il volume della fase 4 produce più tensione meccanica alla stessa percentuale.',
       list:[
         { num:'P10', nome:'Volume puro',    col:'rgba(99,179,237,0.90)',
           rows:[['Schema','6 serie'],['Intensità','65% 1RM'],['Rest','90 sec'],['Sforzo','RIR 2']],
-          note:'Massimo stimolo metabolico dopo il blocco di forza a basso volume. Alto numero di serie, bassa intensità relativa — il muscolo risponde al cambio di stimolo.' },
+          note:'Il massimo stimolo metabolico dopo il blocco di forza a basso volume: molte serie a intensità relativa bassa. Il muscolo risponde al cambio di stimolo.' },
         { num:'P11', nome:'Rest-pause',     col:'rgba(75,155,215,0.85)',
           rows:[['Schema','1 serie + 2 mini-serie'],['Intensità','75% 1RM'],['Rest','20 sec tra mini-serie'],['Sforzo','RIR 0']],
-          note:'Serie portata al cedimento, pausa 20 secondi, 3-4 rep, pausa 20 secondi, 3-4 rep. Richiede interocezione solida per leggere il cedimento reale — non adatto prima della Fase 3.' },
+          note:'Si porta la serie al cedimento, si riposa 20 secondi, si fanno altre 3-4 ripetizioni, si riposa 20 secondi e se ne fanno altre 3-4. Il cliente deve saper riconoscere con sicurezza il cedimento reale, quindi non è adatto prima della fase 3.' },
         { num:'P12', nome:'Back-off sets',  col:'rgba(55,130,190,0.80)',
           rows:[['Schema','2+3 serie'],['Intensità','80% → 60%'],['Rest','2 min'],['Sforzo','RIR 1 → 2']],
-          note:'2 serie pesanti mantengono il segnale neurale, 3 serie scarico aggiungono volume ipertrofico. Mantiene la connessione con la Fase 3 senza abbandonare il volume.' },
+          note:'2 serie pesanti mantengono lo stimolo nervoso e 3 serie più leggere aggiungono volume per l\'ipertrofia. Resta il collegamento con la fase 3 senza rinunciare al volume.' },
       ]
     }
   ];
@@ -4211,7 +4211,7 @@ function renderIpertrofia(){
       <span style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:rgba(99,179,237,0.55);text-transform:uppercase;">↺ loop</span>
     </div>
     <div style="text-align:center;margin-bottom:32px;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(200,215,228,0.78);line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto;">
-      Fase 3 e Fase 4 si alternano indefinitamente. Ogni ciclo forza→volume alza il soffitto: il 1RM cresce in Fase 3, il volume successivo lavora con più kg a parità di percentuale.
+      Fase 3 e fase 4 si alternano senza fine. Ogni ciclo forza-volume alza il limite: il 1RM cresce nella fase 3, e il volume successivo si fa con più chili alla stessa percentuale.
     </div>`;
 
   // Fase 3
