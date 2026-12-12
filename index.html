@@ -1255,7 +1255,7 @@ const nodes=[
 {id:'resoconto',name:'Resoconto',practicality:9.5,description:'',connections:[]},
 {id:'controindicazioni',name:'Red Flags',practicality:7,description:'Sono 7 condizioni che il certificato medico non agonistico non intercetta e che cambiano in modo radicale quello che puoi programmare. Non sei un medico, ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
 {id:'emodinamica',name:'Pressione',practicality:7,description:'Ogni contrazione contro una resistenza produce un picco di pressione arteriosa. Capire come questi picchi si sommano, come scendono e che effetto hanno sul sedentario cambia il modo in cui si leggono la fatica, il cedimento e la risposta al carico.',connections:[]},
-{id:'respirazione',name:'Competizione Respiratoria',practicality:7,description:'Il diaframma stabilizza la colonna E ventila i polmoni. Non può fare entrambe al massimo. Nel push up, nello squat caricato, nel plank sceglie di stabilizzare — e gli accessori respiratori compensano male. Se un carico preme sull\'addome il problema peggiora: non è più una scelta, è compressione meccanica. Il debito di O₂ si scarica sulla stazione dopo, non su quella corrente.',connections:[]},
+{id:'respirazione',name:'Competizione Respiratoria',practicality:7,description:'Il diaframma ha due compiti: stabilizzare la colonna e ventilare i polmoni, e non può fare entrambe le cose al massimo. Nel push up, nello squat con carico e nel plank sceglie di stabilizzare, e i muscoli respiratori accessori compensano male. Se un carico preme sull\'addome il problema peggiora, perché alla scelta si aggiunge una compressione meccanica. Il debito di ossigeno si paga nella stazione successiva, non in quella in corso.',connections:[]},
 {id:'governor',name:'Central Governor',practicality:8,description:'',connections:[]},
 {id:'sna',name:'Sistema Nervoso Autonomo',practicality:7,description:'Simpatico e parasimpatico come stati fisiologici reali, non metafore. Il sedentario cronico spesso si presenta già in attivazione simpatica: cortisolo alto, variabilità cardiaca bassa, sonno frammentato. In quello stato il recupero, l\'adattamento e l\'apprendimento motorio sono sistematicamente compressi — prima ancora di iniziare.',connections:[]},
 {id:'motivazione',name:'Motivazione e Autonomia',practicality:7,description:'La dopamina agisce sugli stessi recettori della droga — non è una metafora. Il rilascio è anticipatorio: arriva prima della sessione, non dopo. Chi si allena da anni e si ferma sente fisicamente la mancanza perché il cervello ha imparato ad aspettarsi quello stimolo e lo cerca.\n\nIl sedentario non manca di volontà. Manca di un sistema ancora strutturato.',connections:[]}];
@@ -4627,23 +4627,23 @@ function renderEmodinamica(){
 
 function renderRespirazione(){
   const contexts=[
-    {label:'Posizione prona',sub:'Burpee, Push Up, Plank',color:'rgba(200,160,100,0.70)', value:'Il peso corporeo comprime l\'addome contro il pavimento. Il diaframma non si espande verso il basso. Ogni inspirazione richiede più lavoro — meno volume, più frequenza compensatoria.'},
-      {label:'Carico sull\'addome',sub:'pesi sul petto/addome',color:'rgba(200,120,120,0.70)', value:'Compressione meccanica diretta. Il governor reagisce al segnale viscerale prima ancora che la fatica muscolare lo giustifichi. Il problema inizia molto prima del cedimento.'},
-      {label:'Bracing intenso',sub:'Deadlift, Squat pesante',color:'rgba(200,160,100,0.55)', value:'Valsalva parziale durante il sollevamento. Ventilazione bloccata nella fase di spinta. Il debito si accumula nei secondi di apnea e richiede iperventilazione compensatoria durante il recupero.'},
-      {label:'Accessori respiratori',sub:'scaleni, intercostali',color:'rgba(200,215,228,0.78)', value:'Quando il diaframma è sovraccarico gli accessori compensano con efficienza molto minore. Consumano O₂ per produrre meno ventilazione. La fatica degli accessori si sente come affanno anche a bassa intensità.'}
+    {label:'Posizione prona',sub:'Burpee, Push Up, Plank',color:'rgba(200,160,100,0.70)', value:'Il peso del corpo schiaccia l\'addome contro il pavimento e il diaframma non riesce a scendere. Ogni inspirazione costa più lavoro: il volume di ogni respiro diminuisce e il cliente compensa respirando più spesso.'},
+      {label:'Carico sull\'addome',sub:'pesi sul petto/addome',color:'rgba(200,120,120,0.70)', value:'Il carico comprime direttamente l\'addome. Il governor reagisce a questo segnale che arriva dai visceri prima ancora che la fatica muscolare lo giustifichi, per cui il problema comincia molto prima del cedimento.'},
+      {label:'Bracing intenso',sub:'Deadlift, Squat pesante',color:'rgba(200,160,100,0.55)', value:'Durante il sollevamento il cliente fa una Valsalva parziale e blocca il respiro nella fase di spinta. Il debito si accumula nei secondi di apnea e va recuperato respirando più velocemente durante il recupero.'},
+      {label:'Accessori respiratori',sub:'scaleni, intercostali',color:'rgba(200,215,228,0.78)', value:'Quando il diaframma è sovraccarico, i muscoli accessori compensano in modo molto meno efficiente: consumano ossigeno per produrre meno ventilazione. La loro fatica si sente come affanno, anche a bassa intensità.'}
   ];
 
   let h='<div class="substrati-section">';
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Il diaframma non può stabilizzare e respirare al massimo contemporaneamente.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Il diaframma non può stabilizzare e respirare al massimo nello stesso momento.</div>
   </div>`;
 
   // ── MECCANISMO ──
   h+=`<div style="max-width:884px;margin:0 auto 24px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Il diaframma è il principale muscolo respiratorio e il principale stabilizzatore del tronco. Quando il core deve stabilizzare — posizione prona, carico sull'addome, isometrica del tronco — il SNC sceglie sempre la stabilizzazione. Il danno strutturale da caduta è irreversibile, la riduzione ventilatoria si gestisce in secondi.<br><br>
-    Il risultato è un loop che si autoalimenta:
+    Il diaframma è il principale muscolo della respirazione e anche il principale stabilizzatore del tronco. Quando il core deve stabilizzare, per esempio in posizione prona, con un carico sull'addome o in un'isometria del tronco, il sistema nervoso sceglie sempre la stabilizzazione: un danno strutturale da caduta è irreversibile, mentre una riduzione della ventilazione si recupera in pochi secondi.<br><br>
+    Il risultato è un circolo che si alimenta da solo:
   </div>`;
 
   // ── LOOP ──
@@ -4687,8 +4687,8 @@ function renderRespirazione(){
   // ── IMPLICAZIONE PT ──
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">In ogni esercizio con core engagement: chi vince, il bracing o la ventilazione? Se vince il bracing, pianifica il recupero respiratorio nella stazione dopo — non in quella corrente. La competizione respiratoria non si risolve durante l'esercizio, si gestisce nella sequenza.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Un carico sull'addome attiva il governor tramite segnale viscerale e comprime il diaframma in contemporanea. I due meccanismi si sommano: il cervello frena prima che il muscolo o il polmone cedano davvero. Peso sul corpo non è uguale a peso nelle mani.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">In ogni esercizio che impegna il core, chiediti cosa prevale: la stabilizzazione (bracing) o la respirazione. Se prevale la stabilizzazione, programma il recupero respiratorio nella stazione successiva, non in quella in corso. La competizione respiratoria non si risolve durante l'esercizio: si gestisce con l'ordine delle stazioni.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Un carico sull'addome attiva il governor attraverso il segnale che arriva dai visceri e, nello stesso momento, comprime il diaframma. I due meccanismi si sommano, e il cervello frena prima che il muscolo o il polmone cedano davvero. Un peso appoggiato sul corpo non equivale a un peso tenuto in mano.</div>
   </div>`;
 
   h+='</div>';
