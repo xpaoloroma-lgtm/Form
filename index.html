@@ -1241,8 +1241,8 @@ const nodes=[
 
 {id:'recupero-epoc',name:'Recupero & EPOC',practicality:3,description:'L\'EPOC è il costo energetico per riportare le cellule allo stato di riposo dopo l\'esercizio. Comprende il ripristino della fosfocreatina (PCr, la riserva di energia immediata del muscolo, che si esaurisce in 8-15 secondi di sforzo massimale e si ricostituisce in 2-3 minuti di riposo), della mioglobina, del lattato, della temperatura e degli ormoni. Non è un meccanismo che brucia grassi, ma il costo del ritorno alla condizione di partenza, e vale il 6-15% del costo energetico della sessione.',connections:[]},
 {id:'detraining',name:'Monosettimanale',practicality:5,description:'',connections:[]},
-{id:'densita',name:'Densità',practicality:8,description:'Lavoro ÷ tempo. La stessa sessione può essere blanda o devastante in base ai recuperi. Alta per metabolico, bassa per forza — non esiste un default.',connections:[]},
-{id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti neurali: reclutamento, coordinazione, inibizione.',connections:[]},
+{id:'densita',name:'Densità',practicality:8,description:'La densità è il lavoro diviso per il tempo. La stessa sessione può essere leggera o molto pesante a seconda dei recuperi. Si usa alta per il lavoro metabolico e bassa per la forza: non esiste un valore valido sempre.',connections:[]},
+{id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti di origine nervosa: il cliente recluta più fibre, coordina meglio i muscoli e riduce i freni che il sistema nervoso mette al movimento.',connections:[]},
 {id:'timing',name:'Timing Adattamenti',practicality:6,description:'Ogni sistema si adatta con tempi diversi e persiste per durate diverse. Capire questa gerarchia temporale è la chiave per programmare.',connections:[]},
 {id:'warmup-cooldown',name:'Warm-up / Cooldown',practicality:9,description:'Il warm-up prepara fisiologia e mente. Il cooldown è più rituale che fisiologico. Sapere cosa funziona davvero evita sprechi di tempo.',connections:[]},
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
@@ -2555,10 +2555,10 @@ function renderEpoc(){
 
 function renderDensita(){
   const cascade=[
-    {system:'PCr',        color:'rgba(120,200,150,0.75)', high:'Non recupera → potenza cala serie dopo serie', low:'Recupero completo → massima potenza ogni rep'},
-      {system:'H⁺/lattato', color:'rgba(200,180,120,0.75)', high:'Accumulo sistemico → tutti i muscoli compromessi', low:'Smaltimento completo → acidosi minima'},
-      {system:'Glicogeno',  color:'rgba(200,160,100,0.70)', high:'Consumo accelerato → esaurimento precoce', low:'Consumo moderato → autonomia lunga'},
-      {system:'SNC',        color:'rgba(120,180,220,0.70)', high:'Fatica cumulativa → coordinazione e qualità tecnica calano', low:'Recupero pieno → qualità tecnica mantenuta'}
+    {system:'PCr',        color:'rgba(120,200,150,0.75)', high:'Non si ricostituisce: la potenza cala di serie in serie', low:'Si ricostituisce: potenza massima a ogni ripetizione'},
+      {system:'H⁺/lattato', color:'rgba(200,180,120,0.75)', high:'Si accumula in tutto il corpo: tutti i muscoli lavorano peggio', low:'Viene smaltito: acidosi minima'},
+      {system:'Glicogeno',  color:'rgba(200,160,100,0.70)', high:'Si consuma in fretta e si esaurisce presto', low:'Si consuma lentamente e dura a lungo'},
+      {system:'SNC',        color:'rgba(120,180,220,0.70)', high:'La fatica si somma: calano coordinazione e tecnica', low:'Recupera del tutto: la tecnica resta buona'}
   ];
 
   let h='<div class="substrati-section">';
@@ -2570,7 +2570,7 @@ function renderDensita(){
 
   // ── DEFINIZIONE ──
   h+=`<div style="max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Densità = Lavoro ÷ Tempo. Lo stesso volume con recuperi dimezzati diventa un allenamento completamente diverso: obiettivo diverso, sistemi diversi, adattamenti diversi. Il resto non è una pausa — è una variabile di programmazione che determina l'ambiente metabolico in cui il muscolo inizia la serie successiva. Quel punto di partenza cambia tutto ciò che succede dopo.
+    La densità è il lavoro diviso per il tempo. Lo stesso volume con i recuperi dimezzati diventa un allenamento completamente diverso, con un obiettivo diverso, sistemi energetici diversi e adattamenti diversi. Il recupero non è solo una pausa: è una variabile di programmazione, perché decide in quale condizione metabolica il muscolo comincia la serie successiva, e da quella condizione dipende tutto quello che succede dopo.
   </div>`;
 
   // ── SVG SPETTRO ──
@@ -2597,7 +2597,7 @@ function renderDensita(){
   h+=`<div style="max-width:884px;margin:0 auto 48px;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(200,215,228,0.68);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
       <span style="display:inline-block;width:4px;height:4px;background:rgba(180,195,210,0.22);border-radius:1px;flex-shrink:0;"></span>
-      Alta vs bassa densità — cosa succede ai sistemi
+      Densità alta e densità bassa: cosa succede ai sistemi
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${cascade.map(c=>`
@@ -2618,16 +2618,16 @@ function renderDensita(){
 
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="padding:16px 20px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(120,200,150,0.45);border-radius:0 2px 2px 0;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(120,200,150,0.60);text-transform:uppercase;margin-bottom:8px;">OPEN · densità bassa per scelta strutturale</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">Il rest fisso di 40 secondi in OPEN non è generoso — è calibrato sulla τPCr del sedentario (60-90s). Non recupera mai completamente, ma accumula lentamente. Il governor si calibra, l'interocezione si sviluppa. Se comprimi troppo presto, ottieni accumulo incontrollato invece di stimolo.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(120,200,150,0.60);text-transform:uppercase;margin-bottom:8px;">OPEN · densità bassa per scelta</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">Il recupero fisso di 40 secondi in OPEN non è un recupero abbondante: è calibrato sul tempo di ricostituzione della fosfocreatina del sedentario (τPCr, 60-90 secondi). Il cliente non recupera mai del tutto, ma accumula lentamente. In questo modo il governor si calibra e l'interocezione si sviluppa. Se riduci i recuperi troppo presto, ottieni un accumulo che non controlli invece di uno stimolo.</div>
       </div>
       <div style="padding:16px 20px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(200,180,120,0.45);border-radius:0 2px 2px 0;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(200,180,120,0.60);text-transform:uppercase;margin-bottom:8px;">PROGRESSIONE · fase 2 è compressione dei rest</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">La fase "Comprimi i Rest" della progressione longitudinale è letteralmente un aumento di densità controllato: 120s → 90s → 60s, 15-30 secondi ogni 2 settimane. Il segnale di uscita non è soggettivo — è la FC media durante il lavoro stabile ±5bpm per 2 sessioni consecutive. Non si comprime perché "sembra pronto": si comprime quando il sistema cardiovascolare ha già assorbito il volume attuale.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(200,180,120,0.60);text-transform:uppercase;margin-bottom:8px;">PROGRESSIONE · la fase 2 riduce i recuperi</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">La fase "Comprimi i Rest" della progressione è un aumento controllato della densità: da 120 a 90 e poi a 60 secondi, togliendo 15-30 secondi ogni 2 settimane. Il segnale per passare oltre non è un'impressione, ma la frequenza cardiaca media durante il lavoro stabile, che deve restare entro ±5 battiti per 2 sessioni consecutive. Non si riducono i recuperi perché il cliente "sembra pronto", ma quando il sistema cardiovascolare ha già assorbito il volume attuale.</div>
       </div>
       <div style="padding:16px 20px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(200,120,120,0.40);border-radius:0 2px 2px 0;">
-        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(200,120,120,0.55);text-transform:uppercase;margin-bottom:8px;">GOVERNOR · alta densità = freno anticipatorio più forte</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">Con rest brevi, il sedentario inizia ogni serie con lattato residuo, PCr non recuperata e FC già elevata. Il governor legge questi segnali come indicatori di distress imminente e frena prima — non per debolezza muscolare, ma per anticipo. Il cliente si ferma alla serie 3 di 5 non perché non ce la fa: perché il cervello ha già deciso che il costo proiettato è troppo alto.</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(200,120,120,0.55);text-transform:uppercase;margin-bottom:8px;">GOVERNOR · con densità alta il freno scatta prima</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;">Con recuperi brevi il sedentario comincia ogni serie con lattato residuo, fosfocreatina non ricostituita e frequenza cardiaca già alta. Il governor legge questi segnali come l'arrivo di una situazione critica e frena in anticipo, non per debolezza del muscolo. Il cliente si ferma alla terza serie su cinque non perché non ce la faccia, ma perché il cervello ha già stimato che il costo delle serie successive sarebbe troppo alto.</div>
       </div>
     </div>
   </div>`;
@@ -2635,8 +2635,8 @@ function renderDensita(){
   // ── IMPLICAZIONE PT ──
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">La domanda corretta non è "quanto volume faccio fare?" ma "in quale stato metabolico voglio che inizi ogni serie?". Alta densità può essere l'obiettivo — è quello che produce EPOC, adattamento alla fatica, resistenza metabolica. Ma deve essere una scelta, non un effetto collaterale di rest troppo brevi senza intenzione.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se il sedentario accumula involontariamente — perché il recupero era troppo breve per il suo τPCr — non stai producendo adattamento metabolico: stai producendo danno e alimentando il governor. La differenza è sapere cosa stai facendo e perché.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">La domanda da farti non è "quanto volume faccio fare?", ma "in quale condizione metabolica voglio che il cliente cominci ogni serie?". Una densità alta può essere l'obiettivo, perché produce EPOC, adattamento alla fatica e resistenza metabolica. Deve però essere una scelta, non la conseguenza di recuperi troppo brevi decisi senza un motivo.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se il sedentario accumula senza che tu l'abbia previsto, perché il recupero era troppo breve rispetto al suo tempo di ricostituzione della fosfocreatina, non stai producendo un adattamento metabolico: stai producendo danno e rafforzando il freno del governor. La differenza sta nel sapere cosa stai facendo e perché.</div>
   </div>`;
 
   h+='</div>';
@@ -4939,27 +4939,27 @@ function renderGuadagniNeurali(){
 
   // ── INTRO ──
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"I guadagni di forza delle prime settimane non sono ipertrofia. Sono adattamenti del sistema nervoso: il cervello impara a reclutare pi&ugrave; unit&agrave; motorie, a sincronizzarle meglio, a ridurre l'inibizione degli antagonisti. Il muscolo non &egrave; cambiato &mdash; &egrave; cambiato quanto ne viene usato."
+    +"I guadagni di forza delle prime settimane non vengono dall'ipertrofia, ma dal sistema nervoso. Il cervello impara a reclutare pi&ugrave; unit&agrave; motorie, ad attivarle in modo pi&ugrave; sincronizzato e a frenare meno i muscoli antagonisti. Il muscolo non &egrave; cambiato: &egrave; cambiata la quota di muscolo che il cliente riesce a usare."
     +"</div>";
 
   // ── GRAFICO FORZA NEL TEMPO ──
   h+="<div style='max-width:884px;margin:0 auto 48px;'>"
     +sec("Forza nel tempo","rgba(100,180,220,0.85)","neurale vs strutturale")
     +chartSvg
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,215,228,0.72);text-align:center;margin-top:8px;'>Guadagni neurali: settimane 1&ndash;8. Ipertrofia misurabile: dalla sessione ~10 (Damas 2018). Connettivo: adattamento da settimana 8&ndash;12.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,215,228,0.72);text-align:center;margin-top:8px;'>Guadagni neurali: settimane 1&ndash;8. Ipertrofia misurabile: dalla sessione 10 circa (Damas, 2018). Connettivo: si adatta dalle settimane 8&ndash;12.</div>"
     +"</div>";
 
   // ── 3 FASI ──
   var phases=[
     {weeks:"1&ndash;4",label:"Disinibizione",color:"rgba(100,180,220,0.75)",
-     desc:"Il SNC rimuove le inibizioni protettive sui movimenti non familiari. Il governor ha letto quelle posture come rischio &mdash; ora che l'esposizione &egrave; ripetuta e sicura, allenta il freno. La forza aumenta del 5&ndash;10% senza che una singola fibra muscolare sia cresciuta.",
-     pt:"I miglioramenti rapidi delle sessioni 1&ndash;4 non sono adattamento fisiologico &mdash; &egrave; il governor che si calibra. Aumentare il carico in questa finestra significa caricare un tendine che non ha ancora ricevuto nessun segnale di adattamento."},
+     desc:"Il sistema nervoso toglie i freni di protezione che metteva sui movimenti nuovi. Il governor aveva letto quelle posizioni come un rischio; ora che le ha incontrate pi&ugrave; volte senza danni, allenta il freno. La forza aumenta del 5&ndash;10% senza che nessuna fibra muscolare sia cresciuta.",
+     pt:"I miglioramenti rapidi delle sessioni 1&ndash;4 non sono un adattamento fisiologico, ma il governor che si calibra. Se aumenti il carico in questo periodo, carichi un tendine che non ha ancora ricevuto nessuno stimolo di adattamento."},
     {weeks:"4&ndash;8",label:"Reclutamento",color:"rgba(120,200,150,0.75)",
-     desc:"Aumenta il numero di unit&agrave; motorie attivate simultaneamente. La sincronizzazione migliora: il picco di forza sale. Ancora nessuna ipertrofia misurabile &mdash; le biopsie mostrano fibre identiche.",
-     pt:"Il cliente si sente forte. Il connettivo &egrave; a settimana 4&ndash;8 di un percorso da 12&ndash;24. &Egrave; il momento pi&ugrave; rischioso dell'intero percorso: la capacit&agrave; di produrre forza ha superato la capacit&agrave; del connettivo di trasmetterla."},
+     desc:"Aumenta il numero di unit&agrave; motorie attivate insieme e migliora la loro sincronizzazione, per cui il picco di forza sale. L'ipertrofia non &egrave; ancora misurabile: le biopsie mostrano fibre identiche a prima.",
+     pt:"Il cliente si sente forte, ma il connettivo &egrave; solo alla settimana 4&ndash;8 di un percorso che ne richiede 12&ndash;24. &Egrave; il momento pi&ugrave; rischioso di tutto il percorso, perch&eacute; la forza che il cliente riesce a produrre ha superato quella che il connettivo riesce a trasmettere."},
     {weeks:"8&ndash;24",label:"Coordinazione + ipertrofia",color:"rgba(200,180,120,0.75)",
-     desc:"L'inibizione reciproca si riduce: l'antagonista frena meno durante la contrazione dell'agonista. Pattern motori consolidati. A partire dalla sessione ~10 (Damas 2018) la sintesi proteica miofibrillare inizia a contribuire realmente alla sezione trasversale.",
-     pt:"Da qui in poi la forza ha due motori: neurale e strutturale. Il neurale continua a contribuire fino alla settimana 24. Il connettivo &egrave; ancora in adattamento &mdash; attendere 12 settimane totali prima di aumenti significativi di carico."}
+     desc:"L'inibizione reciproca si riduce, cio&egrave; il muscolo antagonista frena meno mentre lavora l'agonista, e i movimenti si consolidano. Dalla sessione 10 circa (Damas, 2018) la sintesi delle proteine muscolari comincia a contribuire davvero all'aumento della sezione del muscolo.",
+     pt:"Da qui in poi la forza cresce per due motivi, nervoso e strutturale, e la componente nervosa continua a contribuire fino alla settimana 24. Il connettivo si sta ancora adattando: aspetta 12 settimane in tutto prima di aumentare in modo significativo il carico."}
   ];
 
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
@@ -4981,16 +4981,16 @@ function renderGuadagniNeurali(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Governor e guadagni neurali","rgba(200,175,90,0.85)","il freno che si allenta")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Nelle prime settimane la forza sale senza che il muscolo cresca. Non è il muscolo che migliora — è il sistema nervoso che impara a reclutare le fibre che già esistevano. Il cervello, di fronte a movimenti nuovi, usa solo una parte delle unità motorie disponibili come misura protettiva. Con l'esposizione ripetuta in sicurezza quella protezione si allenta, e questo si misura come guadagno di forza — anche se il muscolo non è cambiato di un millimetro."
+    +"Nelle prime settimane la forza aumenta senza che il muscolo cresca. A migliorare non &egrave; il muscolo, ma il sistema nervoso, che impara a reclutare fibre che c'erano gi&agrave;. Davanti a movimenti nuovi il cervello usa solo una parte delle unit&agrave; motorie disponibili, per protezione. Quando il movimento viene ripetuto in sicurezza questa protezione si allenta, e il risultato si misura come aumento di forza, anche se il muscolo non &egrave; cambiato."
     +"</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-top:2px solid rgba(100,180,220,0.40);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(100,180,220,0.60);margin-bottom:8px;'>Letto come guadagno neurale</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Pi&ugrave; unit&agrave; motorie reclutate. Sincronizzazione migliorata. Inibizione reciproca ridotta. Forza +5&ndash;20% senza ipertrofia.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Vengono reclutate pi&ugrave; unit&agrave; motorie, con una sincronizzazione migliore e meno inibizione da parte degli antagonisti. La forza aumenta del 5&ndash;20% senza ipertrofia.</div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-top:2px solid rgba(200,175,90,0.40);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(200,175,90,0.60);margin-bottom:8px;'>Letto come calibrazione governor</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Il cervello ha costruito un database di riferimento per quel gesto e quella postura. Il freno protettivo si allenta. Il diaframma torna libero di ventilare durante la stabilizzazione.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Il cervello ha accumulato esperienza su quel gesto e su quella posizione, e allenta il freno di protezione. Il diaframma torna libero di respirare mentre stabilizza.</div>"
     +"</div>"
     +"</div>"
     +"</div>";
@@ -4999,7 +4999,7 @@ function renderGuadagniNeurali(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Azzeramento al cambio gesto","rgba(200,120,120,0.85)","il trasferimento che non avviene")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"I guadagni neurali sono gesto-specifici. Cambio l'esercizio &mdash; cambio il pattern motorio &mdash; e il governor ricomincia da zero sul nuovo gesto, anche se il muscolo coinvolto &egrave; lo stesso. La forza muscolare trasferisce in parte. L\'archivio del governor non si trasferisce."
+    +"I guadagni neurali valgono per il gesto specifico. Se cambi esercizio cambia il movimento, e il governor riparte da zero sul gesto nuovo, anche se il muscolo coinvolto &egrave; lo stesso. La forza muscolare si trasferisce in parte, l'esperienza accumulata dal governor no."
     +"</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:16px;'>"
     // sedentario
@@ -5008,11 +5008,11 @@ function renderGuadagniNeurali(){
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(200,120,120,0.70);'>Sedentario</div>"
     +"</div>"
     +"<div style='padding:14px 16px;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;margin-bottom:10px;'>Ha appena finito 8 settimane di Goblet Squat. Forza migliorata del 18%, governor calibrato su quel pattern bilaterale. Passa al Lunge.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;margin-bottom:10px;'>Ha appena finito 8 settimane di Goblet Squat: la forza &egrave; aumentata del 18% e il governor si &egrave; calibrato su quel movimento a due gambe. Ora passa all'affondo (Lunge).</div>"
     +"<div style='display:flex;flex-direction:column;gap:6px;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,120,120,0.70);padding:7px 10px;background:rgba(200,120,120,0.05);border-radius:2px;'>Governor ricomincia: il Lunge richiede stabilizzazione monolaterale, controllo dell'equilibrio e distribuzione del carico assente nel Goblet Squat. Nessun database su quel pattern.</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Forza muscolare: trasferisce ~40&ndash;50%. Quadricipite e gluteo ci sono, ma la richiesta monolaterale e la componente di equilibrio dimezzano l'espressione disponibile.</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Tempo a regime: 4&ndash;6 settimane. Il governor deve costruire da zero l'archivio per la stabilizzazione monolaterale.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,120,120,0.70);padding:7px 10px;background:rgba(200,120,120,0.05);border-radius:2px;'>Il governor riparte da zero: il Lunge richiede stabilizzazione su una gamba, controllo dell'equilibrio e una distribuzione del carico che nel Goblet Squat non c'erano. Su questo movimento non ha esperienza.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>La forza muscolare si trasferisce per il 40&ndash;50% circa. Quadricipite e gluteo sono gli stessi, ma il lavoro su una gamba e l'equilibrio dimezzano la forza che il cliente riesce a esprimere.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Servono 4&ndash;6 settimane per arrivare a regime, perch&eacute; il governor deve costruire da zero l'esperienza sulla stabilizzazione su una gamba.</div>"
     +"</div></div></div>"
     // allenato
     +"<div style='background:rgba(0,0,0,0.18);border:1px solid rgba(180,195,210,0.08);border-radius:2px;overflow:hidden;'>"
@@ -5020,15 +5020,15 @@ function renderGuadagniNeurali(){
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(120,200,150,0.70);'>Allenato</div>"
     +"</div>"
     +"<div style='padding:14px 16px;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;margin-bottom:10px;'>Ha eseguito Goblet Squat per anni, pi&ugrave; varianti di squat e affondi. Il governor ha un archivio che include schemi motori monolaterali simili al Lunge. Passa al Lunge.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;margin-bottom:10px;'>Ha fatto Goblet Squat per anni, insieme a varianti di squat e affondi. Il governor ha gi&agrave; esperienza di movimenti su una gamba simili al Lunge. Ora passa al Lunge.</div>"
     +"<div style='display:flex;flex-direction:column;gap:6px;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(120,200,150,0.70);padding:7px 10px;background:rgba(120,200,150,0.05);border-radius:2px;'>Governor: affondi e split squat sono gi&agrave; nel database. La stabilizzazione monolaterale non &egrave; nuova. Trasferimento parziale immediato.</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Forza muscolare: trasferisce ~65&ndash;75%. Il salto bilaterale&rarr;monolaterale riduce il trasferimento anche nell'allenato, ma il governor non azzera.</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Tempo a regime: 1&ndash;3 settimane. Il pattern monolaterale richiede una calibrazione minima anche con database ricco.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(120,200,150,0.70);padding:7px 10px;background:rgba(120,200,150,0.05);border-radius:2px;'>Il governor conosce gi&agrave; affondi e split squat, e la stabilizzazione su una gamba non &egrave; nuova. Una parte dell'esperienza si trasferisce subito.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>La forza muscolare si trasferisce per il 65&ndash;75% circa. Il passaggio da due gambe a una riduce il trasferimento anche nella persona allenata, ma il governor non riparte da zero.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.80);padding:7px 10px;background:rgba(0,0,0,0.12);border-radius:2px;'>Servono 1&ndash;3 settimane per arrivare a regime: il lavoro su una gamba richiede comunque una minima calibrazione, anche con molta esperienza alle spalle.</div>"
     +"</div></div></div>"
     +"</div>"
     +"<div style='margin-top:12px;padding:12px 16px;background:rgba(200,120,120,0.04);border-left:2px solid rgba(200,120,120,0.25);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.65;'>"
-    +"Variare gli esercizi troppo spesso nel sedentario non accelera i guadagni &mdash; li azzera continuamente. Il principiante ha bisogno di ripetizione sufficiente a costruire il database del governor, non di variet&agrave;."
+    +"Nel sedentario, cambiare esercizi troppo spesso non accelera i guadagni: li azzera ogni volta. Chi comincia ha bisogno di ripetere abbastanza lo stesso movimento perch&eacute; il governor accumuli esperienza, non di variet&agrave;."
     +"</div>"
     +"</div>";
 
@@ -5036,20 +5036,20 @@ function renderGuadagniNeurali(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Guadagni neurali e respirazione","rgba(180,150,200,0.85)","anche gli accessori si calibrano")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"La respirazione accessoria &mdash; scaleni, sternocleidomastoideo, intercostali esterni &mdash; &egrave; un pattern motorio come gli altri. Il sedentario che non ha mai usato il diaframma come stabilizzatore non ha costruito il coordinamento tra respirazione e stabilizzazione del tronco. Nelle prime sessioni il governor sequestra il diaframma per la stabilizzazione e demanda la ventilazione ai muscoli accessori, che sono meno efficienti e si affaticano prima."
+    +"Anche la respirazione con i muscoli accessori (scaleni, sternocleidomastoideo, intercostali esterni) &egrave; uno schema motorio. Il sedentario che non ha mai usato il diaframma per stabilizzare non ha imparato a coordinare respirazione e stabilit&agrave; del tronco. Nelle prime sessioni il governor impegna il diaframma nella stabilizzazione e lascia la respirazione ai muscoli accessori, che sono meno efficienti e si stancano prima."
     +"</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;'>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-top:2px solid rgba(180,150,200,0.40);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(180,150,200,0.60);margin-bottom:8px;'>Prima della calibrazione</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Diaframma sequestrato per bracing. Respirazione su accessori. Volume tidale ridotto. CO&#8322; non esalata efficacemente. Buffer si satura pi&ugrave; velocemente della produzione metabolica.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Il diaframma &egrave; impegnato a stabilizzare e la respirazione passa ai muscoli accessori. Il volume di ogni respiro si riduce e la CO&#8322; non viene eliminata bene, per cui il buffer si satura prima di quanto farebbe pensare il lavoro svolto.</div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-top:2px solid rgba(120,200,150,0.40);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(120,200,150,0.60);margin-bottom:8px;'>Dopo 4&ndash;8 sessioni</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Il governor ha imparato che quella postura &egrave; sicura. Il diaframma torna a svolgere entrambe le funzioni in parallelo. Gli accessori vengono usati come supporto, non come sostituto. La clearance di CO&#8322; migliora senza nessun adattamento cardiovascolare.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>Il governor ha imparato che quella posizione &egrave; sicura, e il diaframma torna a svolgere entrambe le funzioni insieme. I muscoli accessori aiutano invece di sostituirlo, e l'eliminazione della CO&#8322; migliora senza alcun adattamento cardiovascolare.</div>"
     +"</div>"
     +"</div>"
     +"<div style='padding:12px 16px;background:rgba(180,150,200,0.04);border-left:2px solid rgba(180,150,200,0.25);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.65;'>"
-    +"I miglioramenti rapidi nelle prime 4&ndash;6 sessioni &mdash; meno affanno, recupero pi&ugrave; veloce, sensazione di pi&ugrave; fiato &mdash; non sono adattamenti cardiovascolari. Sono la respirazione accessoria che smette di lavorare da sola."
+    +"I miglioramenti rapidi delle prime 4&ndash;6 sessioni, cio&egrave; meno affanno, recupero pi&ugrave; veloce e la sensazione di avere pi&ugrave; fiato, non sono adattamenti cardiovascolari: sono la respirazione che smette di dipendere solo dai muscoli accessori."
     +"</div>"
     +"</div>";
 
