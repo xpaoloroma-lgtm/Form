@@ -1253,7 +1253,7 @@ const nodes=[
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
 {id:'resoconto',name:'Resoconto',practicality:9.5,description:'',connections:[]},
-{id:'controindicazioni',name:'Red Flags',practicality:7,description:'Le 7 condizioni fisiologiche che il certificato medico non agonistico non filtra e che cambiano radicalmente cosa puoi programmare. Non sei un medico — ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
+{id:'controindicazioni',name:'Red Flags',practicality:7,description:'Sono 7 condizioni che il certificato medico non agonistico non intercetta e che cambiano in modo radicale quello che puoi programmare. Non sei un medico, ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
 {id:'emodinamica',name:'Pressione',practicality:7,description:'Ogni contrazione contro resistenza genera un picco di pressione arteriosa. Capire questi picchi — come si accumulano, come cadono, e cosa producono nel sedentario — cambia il modo in cui si leggono fatica, cedimento e risposta al carico.',connections:[]},
 {id:'respirazione',name:'Competizione Respiratoria',practicality:7,description:'Il diaframma stabilizza la colonna E ventila i polmoni. Non può fare entrambe al massimo. Nel push up, nello squat caricato, nel plank sceglie di stabilizzare — e gli accessori respiratori compensano male. Se un carico preme sull\'addome il problema peggiora: non è più una scelta, è compressione meccanica. Il debito di O₂ si scarica sulla stazione dopo, non su quella corrente.',connections:[]},
 {id:'governor',name:'Central Governor',practicality:8,description:'',connections:[]},
@@ -5503,11 +5503,11 @@ function renderResoconto(){
       color:'rgba(120,180,220,0.55)',
       colorSolid:'rgba(120,180,220,0.90)',
       items:[
-        '01 — Adattabile al 55enne sedentario con frequenza monosettimanale — funzionante anche con bisettimanale.',
-        '19 — Adattabile a livello situazionale — mancanza di sonno, sistema simpatico in disfunzione.',
-        '05 — Coerente con i timing degli adattamenti — niente potenza, carico muscolare conservativo per il connettivo.',
-        '03 — Sviluppa auto-monitoraggio.',
-        '02 — Eseguibile in autonomia — a livello organizzativo e coordinativo.',
+        '01 — Adatto a un sedentario di 55 anni che si allena una volta a settimana; funziona anche con due.',
+        '19 — Si adatta alla condizione del giorno, per esempio poco sonno o sistema simpatico sovraccarico.',
+        '05 — Rispetta i tempi degli adattamenti: niente potenza, carico muscolare prudente per proteggere il connettivo.',
+        '03 — Sviluppa la capacità del cliente di monitorarsi da solo.',
+        '02 — Il cliente può eseguirlo in autonomia, sia nell\'organizzazione sia nella coordinazione.',
       ]
     },
     {
@@ -5515,12 +5515,12 @@ function renderResoconto(){
       color:'rgba(200,140,80,0.60)',
       colorSolid:'rgba(200,140,80,0.95)',
       items:[
-        '06 — Base aerobica come fondo.',
-        '07 — Picchi ad alta intensità — miglioramento del buffer, del recupero, base ipertrofica e densità futura.',
-        '04 — Esposizioni ripetute dei 3 (5) muri — affronta le informazioni del corpo.',
-        '17 — Rilascia il freno neurologico.',
-        '08 — Sviluppa sensibilità alla dopamina.',
-        '26 — Esalta i pregi invece di sottolineare i difetti dei pattern.',
+        '06 — La base aerobica è il fondo di tutto il lavoro.',
+        '07 — Contiene picchi ad alta intensità, che migliorano buffer e recupero e preparano ipertrofia e densità future.',
+        '04 — Espone ripetutamente il cliente ai 3 (5) muri, cioè ai segnali del corpo.',
+        '17 — Permette al governor di allentare il freno.',
+        '08 — Rende il cliente più sensibile alla dopamina.',
+        '26 — Valorizza quello che il cliente fa bene invece di sottolineare i difetti dei movimenti.',
       ]
     },
     {
@@ -5530,10 +5530,10 @@ function renderResoconto(){
       items:[
         '09 — Richiede un supporto, non un soccorritore.',
         '10 — Non medicalizza.',
-        '14 — Poco tempo richiesto al PT per gli aggiornamenti.',
-        '15 — Obiettivi chiari per il PT.',
-        '20 — Scalabile senza perdere i concetti di base — autonomia, interocezione.',
-        '24 — Formazione circolare per il PT.',
+        '14 — Richiede al trainer poco tempo per gli aggiornamenti.',
+        '15 — Dà al trainer obiettivi chiari.',
+        '20 — Si può adattare a livelli diversi senza perdere i concetti di base: autonomia e interocezione.',
+        '24 — Forma il trainer in modo continuo, attraverso l\'uso stesso del sistema.',
       ]
     },
     {
@@ -5541,10 +5541,10 @@ function renderResoconto(){
       color:'rgba(180,140,220,0.55)',
       colorSolid:'rgba(180,140,220,0.90)',
       items:[
-        '11 — Interattivo con gli altri clienti.',
+        '11 — Permette l\'interazione con gli altri clienti.',
         '12 — Possibilità di lavorare in gruppo.',
         '13 — Non noioso.',
-        '16 — Poca attrezzatura specifica richiesta.',
+        '16 — Richiede poca attrezzatura specifica.',
       ]
     },
     {
@@ -5552,11 +5552,11 @@ function renderResoconto(){
       color:'rgba(100,200,180,0.55)',
       colorSolid:'rgba(100,200,180,0.90)',
       items:[
-        '18 — Vincolato da pochi test.',
+        '18 — Dipende da pochi test.',
         '21 — Scientificamente solido.',
-        '22 — Nessuna misurazione diretta — FC o altro.',
+        '22 — Non usa misurazioni dirette, come la frequenza cardiaca o altro.',
         '23 — Non usa la scala RPE.',
-        '25 — Sostituisce in blocco tutta la proposta di allenamento.',
+        '25 — Sostituisce per intero la proposta di allenamento.',
       ]
     },
   ];
@@ -6100,24 +6100,24 @@ function renderSandbox(){
 
 function renderControindicazioni(){
   const ciData={
-    intro:'Il certificato medico dice "può fare attività fisica". Non dice "può fare circuiti glicolitici a tutta con box jump e sled push". Il medico non sa cosa fai in palestra. Tu non sai cosa prende il cliente. Il buco è lì in mezzo. Queste sono le 7 situazioni che devi saper riconoscere — non per fare il dottore, ma per sapere quando modificare il programma e quando dire "parlane col tuo medico prima di continuare".', bandiere:[
-      {num:'01',name:'Beta-bloccanti',slug:'La frequenza cardiaca mente',color:'rgba(200,120,120,0.85)', trigger:'Il cliente prende farmaci per la pressione o per il cuore (atenololo, bisoprololo, metoprololo, propranololo).', whyMatters:'Questi farmaci mettono un tetto alla frequenza cardiaca. Il cuore non può accelerare oltre un certo punto, anche se il corpo ne avrebbe bisogno. Tutte le zone FC che usi per programmare diventano inaffidabili. Non è che il cliente lavora poco: è che il farmaco frena il cuore. Se programmi sulla FC, rischi di farlo lavorare troppo pensando che stia facendo poco.', whatYouDo:'Programmi interamente a sensazione e Talk Test — riesce a parlare? sì = zona moderata, a fatica = zona intensa, no = troppo. Ignori la frequenza cardiaca come strumento di programmazione.', patterns:'Qualsiasi formato basato su zone FC o soglie cardiache'},
-      {num:'02',name:'Statine',slug:'Il rischio invisibile del mese uno',color:'rgba(220,180,80,0.85)', trigger:'Il cliente prende farmaci per il colesterolo (atorvastatina, simvastatina, rosuvastatina) ed è sedentario.', whyMatters:'Le statine indeboliscono leggermente le fibre muscolari perché interferiscono con la produzione di energia dentro la cellula. In una persona decondizionata che fa movimenti nuovi e intensi, il rischio di danno muscolare serio (rabdomiolisi) è quasi triplo. Non è un indolenzimento normale: è un dolore sproporzionato che arriva 24-72 ore dopo, spesso con urine scure.', whatYouDo:'Primo mese a metà volume. Zero formati competitivi. Progressione massima del 10% a settimana. Insegna i segnali: dolore che non passa in 3 giorni, urine color tè scuro. Se si presentano → medico subito.', patterns:'AMRAP / For Time nelle prime 4-8 settimane, alto volume eccentrico, movimenti nuovi ad alto volume'},
-      {num:'03',name:'Diabete',slug:'La glicemia a montagne russe',color:'rgba(200,160,100,0.85)', trigger:'Il cliente prende insulina, metformina, sulfaniluree o altri farmaci per la glicemia.', whyMatters:'I circuiti glicolitici bruciano zucchero velocemente. Se il farmaco sta già abbassando la glicemia, il combinato può farla crollare durante o subito dopo la sessione. I sintomi — tremori, confusione, sudore freddo, debolezza improvvisa — possono arrivare senza preavviso.', whatYouDo:'Chiedi se ha il glucometro, suggerisci di controllare prima e dopo. Tieni qualcosa di zuccherato a portata di mano. Non programmare circuiti glicolitici intensi se la glicemia pre-sessione è sotto 90 mg/dL.', patterns:'Circuiti glicolitici senza monitoraggio, sessioni lunghe senza possibilità di fermarsi'},
-      {num:'04',name:'Ipertensione',slug:'I picchi che non ti aspetti',color:'rgba(200,100,100,0.85)', trigger:'Il cliente ha la pressione alta, anche se controllata con farmaci.', whyMatters:'Anche con farmaci, certi movimenti creano picchi enormi di pressione arteriosa. Quando spingi la sled a tutta o lavori a cedimento, trattieni il fiato senza accorgertene (Valsalva). In quel momento la pressione può salire a livelli pericolosi.', whatYouDo:'Evita il cedimento muscolare completo. Dai istruzioni precise sulla respirazione. Se il cliente arriva e si sente strano (mal di testa, ronzio, vertigini), non lo fai allenare.', patterns:'Sled push massimale, carry pesanti a cedimento, isometriche prolungate sotto fatica'},
-      {num:'05',name:'Osteoporosi',slug:"L'impatto che le ossa non reggono",color:'rgba(180,195,210,0.80)', trigger:'Il cliente ha una diagnosi di osteoporosi (T-score ≤ -2.5) o ha preso cortisone per lunghi periodi.', whyMatters:'Con osteoporosi conclamata le ossa non reggono le forze d\'impatto. Anche la flessione della colonna sotto carico può causare fratture vertebrali da compressione. Attenzione: l\'osteopenia (stadio precedente) è diversa — lì l\'impatto controllato è addirittura benefico.', whatYouDo:'Elimina tutto l\'impatto e la flessione spinale sotto carico. Il resistance training va benissimo — è raccomandato. Donna in post-menopausa o con fratture recenti senza densitometria → suggerisci il medico prima.', patterns:'Box jump, burpees, plyometria, atterraggi, flessione spinale sotto carico'},
-      {num:'06',name:'Asma da sforzo',slug:'Il bronco che si chiude',color:'rgba(120,180,220,0.85)', trigger:'Al cliente capita di avere il fiato cortissimo o il respiro che fischia durante o subito dopo uno sforzo intenso. Colpisce il 10-50% della popolazione — molti non lo sanno.', whyMatters:'La ventilazione alta durante i circuiti fa seccare i bronchi, che reagiscono restringendosi. Il risultato è un respiro che fischia tipicamente 5-10 minuti dopo lo sforzo — non durante. Il cliente può sembrare stare bene nel circuito e trovarsi in difficoltà nel cooldown.', whatYouDo:'Warm-up progressivo di 10-15 minuti: non è optional, è terapeutico. Crea un "periodo refrattario" che protegge i bronchi per le 1-2 ore successive. Se il cliente ha un inalatore, deve averlo a portata di mano — non nello zaino.', patterns:'Partenza a freddo con circuiti intensi, sessioni in ambienti freddi e secchi'},
-      {num:'07',name:'Post-malattia',slug:'Il rientro che scotta',color:'rgba(200,150,80,0.85)', trigger:'Il cliente è stato male di recente — influenza, COVID, febbre, qualsiasi infezione virale.', whyMatters:'Il problema non è la malattia in sé ma l\'infiammazione che può lasciare al cuore nelle settimane dopo (miocardite). Il cliente si sente guarito, ma il cuore potrebbe essere ancora infiammato. Tornare subito a HIIT in quella finestra è una delle poche situazioni veramente rischiose in palestra.', whatYouDo:'Minimo 7 giorni completamente senza sintomi prima di riprendere. Al rientro: niente formati competitivi per almeno 2 settimane. Se durante la malattia ha avuto dolore al petto, palpitazioni o vertigini → ok medico prima di riprendere.', patterns:'Ritorno immediato a HIIT dopo malattia, formati competitivi nella prima settimana di rientro'}
+    intro:'Il certificato medico dice che il cliente "può fare attività fisica", non che può fare circuiti glicolitici al massimo con box jump e sled push. Il medico non sa cosa fai in sala, e tu non sai quali farmaci prende il cliente: il rischio sta in questa mancanza di informazioni. Queste sono le 7 situazioni che devi saper riconoscere, non per fare il medico, ma per sapere quando modificare il programma e quando dire "parlane con il tuo medico prima di continuare".', bandiere:[
+      {num:'01',name:'Beta-bloccanti',slug:'La frequenza cardiaca non è affidabile',color:'rgba(200,120,120,0.85)', trigger:'Il cliente prende farmaci per la pressione o per il cuore (atenololo, bisoprololo, metoprololo, propranololo).', whyMatters:'Questi farmaci mettono un tetto alla frequenza cardiaca. Il cuore non può accelerare oltre un certo punto, anche se il corpo ne avrebbe bisogno. Tutte le zone di frequenza cardiaca che usi per programmare diventano inaffidabili. Una frequenza bassa non vuol dire che il cliente lavora poco: è il farmaco che frena il cuore. Se programmi sulla frequenza cardiaca, rischi di farlo lavorare troppo pensando che stia facendo poco.', whatYouDo:'Programma solo in base alle sensazioni e al Talk Test: se riesce a parlare è in zona moderata, se parla a fatica è in zona intensa, se non riesce è troppo. Non usare la frequenza cardiaca per programmare.', patterns:'Qualsiasi formato basato su zone FC o soglie cardiache'},
+      {num:'02',name:'Statine',slug:'Il rischio nascosto del primo mese',color:'rgba(220,180,80,0.85)', trigger:'Il cliente prende farmaci per il colesterolo (atorvastatina, simvastatina, rosuvastatina) ed è sedentario.', whyMatters:'Le statine indeboliscono leggermente le fibre muscolari perché interferiscono con la produzione di energia dentro la cellula. In una persona deallenata che fa movimenti nuovi e intensi, il rischio di un danno muscolare serio (rabdomiolisi) è quasi triplo. Non si tratta di un normale indolenzimento, ma di un dolore sproporzionato che arriva 24-72 ore dopo, spesso con urine scure.', whatYouDo:'Primo mese a metà volume, nessun formato competitivo, progressione massima del 10% a settimana. Insegna al cliente i segnali da riconoscere: dolore che non passa in 3 giorni, urine del colore del tè scuro. Se compaiono, deve andare subito dal medico.', patterns:'AMRAP / For Time nelle prime 4-8 settimane, alto volume eccentrico, movimenti nuovi ad alto volume'},
+      {num:'03',name:'Diabete',slug:'La glicemia che sale e scende',color:'rgba(200,160,100,0.85)', trigger:'Il cliente prende insulina, metformina, sulfaniluree o altri farmaci per la glicemia.', whyMatters:'I circuiti glicolitici bruciano zucchero velocemente. Se il farmaco sta già abbassando la glicemia, l\'effetto combinato può farla crollare durante la sessione o subito dopo. I sintomi, cioè tremori, confusione, sudore freddo e debolezza improvvisa, possono arrivare senza preavviso.', whatYouDo:'Chiedi se ha il glucometro e suggerisci di controllare la glicemia prima e dopo la sessione. Tieni a portata di mano qualcosa di zuccherato. Non programmare circuiti glicolitici intensi se la glicemia prima della sessione è sotto 90 mg/dL.', patterns:'Circuiti glicolitici senza monitoraggio, sessioni lunghe senza possibilità di fermarsi'},
+      {num:'04',name:'Ipertensione',slug:'I picchi di pressione inattesi',color:'rgba(200,100,100,0.85)', trigger:'Il cliente ha la pressione alta, anche se controllata con farmaci.', whyMatters:'Anche con i farmaci, alcuni movimenti creano picchi molto alti di pressione arteriosa. Quando si spinge la sled al massimo o si lavora a cedimento, si trattiene il fiato senza accorgersene (manovra di Valsalva), e in quel momento la pressione può salire a livelli pericolosi.', whatYouDo:'Evita il cedimento muscolare completo e dai istruzioni precise sulla respirazione. Se il cliente arriva e si sente strano (mal di testa, ronzio alle orecchie, vertigini), non farlo allenare.', patterns:'Sled push massimale, carry pesanti a cedimento, isometriche prolungate sotto fatica'},
+      {num:'05',name:'Osteoporosi',slug:"Gli impatti che le ossa non reggono",color:'rgba(180,195,210,0.80)', trigger:'Il cliente ha una diagnosi di osteoporosi (T-score ≤ -2.5) o ha preso cortisone per lunghi periodi.', whyMatters:'Con un\'osteoporosi conclamata le ossa non reggono le forze d\'impatto, e anche flettere la colonna sotto carico può causare fratture vertebrali da compressione. L\'osteopenia, che è lo stadio precedente, è diversa: lì l\'impatto controllato è addirittura utile.', whatYouDo:'Elimina tutti gli impatti e la flessione della colonna sotto carico. L\'allenamento con i pesi va benissimo, anzi è raccomandato. Con una donna in post-menopausa o con fratture recenti che non ha fatto una densitometria, suggerisci prima una visita dal medico.', patterns:'Box jump, burpees, plyometria, atterraggi, flessione spinale sotto carico'},
+      {num:'06',name:'Asma da sforzo',slug:'I bronchi che si chiudono',color:'rgba(120,180,220,0.85)', trigger:'Al cliente capita di avere il fiato cortissimo o il respiro che fischia durante uno sforzo intenso o subito dopo. Colpisce il 10-50% della popolazione, e molti non lo sanno.', whyMatters:'La respirazione intensa durante i circuiti secca i bronchi, che reagiscono restringendosi. Il respiro che fischia compare di solito 5-10 minuti dopo lo sforzo, non durante: il cliente può sembrare stare bene nel circuito e trovarsi in difficoltà nel cooldown.', whatYouDo:'Fai un warm-up progressivo di 10-15 minuti: non è facoltativo, ha un effetto terapeutico, perché crea un "periodo refrattario" che protegge i bronchi per le 1-2 ore successive. Se il cliente ha un inalatore, deve tenerlo a portata di mano, non nello zaino.', patterns:'Partenza a freddo con circuiti intensi, sessioni in ambienti freddi e secchi'},
+      {num:'07',name:'Post-malattia',slug:'Il rientro troppo presto',color:'rgba(200,150,80,0.85)', trigger:'Il cliente è stato male di recente — influenza, COVID, febbre, qualsiasi infezione virale.', whyMatters:'Il problema non è la malattia in sé, ma l\'infiammazione che può lasciare al cuore nelle settimane successive (miocardite). Il cliente si sente guarito, ma il cuore potrebbe essere ancora infiammato. Tornare subito all\'HIIT in quel periodo è una delle poche situazioni davvero rischiose in sala.', whatYouDo:'Prima di riprendere servono almeno 7 giorni completamente senza sintomi. Al rientro, niente formati competitivi per almeno 2 settimane. Se durante la malattia ha avuto dolore al petto, palpitazioni o vertigini, serve il via libera del medico prima di riprendere.', patterns:'Ritorno immediato a HIIT dopo malattia, formati competitivi nella prima settimana di rientro'}
     ], cocktail:{
-      title:'Il cocktail reale', text:'Il cliente tipico non ha UNA condizione. Ha 52 anni, prende la statina, la pastiglia per la pressione, è sedentario da 15 anni, e la glicemia è borderline. Non è malato — è il sedentario standard. Ma se lo butti in un AMRAP il primo giorno, stai sommando 3-4 rischi insieme. La risposta non è "non farlo allenare". È: 3 mesi di costruzione progressiva a intensità controllata, formati autoregolati (come il Sandbox), prima di qualsiasi formato competitivo.'},
-    takeaway:'Non sei un medico, e non devi esserlo. Devi sapere 7 cose: beta-bloccanti → ignora la FC; statine → primo mese piano; diabete → monitora la glicemia; ipertensione → no Valsalva; osteoporosi → no impatto; asma da sforzo → warm-up lungo; post-malattia → aspetta. E quando la situazione è più grande di te: "parlane col medico prima di continuare".'
+      title:'Il cocktail reale', text:'Il cliente tipico non ha una sola condizione. Ha 52 anni, prende la statina e la pastiglia per la pressione, è sedentario da 15 anni e ha la glicemia al limite. Non è malato: è il sedentario tipico. Ma se lo metti in un AMRAP il primo giorno, sommi 3-4 rischi insieme. La risposta non è "non farlo allenare", ma 3 mesi di costruzione progressiva a intensità controllata, con formati autoregolati come il Sandbox, prima di qualsiasi formato competitivo.'},
+    takeaway:'Non sei un medico e non devi esserlo, ma devi sapere 7 cose. Beta-bloccanti: non usare la frequenza cardiaca. Statine: primo mese leggero. Diabete: controlla la glicemia. Ipertensione: niente Valsalva. Osteoporosi: niente impatti. Asma da sforzo: warm-up lungo. Dopo una malattia: aspetta. E quando la situazione va oltre le tue competenze: "parlane con il medico prima di continuare".'
   };
 
   let h='<div class="substrati-section">';
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:40px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Non devi fare il medico. Devi sapere 7 cose.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Non devi fare il medico, ma devi sapere 7 cose.</div>
   </div>`;
 
   h+=`<div style="max-width:884px;margin:0 auto 52px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">${ciData.intro}</div>`;
