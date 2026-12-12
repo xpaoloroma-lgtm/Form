@@ -1229,11 +1229,11 @@ document.addEventListener('keydown',function(e){
 
 <script>
 const nodes=[
-{id:'substrati',name:'Substrati',practicality:2,description:'Grassi e carboidrati come carburante. A bassa intensità dominano i grassi, ad alta intensità i carboidrati. Non è una scelta binaria ma un continuum.',connections:[]},
-{id:'crossover',name:'Crossover',practicality:2,description:'L\'intensità dove i CHO superano i grassi come substrato dominante. Nel sedentario avviene al 45% VO₂max, nell\'allenato al 65%. La base aerobica sposta il punto — stesso sforzo, più grassi bruciati.',connections:[]},
+{id:'substrati',name:'Substrati',practicality:2,description:'Grassi e carboidrati sono i due carburanti del muscolo. A bassa intensità si usano soprattutto i grassi, ad alta intensità soprattutto i carboidrati, e il passaggio dall\'uno all\'altro è graduale.',connections:[]},
+{id:'crossover',name:'Crossover',practicality:2,description:'Il crossover è l\'intensità oltre la quale i carboidrati diventano il carburante principale al posto dei grassi. Nel sedentario avviene intorno al 45% del VO₂max, nella persona allenata intorno al 65%. La base aerobica sposta questo punto più in alto: a parità di sforzo, il cliente usa più grassi.',connections:[]},
 
 
-{id:'steady-state',name:'Aeros',practicality:5,description:'FC, VO₂ e lattato si stabilizzano quando la produzione di lattato è uguale alla clearance. Si raggiunge solo sotto LT1 e richiede 2-3 minuti di lavoro costante a intensità fissa.',connections:[]},
+{id:'steady-state',name:'Aeros',practicality:5,description:'Lo steady state è la condizione in cui frequenza cardiaca, VO₂ e lattato smettono di salire, perché il lattato prodotto è pari a quello smaltito. Si raggiunge solo sotto LT1 e richiede 2-3 minuti di lavoro costante alla stessa intensità.',connections:[]},
 {id:'buffer',name:'Buffer Capacity',practicality:3,description:'Capacità del muscolo di tamponare H⁺ prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Sedentario ~164 mmol, allenato ~194 mmol (+18%). Prerequisito chimico di ipertrofia e forza — l\'acidosi inibisce mTORC1 (il principale segnale intracellulare che avvia la sintesi proteica muscolare) e accorcia la finestra anabolica.',connections:[]},
 {id:'lactate-shuttle',name:'Lactate Shuttle',practicality:3,description:'Il lattato prodotto dalla glicolisi viene redistribuito e ossidato da fibre lente, cuore e fegato (Brooks 1984). Il bruciore è H⁺, non lattato. La sequenza degli esercizi determina dove il lattato si accumula e con che velocità viene smaltito.',connections:[]},
 {id:'capillarizzazione',name:'Capillarizzazione',practicality:2,description:'La rete di vasi microscopici dove avviene lo scambio reale: O₂, nutrienti, lattato, CO₂. Il sedentario ha 1 capillare ogni 3-4 fibre — distanza di diffusione doppia rispetto all\'allenato. Lo stimolo principale non è l\'intensità: è il tempo con flusso ematico sostenuto nel muscolo target.',connections:[]},
@@ -1871,13 +1871,13 @@ function renderCrossover(){
     {label:"Volume aerobico a bassa intensit&agrave;",
      time:"4-8 settimane",color:"rgba(120,200,150,0.75)",
      efficacia:"ALTA",
-     meccanismo:"Principale stimolo per la biogenesi mitocondriale e la capillarizzazione. Pi&ugrave; mitocondri = pi&ugrave; capacit&agrave; di ossidare grassi ad alta intensit&agrave;.",
-     pratica:"Camminata, ciclismo o ellittica 30-60 minuti sotto VT1, 3-5 volte/settimana. In Open: i circa 40 minuti continui di sessione sono gi&agrave; questo stimolo &mdash; indipendentemente dall'intensit&agrave; delle singole stazioni."},
+     meccanismo:"È lo stimolo principale per la formazione di nuovi mitocondri e di nuovi capillari. Più mitocondri vuol dire più capacità di usare i grassi anche a intensità elevate.",
+     pratica:"Camminata, bici o ellittica per 30-60 minuti sotto VT1, 3-5 volte a settimana. In Open i circa 40 minuti continui di sessione forniscono già questo stimolo, indipendentemente dall'intensit&agrave; delle singole stazioni."},
     {label:"HIIT + riposo adeguato",
      time:"6-10 settimane",color:"rgba(200,150,80,0.70)",
      efficacia:"MEDIA",
-     meccanismo:"Gli intervalli ad alta intensit&agrave; svuotano il glicogeno muscolare rapidamente. Il recupero forza il corpo ad attingere ai grassi. Nel tempo: adattamenti enzimatici per la beta-ossidazione.",
-     pratica:"Efficace ma indiretto. Va combinato con volume aerobico &mdash; da solo non sposta il crossover quanto il volume continuo."},
+     meccanismo:"Gli intervalli ad alta intensit&agrave; consumano rapidamente il glicogeno muscolare, e durante il recupero il corpo è costretto a usare i grassi. Con il tempo si sviluppano gli enzimi che servono a ossidare i grassi (beta-ossidazione).",
+     pratica:"Funziona, ma in modo indiretto. Va abbinato al volume aerobico, perché da solo sposta il crossover meno del lavoro continuo."},
   ];
 
   var shiftHtml="";
@@ -1938,28 +1938,28 @@ function renderCrossover(){
   senseHtml+="<div style='margin-top:20px;padding:20px 22px;background:rgba(120,200,150,0.06);border:1px solid rgba(120,200,150,0.18);border-radius:2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(120,200,150,0.75);margin-bottom:14px;'>Lo sbadiglio — segnale diagnostico</div>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;margin-bottom:14px;'>"
-    +"Lo sbadiglio durante o subito dopo uno sforzo non è stanchezza — è un tentativo del cervello di abbassare la propria temperatura. Quando la CO&#x2082; sale rapidamente (come avviene appena sopra il crossover), i chemocettori mandano un segnale di allerta termica. Lo sbadiglio porta aria fresca verso il palato, dove una rete di vasi raffredda il sangue diretto al cervello."
+    +"Lo sbadiglio durante uno sforzo o subito dopo non indica stanchezza: è un tentativo del cervello di abbassare la propria temperatura. Quando la CO&#x2082; sale rapidamente, come succede appena sopra il crossover, i chemocettori mandano un segnale di allerta termica. Lo sbadiglio porta aria fresca verso il palato, dove una rete di vasi raffredda il sangue diretto al cervello."
     +"</div>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.75;margin-bottom:18px;'>"
-    +"Nel sedentario avviene presto e con frequenza perché il crossover è basso — il sistema tampone si satura rapidamente e la CO&#x2082; aumenta prima. Nell'allenato compare più tardi e con minore intensità."
+    +"Nel sedentario compare presto e spesso, perché il crossover è basso: il sistema tampone si satura in fretta e la CO&#x2082; aumenta prima. Nella persona allenata compare più tardi e in modo meno marcato."
     +"</div>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(210,185,100,0.78);margin-bottom:10px;'>Cosa valuta il PT</div>"
     +"<div style='display:flex;flex-direction:column;gap:8px;'>"
     +"<div style='display:grid;grid-template-columns:8px 1fr;gap:10px;'>"
     +"<div style='width:6px;height:6px;background:rgba(120,200,150,0.65);border-radius:50%;margin-top:5px;flex-shrink:0;'></div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Quando compare</strong> — se lo sbadiglio arriva alla prima stazione intensa, il crossover del cliente è molto basso. Se compare solo dopo 20+ minuti di lavoro continuativo, la base aerobica sta reggendo.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Quando compare.</strong> Se lo sbadiglio arriva già alla prima stazione intensa, il crossover del cliente è molto basso. Se compare solo dopo almeno 20 minuti di lavoro continuo, la base aerobica sta reggendo.</div>"
     +"</div>"
     +"<div style='display:grid;grid-template-columns:8px 1fr;gap:10px;'>"
     +"<div style='width:6px;height:6px;background:rgba(120,200,150,0.65);border-radius:50%;margin-top:5px;flex-shrink:0;'></div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>La frequenza</strong> — uno sbadiglio isolato è normale. Sbadigli ripetuti ravvicinati indicano che il sistema tampone è sotto pressione sostenuta: il cliente è stabilmente oltre il crossover.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Quanto spesso.</strong> Uno sbadiglio isolato è normale. Sbadigli ripetuti a poca distanza indicano che il sistema tampone è sotto pressione da tempo e che il cliente lavora stabilmente oltre il crossover.</div>"
     +"</div>"
     +"<div style='display:grid;grid-template-columns:8px 1fr;gap:10px;'>"
     +"<div style='width:6px;height:6px;background:rgba(120,200,150,0.65);border-radius:50%;margin-top:5px;flex-shrink:0;'></div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>L'andamento nel tempo</strong> — se dopo 6-8 settimane di lavoro aerobico lo sbadiglio compare più tardi nella sessione, il crossover si è spostato. È un indicatore di adattamento osservabile a occhio nudo, senza strumenti.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Come cambia nel tempo.</strong> Se dopo 6-8 settimane di lavoro aerobico lo sbadiglio compare più tardi nella sessione, il crossover si è spostato. È un segno di adattamento che puoi osservare senza strumenti.</div>"
     +"</div>"
     +"<div style='display:grid;grid-template-columns:8px 1fr;gap:10px;'>"
     +"<div style='width:6px;height:6px;background:rgba(200,160,80,0.65);border-radius:50%;margin-top:5px;flex-shrink:0;'></div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Non confonderlo</strong> — lo sbadiglio da stanchezza reale compare a fine sessione con calo della postura e rallentamento generale. Lo sbadiglio da crossover compare a intensità elevata con postura ancora integra: il corpo vuole continuare, il cervello chiede raffreddamento.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(218,228,238,0.94);line-height:1.60;'><strong style='font-weight:500;color:rgba(225,215,185,0.96);'>Come distinguerlo.</strong> Lo sbadiglio da stanchezza vera compare a fine sessione, insieme a un calo della postura e a un rallentamento generale. Lo sbadiglio da crossover compare a intensità elevata con la postura ancora buona: il corpo può continuare, ma il cervello ha bisogno di raffreddarsi.</div>"
     +"</div>"
     +"</div>"
     +"</div>";
@@ -1967,13 +1967,13 @@ function renderCrossover(){
   // ── quando educare il cliente in OPEN ──
   var openPhases=[
     {sessions:"1-3",label:"Non ancora",col:"rgba(200,120,120,0.55)",
-     desc:"Il governor &egrave; non calibrato, il rumore percettivo &egrave; alto. Qualsiasi domanda sulle sensazioni riceve risposte approssimative: tutto sembra faticoso o tutto sembra uguale. Educare ora produce confusione, non apprendimento."},
+     desc:"Il governor non &egrave; ancora calibrato e il cliente distingue poco le proprie sensazioni. Alle domande su come si sente risponde in modo approssimativo: tutto gli sembra faticoso, oppure tutto uguale. Se in questa fase provi a insegnargli a riconoscere il crossover, crei confusione invece di apprendimento."},
     {sessions:"4-6",label:"Inizio &mdash; sessione di calibrazione",col:"rgba(200,175,90,0.70)",
-     desc:"Il governor ha gi&agrave; incontrato le intensit&agrave; di Open. Il rumore percettivo inizia a scendere. Qui il PT introduce la prima domanda: &laquo;senti quando il respiro cambia?&raquo; Non chiede di identificare il crossover &mdash; chiede di notare la transizione."},
+     desc:"Il governor ha gi&agrave; incontrato le intensit&agrave; di Open e le sensazioni cominciano a essere pi&ugrave; chiare. Ora puoi fare la prima domanda: &laquo;senti quando il respiro cambia?&raquo;. Non chiedi al cliente di riconoscere il crossover, ma di accorgersi che qualcosa cambia."},
     {sessions:"7-10",label:"Ancoraggio al respiro",col:"rgba(200,175,90,0.80)",
-     desc:"Il cliente pu&ograve; iniziare a collegare il respiro alla sensazione di sforzo. Il PT introduce il talk test come strumento attivo: &laquo;riesci a fare frasi complete? &Egrave; il segnale che sei ancora sui grassi.&raquo; Non usare terminologia metabolica &mdash; usare il respiro come proxy."},
+     desc:"Il cliente pu&ograve; cominciare a collegare il respiro alla sensazione di sforzo. Introduci il talk test come strumento: &laquo;riesci a fare frasi complete? Allora stai ancora usando soprattutto i grassi.&raquo;. Non usare termini metabolici: il respiro &egrave; il riferimento."},
     {sessions:"11+",label:"Lettura autonoma",col:"rgba(120,200,150,0.70)",
-     desc:"Con sufficiente esposizione il cliente inizia a percepire la differenza tra camminata veloce e jogging non come sforzo generico, ma come una soglia qualitativa. L'obiettivo non &egrave; che sappia cosa &egrave; il crossover &mdash; &egrave; che sappia quando l'ha attraversato."}
+     desc:"Con un&#8217;esposizione sufficiente il cliente comincia a sentire la differenza tra camminata veloce e corsa leggera non come pi&ugrave; o meno fatica, ma come un cambiamento di qualit&agrave;. L'obiettivo non &egrave; che sappia cos'&egrave; il crossover, ma che si accorga di quando lo ha superato."}
   ];
 
   var openHtml="";
@@ -1991,14 +1991,14 @@ function renderCrossover(){
 
   // ── intro ──
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"A bassa intensit&agrave; il corpo usa principalmente i grassi come carburante. Alzando l'intensit&agrave;, a un certo punto inizia a usare prevalentemente i carboidrati. Quel punto si chiama crossover.<br><br>Il sedentario ci arriva molto presto: a volte basta camminare veloce. L'allenato lo raggiunge solo al jogging sostenuto. La differenza &egrave; importante perch&eacute; i grassi sono quasi illimitati, il glicogeno no &mdash; circa 400-500g in totale. Superato il crossover, il cliente sta attingendo a una riserva che finisce."
+    +"A bassa intensit&agrave; il corpo usa soprattutto i grassi come carburante. Aumentando l'intensit&agrave;, a un certo punto comincia a usare in prevalenza i carboidrati: quel punto si chiama crossover.<br><br>Il sedentario ci arriva molto presto, a volte basta camminare veloce, mentre la persona allenata ci arriva solo con una corsa sostenuta. La differenza conta perch&eacute; i grassi sono quasi illimitati, mentre il glicogeno &egrave; limitato a circa 400-500 g in tutto. Oltre il crossover il cliente sta usando una riserva che si esaurisce."
     +"</div>";
 
   // ── barre per attività ──
   h+="<div style='max-width:884px;margin:0 auto 48px;'>"
     +sec("Il punto di incrocio","rgba(200,160,80,0.85)","sedentario vs allenato")
     +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.80);line-height:1.65;margin-bottom:24px;'>"
-    +"Più si aumenta l'intensità, più i carboidrati prendono il sopravvento sui grassi come fonte di energia. Il punto in cui avviene lo scambio si chiama crossover. Nel sedentario avviene intorno al 45% del VO₂max — basta camminare veloce. Nell'allenato si sposta al 65% o oltre."
+    +"Più aumenta l'intensità, più i carboidrati prendono il posto dei grassi come fonte di energia. Il punto in cui avviene il passaggio si chiama crossover. Nel sedentario si trova intorno al 45% del VO₂max, quindi basta camminare veloce per raggiungerlo; nella persona allenata si sposta al 65% o più."
     +"</div>"
     +barsHtml
     +"</div>";
@@ -2013,7 +2013,7 @@ function renderCrossover(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Le sensazioni dello switch","rgba(200,175,90,0.85)","cosa si percepisce al crossover")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Il crossover non si sente come un muro &mdash; &egrave; una transizione graduale su 30-60 secondi. La sensazione chiave &egrave; qualitativa, non quantitativa: non &laquo;sto facendo pi&ugrave; fatica&raquo; ma &laquo;questo sta diventando diverso&raquo;."
+    +"Il crossover non si percepisce come un muro, ma come un passaggio graduale che dura 30-60 secondi. La sensazione da riconoscere riguarda la qualit&agrave;, non la quantit&agrave;: non &laquo;sto facendo pi&ugrave; fatica&raquo;, ma &laquo;sta diventando diverso&raquo;."
     +"</div>"
     +senseHtml
     +"</div>";
@@ -2022,7 +2022,7 @@ function renderCrossover(){
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Quando educare in OPEN","rgba(180,195,210,0.85)","la finestra giusta per l'interocezione")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Educare a riconoscere il crossover prima che l'interocezione sia calibrata produce confusione, non apprendimento. La finestra si apre quando il rumore percettivo scende abbastanza da rendere le sensazioni distinguibili."
+    +"Se insegni a riconoscere il crossover prima che l'interocezione sia calibrata, crei confusione invece di apprendimento. Il momento giusto arriva quando il cliente riesce a distinguere le proprie sensazioni con una certa chiarezza."
     +"</div>"
     +openHtml
     +"</div>";
@@ -3761,14 +3761,14 @@ function renderSubstrati(){
   });
   substrHtml+="</div>"
     +"<div style='padding:18px 24px;background:rgba(100,180,220,0.06);border-left:3px solid rgba(100,180,220,0.40);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.70;text-align:center;max-width:680px;margin:0 auto;'>"
-    +"I grassi hanno pi&ugrave; energia per grammo ma richiedono pi&ugrave; O&#8322; per unit&agrave; di ATP prodotto. Il sedentario con rete capillare scarsa e mitocondri ridotti non pu&ograve; sostenere l'ossidazione lipidica ad alta intensit&agrave; non per mancanza di substrato &mdash; ne ha ~80.000 kcal &mdash; ma per mancanza di infrastruttura di consegna dell'O&#8322;.<br><br>"
-    +"<span style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:600;color:rgba(210,220,230,0.92);'>Costruire capillarizzazione e mitocondri significa rendere accessibile una riserva che gi&agrave; esiste.</span>"
+    +"I grassi forniscono più energia per grammo, ma per produrre la stessa quantità di ATP richiedono più O&#8322;. Il sedentario ha pochi capillari e mitocondri ridotti, e per questo non riesce a usare i grassi quando l'intensità sale. Il limite non è la quantità di grassi disponibili, che è di circa 80.000 kcal, ma la capacità di portare ossigeno al muscolo.<br><br>"
+    +"<span style='font-family:Exo 2,sans-serif;font-size:14px;font-weight:600;color:rgba(210,220,230,0.92);'>Aumentare capillari e mitocondri permette quindi al cliente di usare una riserva di energia che possiede già.</span>"
     +"</div>";
 
   var h="<div class='substrati-section'>";
 
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"Il corpo usa sempre entrambi i substrati &mdash; grassi e carboidrati &mdash; ma in proporzioni che cambiano con l'intensit&agrave;. Quello che cambia drasticamente tra sedentario e allenato non &egrave; quale substrato usano, ma a che intensit&agrave; riescono a ossidare i grassi in modo efficiente. L'ossidazione dei grassi &egrave; sempre aerobica: richiede O&#8322;, mitocondri e capillari. Costruire quelle infrastrutture &egrave; la premessa di qualsiasi risultato di ricomposizione."
+    +"Il corpo usa sempre entrambi i substrati, grassi e carboidrati, in proporzioni che cambiano con l'intensità. La differenza tra un sedentario e una persona allenata non sta nel substrato che usano, ma nell'intensità fino alla quale riescono a usare i grassi in modo efficiente. I grassi si possono usare solo per via aerobica, cioè in presenza di ossigeno, e richiedono mitocondri e capillari sufficienti. Costruire queste strutture è la condizione di partenza per qualsiasi obiettivo di ricomposizione corporea."
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto 48px;'>"
@@ -3779,14 +3779,14 @@ function renderSubstrati(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Nei protocolli Sandbox","rgba(200,175,90,0.85)","cosa porta ogni famiglia")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:18px;'>"
-    +"Il substrato dipende dall&#8217;intensit&agrave;, e l&#8217;intensit&agrave; dipende da cosa si fa. Ogni famiglia di esercizi porta una quota diversa di lavoro aerobico, intensit&agrave; e forza (valori della Sandbox: scelte, non misure). Il fondo aerobico si costruisce con il tempo continuo di sessione, come in "+plink('open-floor','Open')+"."
+    +"Il substrato usato dipende dall&#8217;intensit&agrave;, e l&#8217;intensit&agrave; dipende dall&#8217;esercizio. Ogni famiglia di esercizi della Sandbox porta una quota diversa di lavoro aerobico, di intensit&agrave; e di forza; i valori della tabella sono scelte della Sandbox, non misure. La base aerobica si costruisce con il tempo di lavoro continuo nella sessione, come avviene in "+plink('open-floor','Open')+"."
     +"</div>"
     +"<div class='sbx-mix'><div class='sbx-mix-h'><span></span><span>Aerobico</span><span>Intensit&agrave;</span><span>Forza</span></div>"
     +[["Upper","#78cd9b",[0.1,0.3,1.0]],["Lower","#f28030",[0.2,0.5,1.0]],["Buffer","#a68cf2",[0.5,1.0,0.3]],["Cardio Tempo","#58d086",[1.0,0.3,0.0]],["Core","#e8e070",[0.2,0.3,0.6]]].map(function(r){
       return "<div class='sbx-mix-r'><span style='color:"+r[1]+"'>"+r[0]+"</span>"+r[2].map(function(x){return "<span><i style='width:"+(x*100)+"%;background:"+r[1]+"'></i></span>";}).join("")+"</div>";
     }).join("")
     +"</div>"
-    +"<div style='margin-top:14px;font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.70);line-height:1.6;'>Le stime di kcal e tempi di ricomposizione per Open, "+plink('load','Load')+", "+plink('self','Self')+" e "+plink('move','Move')+" non ci sono ancora: vanno costruite sui dati delle sessioni.</div>"
+    +"<div style='margin-top:14px;font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.70);line-height:1.6;'>Le stime delle calorie e dei tempi di ricomposizione per Open, "+plink('load','Load')+", "+plink('self','Self')+" e "+plink('move','Move')+" non sono ancora disponibili: vanno costruite a partire dai dati raccolti nelle sessioni.</div>"
     +"</div>";
 
   h+="</div>";
@@ -4737,9 +4737,9 @@ function renderSteadyState(){
   }
 
   var pseudoItems=[
-    {n:"1",titolo:"Finestra fisiologica stretta",desc:"Nel sedentario LT1 cade spesso a camminata veloce &mdash; 4&ndash;5 km/h. La differenza tra troppo poco e gi&agrave; sopra soglia &egrave; un singolo incremento del treadmill.",col:"rgba(200,120,120,0.65)"},
-    {n:"2",titolo:"Governor senza mappa",desc:"Il cervello non ha mai visto quella intensit&agrave;. Senza un archivio di esperienze precedenti, non pu&ograve; distinguere fatica da accumulo da fatica da sforzo normale.",col:"rgba(200,160,100,0.65)"},
-    {n:"3",titolo:"Interocezione non sviluppata",desc:"La FC si stabilizza in 60&ndash;90s anche sopra soglia. Il segnale affidabile &mdash; la sensazione di non riuscire a sostenere &mdash; compare 3&ndash;5 minuti dopo aver superato LT1. Troppo tardi.",col:"rgba(180,150,200,0.65)"}
+    {n:"1",titolo:"Finestra fisiologica stretta",desc:"Nel sedentario LT1 si trova spesso a una camminata veloce, 4&ndash;5 km/h. Tra un&#8217;intensit&agrave; troppo bassa e una gi&agrave; sopra soglia pu&ograve; esserci un solo incremento del treadmill.",col:"rgba(200,120,120,0.65)"},
+    {n:"2",titolo:"Governor senza mappa",desc:"Il cervello non ha mai incontrato quell&#8217;intensit&agrave;. Senza esperienze precedenti da confrontare, non riesce a distinguere la fatica da accumulo dalla fatica normale dello sforzo.",col:"rgba(200,160,100,0.65)"},
+    {n:"3",titolo:"Interocezione non sviluppata",desc:"La frequenza cardiaca si stabilizza in 60&ndash;90 secondi anche sopra soglia. Il segnale affidabile, cio&egrave; la sensazione di non riuscire a sostenere il ritmo, compare 3&ndash;5 minuti dopo aver superato LT1, quando l&#8217;accumulo &egrave; gi&agrave; avvenuto.",col:"rgba(180,150,200,0.65)"}
   ];
   var pseudoHtml="";
   for(var pi=0;pi<pseudoItems.length;pi++){
@@ -4762,14 +4762,14 @@ function renderSteadyState(){
   // ── INTRO ──
   h+="<div style='text-align:center;margin-bottom:48px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(180,195,210,0.58);margin-bottom:16px;text-transform:uppercase;'>steady state</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;color:rgba(200,210,222,0.60);line-height:1.75;max-width:640px;margin:0 auto;'>FC, VO&#8322; e lattato smettono di salire quando la produzione di H&#x207A; e lattato &egrave; uguale alla clearance. Si raggiunge solo sotto la prima soglia ventilatoria (VT1) e richiede 2&ndash;3 minuti di lavoro costante per stabilizzarsi.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;color:rgba(200,210,222,0.60);line-height:1.75;max-width:640px;margin:0 auto;'>Frequenza cardiaca, VO&#8322; e lattato smettono di salire quando la produzione di H&#x207A; e di lattato &egrave; pari allo smaltimento. Questo succede solo sotto la prima soglia ventilatoria (VT1) e richiede 2&ndash;3 minuti di lavoro costante.</div>"
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"Lo steady state &egrave; la condizione in cui VO&#8322;, frequenza cardiaca e lattato ematico smettono di salire e si stabilizzano. Non &egrave; immediato. Il VO&#8322; sale con una curva esponenziale. Il parametro che la descrive &egrave; il tempo di risposta aerobica (TRA) &mdash; il tempo necessario affinch&eacute; il sistema aerobico raggiunga il 63% della sua capacit&agrave; massima a quell'intensit&agrave;. A 4 TRA si &egrave; al 98%: quello &egrave; il vero stato stazionario.<br><br>"
+    +"Lo steady state &egrave; la condizione in cui VO&#8322;, frequenza cardiaca e lattato nel sangue smettono di salire e si stabilizzano. Non si raggiunge subito: il VO&#8322; sale seguendo una curva. Il parametro che descrive questa curva &egrave; il tempo di risposta aerobica (TRA), cio&egrave; il tempo che il sistema aerobico impiega per arrivare al 63% della sua capacit&agrave; a quell&#8217;intensit&agrave;. Dopo 4 TRA si &egrave; al 98%, e quello &egrave; il vero stato stazionario.<br><br>"
     +"TRA nel sedentario: <span style='color:rgba(200,120,120,0.85);font-weight:500;'>40&ndash;55 secondi</span> &rarr; 4 TRA = <span style='color:rgba(200,120,120,0.85);font-weight:500;'>160&ndash;220 secondi</span>.<br>"
     +"TRA nell'allenato: <span style='color:rgba(120,200,150,0.85);font-weight:500;'>18&ndash;25 secondi</span> &rarr; 4 TRA = <span style='color:rgba(120,200,150,0.85);font-weight:500;'>70&ndash;100 secondi</span>.<br><br>"
-    +"Nel sedentario, i primi 2&ndash;3 minuti di cardio a intensit&agrave; costante non clearano quasi nulla &mdash; il sistema sta ancora accelerando verso l'equilibrio."
+    +"Nel sedentario, quindi, i primi 2&ndash;3 minuti di cardio a intensit&agrave; costante non smaltiscono quasi nulla, perch&eacute; il sistema sta ancora salendo verso l&#8217;equilibrio."
     +"</div>";
 
   // ── GRAFICO CINETICA ──
@@ -4796,7 +4796,7 @@ function renderSteadyState(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("La Finestra VT1-1","rgba(200,180,120,0.85)","clearance ottimale")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:28px;'>"
-    +"VT1 (prima soglia ventilatoria) &egrave; il punto in cui la ventilazione inizia ad aumentare in modo sproporzionato rispetto al lavoro &mdash; il cliente parla ancora ma con fatica, la FC sale pi&ugrave; velocemente dell'intensit&agrave;. &Egrave; identificabile con il talk test. La clearance del lattato non &egrave; massima a VT1 &mdash; &egrave; massima appena sotto. Messonnier et al. (2013) hanno misurato la metabolic clearance rate: a LT&minus;10% era il <span style='color:rgba(200,180,120,0.90);font-weight:500;'>46% pi&ugrave; alta</span> rispetto a LT stesso. A VT1 la macchina &egrave; al limite &mdash; togli un po' di intensit&agrave; e la capacit&agrave; di clearance si apre."
+    +"VT1, la prima soglia ventilatoria, &egrave; il punto in cui la respirazione comincia ad aumentare pi&ugrave; del lavoro richiesto: il cliente parla ancora, ma con fatica, e la frequenza cardiaca sale pi&ugrave; in fretta dell&#8217;intensit&agrave;. Si riconosce con il talk test. Lo smaltimento del lattato non &egrave; massimo a VT1, ma appena sotto. Messonnier e colleghi (2013) hanno misurato la velocit&agrave; di smaltimento: al 10% sotto la soglia era il <span style='color:rgba(200,180,120,0.90);font-weight:500;'>46% pi&ugrave; alta</span> che alla soglia stessa. A VT1 il sistema lavora al limite; abbassando di poco l&#8217;intensit&agrave;, la capacit&agrave; di smaltimento aumenta."
     +"</div>"
     +"<svg viewBox='0 0 680 175' style='width:100%;display:block;margin-bottom:12px;'>"
     +"<rect x='60' y='25' width='180' height='125' fill='rgba(120,200,150,0.06)'/>"
@@ -4821,11 +4821,11 @@ function renderSteadyState(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Pseudo Steady State","rgba(200,120,120,0.85)","il problema delle prime sessioni")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Il cliente sale sul treadmill. FC apparentemente stabile. Respiro che sembra sotto controllo. Sembra in equilibrio. Non lo &egrave;. Il lattato sale lentamente &mdash; 0.5&ndash;1.0 mmol/L ogni 5&ndash;10 minuti &mdash; senza che nessun segnale percepibile lo segnali. Tre meccanismi convergono:"
+    +"Il cliente sale sul treadmill. La frequenza cardiaca sembra stabile e il respiro sembra sotto controllo, quindi sembra in equilibrio, ma non lo &egrave;. Il lattato sale lentamente, di 0,5&ndash;1,0 mmol/L ogni 5&ndash;10 minuti, senza che il cliente avverta alcun segnale. Le cause sono tre:"
     +"</div>"
     +pseudoHtml
     +"<div style='margin-top:12px;padding:14px 18px;background:rgba(200,120,120,0.05);border-left:2px solid rgba(200,120,120,0.25);border-radius:0 2px 2px 0;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.70;'>Il cardio pensato come recupero diventa un'altra fase di accumulo. Il cliente torna alle stazioni con pi&ugrave; lattato di prima, non di meno.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.70;'>In questo caso il cardio pensato come recupero diventa un&#8217;altra fase di accumulo, e il cliente torna alle stazioni con pi&ugrave; lattato di prima.</div>"
     +"</div>"
     +"</div>";
 
@@ -4833,7 +4833,7 @@ function renderSteadyState(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("La risposta aerobica migliora prima del fitness","rgba(120,200,150,0.85)","progressione")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:28px;'>"
-    +"Il dato pi&ugrave; utile per programmare il lavoro aerobico viene da Phillips et al. (1995): Il TRA migliora in giorni, non in settimane. VO&#8322;max non era ancora cambiato al giorno 9 &mdash; ma il sistema gi&agrave; consegnava ossigeno ai muscoli il 15% pi&ugrave; velocemente."
+    +"Per programmare il lavoro aerobico il dato pi&ugrave; utile viene da Phillips e colleghi (1995): il TRA migliora in pochi giorni, non in settimane. Al nono giorno il VO&#8322;max non era ancora cambiato, ma il sistema portava gi&agrave; ossigeno ai muscoli il 15% pi&ugrave; velocemente."
     +"</div>"
     +"<div style='background:rgba(0,0,0,0.22);border:1px solid rgba(180,195,210,0.12);border-radius:3px;overflow:hidden;margin-bottom:16px;'>"
     +"<div style='display:grid;grid-template-columns:120px 1fr 1fr;border-bottom:1px solid rgba(180,195,210,0.08);'>"
@@ -4852,19 +4852,19 @@ function renderSteadyState(){
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(200,215,228,0.68);margin-bottom:32px;text-transform:uppercase;'>pacing &mdash; zone &mdash; talk test</div>";
   h+="<div style='margin-bottom:2px;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Pacing</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Gestione volontaria dell&#8217;intensit&agrave; nel tempo per non esaurire le risorse prima della fine dello sforzo. Non &egrave; rallentare: &egrave; distribuire. Il sedentario non sa farlo perch&eacute; non ha riferimenti interocettivi &mdash; ogni intensit&agrave; percepita come alta viene vissuta come massima, non come &#8220;alta adesso&#8221;.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Il pacing &egrave; la gestione volontaria dell&#8217;intensit&agrave; nel tempo, per non esaurire le risorse prima della fine dello sforzo. Non significa rallentare, ma distribuire lo sforzo. Il sedentario non sa farlo perch&eacute; non ha ancora riferimenti interni: ogni intensit&agrave; che percepisce come alta la vive come massima, invece che come &#8220;alta in questo momento&#8221;.</div>";
   h+="</div>";
   h+="<div style='margin-bottom:2px;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Zone di intensit&agrave; come origine</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Le zone non sono percentuali di FC arbitrarie, sono la mappatura operativa delle soglie fisiologiche reali: sotto VT1 il sistema &egrave; in equilibrio (steady state raggiungibile), tra VT1 e VT2 il lattato accumula ma &egrave; gestibile, sopra VT2 l&#8217;accumulo &egrave; incontrollabile. Fare pacing per recuperare significa stare consapevolmente sotto VT1 &mdash; non per scelta estetica ma perch&eacute; sopra quella soglia non si cleara, si accumula ancora.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Le zone di allenamento non sono percentuali di frequenza cardiaca scelte a caso: corrispondono alle soglie fisiologiche reali. Sotto VT1 il sistema &egrave; in equilibrio e lo steady state &egrave; raggiungibile; tra VT1 e VT2 il lattato si accumula ma resta gestibile; sopra VT2 l&#8217;accumulo non &egrave; pi&ugrave; controllabile. Per recuperare durante il cardio bisogna quindi stare sotto VT1, perch&eacute; sopra quella soglia il lattato non viene smaltito ma continua ad accumularsi.</div>";
   h+="</div>";
   h+="<div style='margin-bottom:2px;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Talk test come proxy</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>VT1 non si misura in campo, ma si sente: &egrave; il punto dove il respiro frammenta le frasi. &Egrave; un segnale afferente reale, non una convenzione. In sessione il PT lo usa internamente per calibrare; il cliente impara a usarlo senza saperlo &mdash; &#8220;riesci a parlarmi?&#8221; &egrave; interocezione guidata, non test formale.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>In sala VT1 non si misura, ma si riconosce: &egrave; il punto in cui il respiro spezza le frasi. Tu lo usi per regolare l&#8217;intensit&agrave;, e il cliente impara a usarlo senza saperlo. La domanda &#8220;riesci a parlarmi?&#8221; serve a guidare la sua attenzione su quello che sente, non &egrave; un test formale.</div>";
   h+="</div>";
   h+="<div style='margin-bottom:0;padding:28px 32px;background:rgba(14,12,10,0.55);border-left:2px solid rgba(200,185,140,0.18);'>";
   h+="<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.65);margin-bottom:14px;'>Interocezione come prerequisito</div>";
-  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Il pacing richiede di leggere l&#8217;intensit&agrave; corrente e proiettarla nel tempo rimanente. Questo non &egrave; possibile senza un database interocettivo minimo. Ecco perch&eacute; il pacing viene dopo l&#8217;esposizione di "+plink('open-floor','Open')+": non per questioni di forza o aerobica, ma perch&eacute; il cliente deve aver gi&agrave; incontrato quegli stati abbastanza volte da riconoscerli senza panico. Sulla "+plink('open-floor','mappa dei protocolli')+" &egrave; il passaggio a &#8220;riconosce le sensazioni e si regola&#8221;.</div>";
+  h+="<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>Per fare pacing bisogna riconoscere l&#8217;intensit&agrave; del momento e prevedere quanto si potr&agrave; sostenerla nel tempo che resta. Senza un minimo di esperienza delle proprie sensazioni non &egrave; possibile. Per questo il pacing viene dopo l&#8217;esposizione di "+plink('open-floor','Open')+": non per motivi di forza o di capacit&agrave; aerobica, ma perch&eacute; il cliente deve aver gi&agrave; incontrato quegli stati abbastanza volte da riconoscerli senza spaventarsi. Sulla "+plink('open-floor','mappa dei protocolli')+" &egrave; il passaggio a &#8220;riconosce le sensazioni e si regola&#8221;.</div>";
   h+="</div>";
   h+="</div>";
   h+="</div>";
