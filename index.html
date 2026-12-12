@@ -810,6 +810,16 @@ body::before{
 .com-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:28px;}
 .com-dato{margin:-12px 0 32px;padding:14px 18px;border-left:2px solid rgba(205,130,110,0.45);background:rgba(205,130,110,0.03);font-size:14px;font-weight:300;line-height:1.7;color:rgba(210,222,235,0.88);}
 .com-dato span{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.7);margin-bottom:6px;}
+.mem-ev{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(205,130,110,0.08);margin-bottom:36px;}
+.mem-ev div{background:#0a0908;padding:14px 16px;display:flex;flex-direction:column;gap:6px;}
+.mem-ev b{font-size:14px;font-weight:600;color:rgba(225,160,140,0.95);}
+.mem-ev span{font-size:13px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);flex:1;}
+.mem-ev em{font-style:normal;font-size:11px;color:rgba(200,212,225,0.45);}
+.mem-sys{display:flex;flex-direction:column;gap:1px;background:rgba(150,180,210,0.08);margin-bottom:32px;}
+.mem-sys div{display:grid;grid-template-columns:190px 1fr;gap:16px;background:#0a0908;padding:12px 16px;}
+.mem-sys b{font-size:14px;font-weight:600;color:rgba(170,195,220,0.95);}
+.mem-sys span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);}
+@media(max-width:700px){.mem-ev{grid-template-columns:1fr;}.mem-sys div{grid-template-columns:1fr;gap:4px;}}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
 @media(max-width:700px){
   .com-idea{font-size:18px;padding:20px 12px 24px;}
@@ -1249,7 +1259,7 @@ let activeCell=null;
 
   // Sotto-celle di Comunicazione, subito dopo la cella madre
   if(node.id==='comunicazione'){
-    ['economia','mostrare-sentire','memoria','parlare-tacere','proprieta','triangolo'].forEach(cid=>{
+    ['economia','mostrare-sentire','parlare-tacere','proprieta','memoria','triangolo'].forEach(cid=>{
       const sub=document.createElement('div');
       sub.className='sandbox-sub com-sub';
       sub.dataset.id=cid;
@@ -1653,7 +1663,7 @@ function openNode(id,cellEl){
     'tre-muri':       ()=>renderTreMuri(),
     'comunicazione':  ()=>renderComIntro(),
     'economia':       ()=>renderCom('economia'),
-    'memoria':        ()=>renderCom('memoria'),
+    'memoria':        ()=>renderMemoria(),
     'mostrare-sentire':()=>renderCom('mostrare-sentire'),
     'triangolo':      ()=>renderCom('triangolo'),
     'parlare-tacere': ()=>renderCom('parlare-tacere'),
@@ -5121,21 +5131,10 @@ const COM = {
   },
 
   'memoria': {
-    idea: 'Il cliente non ricorda la parte tecnica della sessione. Ricorda come si è sentito, e la memoria emotiva si forma soprattutto su dettagli piccoli e non dichiarati.',
-    succede: [
-      `<b>Percepita, non ricordata.</b> La parte tecnica — esercizi, carichi, sequenze, scelte di programmazione — il cliente la percepisce mentre accade, ma non la ricorda e non la analizza come tale. Della sessione resta una valutazione emotiva complessiva.`,
-      `<b>Perché resta l'emozione.</b> Gli eventi che attivano emotivamente vengono consolidati meglio: l'attivazione dell'amigdala e gli ormoni dello stress rinforzano la memoria a lungo termine (McGaugh). Un momento con carica emotiva, positiva o negativa, lascia più traccia di un'ora neutra.`,
-      `<b>Picco e fine.</b> Il ricordo di un'esperienza non è la somma dei suoi momenti: dipende soprattutto dal momento più intenso e da come finisce, quasi indipendentemente dalla durata (Kahneman 1993; Redelmeier 2003). In allenamento, chiudere con intensità decrescente migliora il piacere ricordato e quello previsto per la volta successiva (Zenko, Ekkekakis, Ariely 2016). Nel file: ${nlink('emodinamica','Pressione')}.`,
-      `<b>Il ricordo decide la volta dopo.</b> Le esperienze passate costruiscono un'associazione automatica tra allenamento e piacere o dispiacere. Quando il cliente pensa all'allenamento, quella valutazione arriva prima di qualsiasi ragionamento; quando le risorse sono basse — stanchezza, giornata pesante — è lei a decidere se viene (teoria affettivo-riflessiva, Brand & Ekkekakis 2018).`,
-      `<b>Le piccole cose.</b> Le persone si fanno un'idea di chi hanno davanti da frammenti brevissimi di comportamento non verbale. Clip mute di pochi secondi di un insegnante predicevano le valutazioni di fine semestre dei suoi studenti (Ambady & Rosenthal 1993). In 57 chirurghi, il solo tono di voce in brevi frammenti di visita distingueva chi aveva già subito cause per malasanità: più dominanza, meno preoccupazione (Ambady 2002).`,
-      `Il tono, uno sguardo, la postura mentre il cliente lavora, il modo di accoglierlo e di congedarlo: la memoria emotiva si forma su questi dettagli. Sono i più difficili da gestire perché passano sotto traccia.`
-    ],
-    sala: [
-      `La parte tecnica va fatta bene, ma serve a costruire l'esperienza: il cliente non la valuterà come tale.`,
-      `La chiusura pesa sul ricordo: nel file il cooldown è già indicato come momento di feedback (${nlink('warmup-cooldown','Warm-up / Cooldown')}).`
-    ],
-    fonti: ['McGaugh J.L. (2004) Annu Rev Neurosci — amigdala e consolidamento', 'Kahneman D. et al. (1993) Psychol Sci — picco e fine', 'Redelmeier D. et al. (2003) Pain — memoria della colonscopia', 'Zenko Z., Ekkekakis P., Ariely D. (2016) J Sport Exerc Psychol', 'Brand R., Ekkekakis P. (2018) Ger J Exerc Sport Res — teoria affettivo-riflessiva', 'Ambady N., Rosenthal R. (1993) J Pers Soc Psychol', 'Ambady N. et al. (2002) Surgery — tono di voce dei chirurghi'],
-    link: ['emodinamica','warmup-cooldown','governor','motivazione']
+    idea: 'Il bisogno del cliente è emotivo. La parte tecnica e razionale serve a soddisfarlo.',
+    custom: true,
+    fonti: ['Bechara A., Damasio H., Damasio A.R. (1999, 2004) — marcatori somatici','Segar M. et al. (2008, 2011) — obiettivi e partecipazione','Teixeira P.J. et al. (2012) Int J Behav Nutr Phys Act — autodeterminazione','Rodrigues F. et al. (2018) Front Psychol — comportamento del professionista','Rhodes R.E., Kates A. (2015) Ann Behav Med — risposta affettiva','Kahneman D. et al. (1993); Redelmeier D. et al. (2003) — picco e fine','Zenko Z., Ekkekakis P., Ariely D. (2016)','McGaugh J.L. (2004) — consolidamento emotivo','Brand R., Ekkekakis P. (2018) — teoria affettivo-riflessiva','Ambady N. & Rosenthal R. (1993); Ambady N. et al. (2002)'],
+    link: ['motivazione','governor','emodinamica','warmup-cooldown']
   },
 
   'parlare-tacere': {
@@ -5143,7 +5142,7 @@ const COM = {
     succede: [
       `<b>Tacere dopo l'impegno.</b> Quando il cliente ha lavorato bene e sta recuperando, soprattutto se sa di aver lavorato bene, non cerca informazioni. Il PT non va a rassicurarlo, a chiedergli come va, ad anticipargli il lavoro successivo o a correggerlo nel dettaglio. Lo lascia con se stesso: sarà il cliente a cercarlo.`,
       `<b>Non sovraccaricare.</b> La parte più importante del parlare è non riempire il cliente di informazioni. Le istruzioni esplicite pesano sulla memoria di lavoro (Buszard), e correggere ogni ripetizione rende il cliente dipendente dalla voce del PT (Salmoni; ricerca non unanime).`,
-      `<b>Picco e fine.</b> Il ricordo della sessione si forma soprattutto sul momento più intenso e sulla chiusura (${nlink('memoria','Memoria Emotiva')}). Il picco non deve essere il momento in cui il PT ha spiegato qualcosa. Quello che il cliente ricorda è un momento di esperienza vissuto insieme al PT, comunicato a volte con uno sguardo o un gesto.`,
+      `<b>Picco e fine.</b> Il ricordo della sessione si forma soprattutto sul momento più intenso e sulla chiusura (Kahneman, ${nlink('emodinamica','Pressione')}). Il picco non deve essere il momento in cui il PT ha spiegato qualcosa. Quello che il cliente ricorda è un momento di esperienza vissuto insieme al PT, comunicato a volte con uno sguardo o un gesto.`,
       `<b>Il silenzio non è assenza.</b> Un PT che resta in silenzio per gran parte dell'ora, vede tutto, lascia fare e alla fine riconosce il buon lavoro, ha comunicato per tutta l'ora.`,
       `<b>Il PT che parla troppo.</b> Può sembrare preparato, ma in sala distrae. Spesso è ansia da prestazione, oppure il bisogno di tenere la comunicazione dove vuole lui, per paura di subire il cliente.`,
       `<b>Carattere e giornata.</b> Ognuno ha il suo modo, più o meno loquace, e va rispettato: un PT silenzioso non è un PT meno valido. Né il PT né il cliente sono automi. Una giornata in cui il PT parla meno il cliente la percepisce e di solito la rispetta.`
@@ -5151,7 +5150,7 @@ const COM = {
     sala: [
       `Quando parlare: il respiro si insegna a riposo, prima che serva (${nlink('tre-muri','5 Muri')}). Le sensazioni prevedibili, come DOMS e calo pressorio post-serie, si anticipano prima, non si spiegano dopo.`
     ],
-    fonti: ['Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
+    fonti: ['Kahneman D. et al. (1993) Psychol Sci — regola del picco e della fine', 'Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
     link: ['emodinamica','governor','tre-muri']
   },
 
@@ -5194,6 +5193,61 @@ const COM = {
   }
 };
 
+
+function renderMemoria(){
+  const d=COM['memoria'];
+  const sec=t=>`<div class="com-sec">${t}</div>`;
+  const box=(x,y,w,t1,t2,col)=>`<rect x="${x}" y="${y}" width="${w}" height="74" rx="3" fill="rgba(10,9,8,0.9)" stroke="${col}" stroke-opacity="0.55"/>
+    <text x="${x+w/2}" y="${y+30}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="${col}">${t1}</text>
+    <text x="${x+w/2}" y="${y+52}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.65)">${t2}</text>`;
+  const arr=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2-6}" y2="${y}" stroke="rgba(200,212,225,0.4)"/><polygon points="${x2-6},${y-4} ${x2},${y} ${x2-6},${y+4}" fill="rgba(200,212,225,0.4)"/>`;
+  const E='rgba(225,150,125,0.95)', T='rgba(150,180,210,0.95)';
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=`<div class="com-idea">${d.idea}</div>`;
+
+  h+=sec('schema');
+  h+=`<div style="margin-bottom:10px;"><svg viewBox="0 0 860 200" style="width:100%;height:auto;display:block;">
+    ${box(0,40,190,'BISOGNO','emotivo',E)}
+    ${arr(190,222,77)}
+    ${box(222,40,190,'PARTE TECNICA','esercizi · obiettivi · risultati',T)}
+    ${arr(412,444,77)}
+    ${box(444,40,190,'ESPERIENZA','vissuta in sala',E)}
+    ${arr(634,666,77)}
+    ${box(666,40,190,'MEMORIA','emotiva',E)}
+    <path d="M761,114 L761,160 L95,160 L95,120" fill="none" stroke="rgba(225,150,125,0.4)"/>
+    <polygon points="91,120 95,114 99,120" fill="rgba(225,150,125,0.4)"/>
+    <text x="428" y="182" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">la memoria alimenta il bisogno: il cliente torna, o non torna</text>
+  </svg></div>`;
+  h+=`<div class="com-list"><p>La parte tecnica va fatta bene, ma è il mezzo. Il cliente la percepisce mentre accade e non la ricorda come tale: ricorda come si è sentito. Vale come per l'atleta, che vuole vincere una gara ed è disposto a qualsiasi preparazione per riuscirci. Il sedentario funziona allo stesso modo: il motore è emotivo, e non si può aggirare.</p></div>`;
+
+  h+=sec('cosa dicono gli studi');
+  const ev=[
+    ['Decidere richiede l\'emozione','Pazienti con lesione della corteccia prefrontale ventromediale conservano l\'intelligenza ma decidono male nella vita quotidiana: non riescono a usare i segnali emotivi per orientare le scelte.','Damasio, Bechara'],
+    ['Gli obiettivi razionali reggono meno','Donne di mezza età con obiettivi di salute o di peso facevano meno attività, a 1 mese e a 1 anno, di chi cercava benessere e meno stress nella giornata.','Segar 2008, 2011'],
+    ['Resta la motivazione interna','La motivazione intrinseca predice meglio l\'aderenza a lungo termine. Un approccio utilitaristico, con l\'esercizio prescritto dall\'esterno, è indicato come possibile causa degli abbandoni.','Teixeira 2012'],
+    ['Il professionista freddo','Gli abbandoni vengono collegati anche a professionisti che usano approcci forzati e commerciali e vedono le persone solo come clienti.','Rodrigues 2018'],
+    ['Cosa si prova durante','Un miglioramento della risposta affettiva durante esercizio moderato è legato all\'attività futura.','Rhodes & Kates 2015'],
+    ['Picco e fine','Il ricordo di un\'esperienza dipende soprattutto dal momento più intenso e dalla chiusura, poco dalla durata. Chiudere la sessione scendendo di intensità migliora il piacere ricordato e quello previsto.','Kahneman; Redelmeier; Zenko 2016'],
+    ['Perché resta l\'emozione','L\'attivazione emotiva rinforza il consolidamento della memoria, attraverso l\'amigdala e gli ormoni dello stress.','McGaugh'],
+    ['Il ricordo decide la volta dopo','Le esperienze passate creano una valutazione automatica dell\'allenamento. Con stanchezza o una giornata pesante è lei a decidere se il cliente viene.','Brand & Ekkekakis 2018'],
+    ['Le piccole cose','Pochi secondi di comportamento non verbale di un insegnante predicevano le valutazioni di fine semestre. Nei chirurghi, il solo tono di voce distingueva chi aveva già subito cause.','Ambady 1993, 2002']
+  ];
+  h+=`<div class="mem-ev">${ev.map(([t,x,src])=>`<div><b>${t}</b><span>${x}</span><em>${src}</em></div>`).join('')}</div>`;
+
+  h+=sec('nel nostro sistema');
+  const sys=[
+    [`Protocolli autoregolanti`,`La soddisfazione viene dalla proprietà della scelta: in ${plink('open-floor','Open')} l'ordine e le reps, in ${plink('self','Self')} il posto di ogni famiglia (${nlink('proprieta','La Proprietà')}).`],
+    [`Preparazione fredda`,`Una sessione fatta solo di istruzioni operative lavora sulla parte tecnica e lascia scoperto il bisogno (${nlink('parlare-tacere','Parlare e Tacere')}; ${nlink('interocezione','"Fanne 10"')}).`],
+    [`Economia e fiducia`,`Il margine si riduce quando il cliente verifica che dopo sta meglio (${nlink('economia','Economia')}).`],
+    [`Governor`,`Il rilascio non si richiede: segue le evidenze accumulate (${nlink('governor','Central Governor')}).`],
+    [`Chiusura`,`Il cooldown come momento di feedback pesa sul ricordo (${nlink('warmup-cooldown','Warm-up / Cooldown')}).`]
+  ];
+  h+=`<div class="mem-sys">${sys.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
+
+  h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
+  h+=`</div></div>`;
+  return h;
+}
 
 function renderCom(id){
   const d=COM[id];
@@ -5249,7 +5303,7 @@ function renderCom(id){
 // ── COMUNICAZIONE · AGGANCI ───────────────────────────────────────────────────
 // Passaggi del file che riguardano la comunicazione, raggruppati per blocco.
 // n = nodo (o p = protocollo Sandbox), t = etichetta, q = testo da trovare nella pagina.
-const COM_IDS=['economia','mostrare-sentire','memoria','parlare-tacere','proprieta','triangolo'];
+const COM_IDS=['economia','mostrare-sentire','parlare-tacere','proprieta','memoria','triangolo'];
 const AGGANCI=[
   {b:'economia', n:'governor', t:'Il rilascio non si accelera con incoraggiamenti', q:'Non si accelera con incoraggiamenti'},
   {b:'economia', p:'open-floor', n:'sandbox', t:'Open · le reps minime non sono un obiettivo', q:'Le reps minime non sono un obiettivo'},
