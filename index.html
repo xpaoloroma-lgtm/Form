@@ -838,6 +838,25 @@ body::before{
 .com-card b{display:block;font-size:16px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(225,160,140,0.95);margin-bottom:6px;}
 .com-card span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.85);}
 .com-ag{margin-bottom:22px;}
+.com-needs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 28px;}
+.com-needs span{font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid;padding:4px 10px;cursor:pointer;border-radius:2px;}
+.com-needs span:hover{background:rgba(255,255,255,0.04);}
+.bis-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:14px;}
+.bis-col{border-top:2px solid;padding-top:14px;scroll-margin-top:80px;}
+.bis-col>b{display:block;font-size:15px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:8px;}
+.bis-col>p{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);margin:0 0 12px;min-height:66px;}
+.bis-r{padding:8px 6px;font-size:13px;font-weight:300;line-height:1.5;color:rgba(212,222,233,0.90);border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;}
+.bis-r:hover{background:rgba(255,255,255,0.04);}
+.bis-r span{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.50);margin-bottom:2px;}
+.bis-map{margin-bottom:30px;}
+.bis-mh,.bis-mr{display:grid;grid-template-columns:200px repeat(3,1fr);align-items:center;}
+.bis-mh span{font-size:11px;letter-spacing:2px;text-transform:uppercase;text-align:center;cursor:pointer;padding-bottom:8px;}
+.bis-mr{border-top:1px solid rgba(255,255,255,0.05);padding:9px 0;}
+.bis-mr span{text-align:center;}
+.bis-mr span:first-child{text-align:left;font-size:14px;color:rgba(212,222,233,0.90);cursor:pointer;}
+.bis-mr span:first-child:hover{color:#fff;}
+.bis-mr i{display:inline-block;width:9px;height:9px;border-radius:50%;}
+@media(max-width:700px){.bis-cols{grid-template-columns:1fr;}.bis-col>p{min-height:0;}.bis-mh,.bis-mr{grid-template-columns:120px repeat(3,1fr);}}
 .com-ag-h{font-size:15px;font-weight:500;margin-bottom:6px;}
 .com-ag-r{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:8px 10px;font-size:14px;font-weight:300;line-height:1.55;color:rgba(212,222,233,0.90);border-bottom:1px solid rgba(205,130,110,0.06);cursor:pointer;transition:background .15s;}
 .com-ag-r:hover{background:rgba(205,130,110,0.06);}
@@ -5204,6 +5223,7 @@ function renderMemoria(){
   const E='rgba(225,150,125,0.95)', T='rgba(150,180,210,0.95)';
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
+  h+=comNeeds('memoria');
 
   h+=sec('schema');
   h+=`<div style="margin-bottom:10px;"><svg viewBox="0 0 860 200" style="width:100%;height:auto;display:block;">
@@ -5243,6 +5263,7 @@ function renderMemoria(){
     [`Chiusura`,`Il cooldown come momento di feedback pesa sul ricordo (${nlink('warmup-cooldown','Warm-up / Cooldown')}).`]
   ];
   h+=`<div class="mem-sys">${sys.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
+  h+=comCross('memoria');
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
   h+=`</div></div>`;
@@ -5254,6 +5275,7 @@ function renderCom(id){
   const sec=t=>`<div class="com-sec">${t}</div>`;
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
+  h+=comNeeds(id);
   h+=sec('cosa succede');
   h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
   if(d.uscita){
@@ -5293,6 +5315,7 @@ function renderCom(id){
       <div class="no"><b>no</b>${f(d.no)}</div>
     </div>`;
   }
+  h+=comCross(id);
   h+=sec('collegamenti');
   h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
@@ -5344,15 +5367,53 @@ const AGGANCI=[
 function openNodeAt(i){
   const a=AGGANCI[i]; if(!a) return;
   if(a.p) openProtocol(a.p); else openNodeById(a.n);
+  seekText(a.q);
+}
+
+// ── COMUNICAZIONE · I TRE BISOGNI ───────────────────────────────────────────
+const BISOGNI=[
+  {k:'autonomia', nome:'Autonomia', col:'rgba(130,200,160,0.95)',
+   def:'Sentire che quello che si fa è scelto e condiviso, non imposto. Non è indipendenza: si può essere seguiti da vicino e sentirsi autonomi.'},
+  {k:'competenza', nome:'Competenza', col:'rgba(150,185,220,0.95)',
+   def:'Sentirsi capaci di fare quello che si sta facendo.'},
+  {k:'relazione', nome:'Relazione', col:'rgba(225,150,125,0.95)',
+   def:'Sentirsi considerati come persona da chi si ha accanto: in sala, dal PT.'}
+];
+// Passaggi dei blocchi della sezione, per bisogno. q = testo da trovare nel blocco.
+const PASSI=[
+  {k:'autonomia', b:'proprieta',      q:"L'esperienza deve restare del cliente", t:'Il PT dà strumenti e contesto, poi lascia gestire'},
+  {k:'autonomia', b:'proprieta',      q:'spazio sicuro, strumenti dentro', t:'Il recinto: gli strumenti li gestisce il cliente'},
+  {k:'autonomia', b:'economia',       q:'Un intervallo, non uno stop', t:'Le ripetizioni come intervallo: è il cliente a dire se è leggero'},
+  {k:'autonomia', b:'parlare-tacere', q:"Tacere dopo l'impegno", t:'Dopo lo sforzo il PT tace: sarà il cliente a cercarlo'},
+  {k:'autonomia', b:'triangolo',      q:'Salvatore → Premuroso', t:'Sostenere senza fare al posto del cliente'},
+
+  {k:'competenza', b:'economia',       q:'Il margine.', t:'Chiudere vicino a ciò che sa di poter gestire'},
+  {k:'competenza', b:'economia',       q:'Sopra soglia.', t:'Oltre la soglia si impara col tempo, non si pretende'},
+  {k:'competenza', b:'mostrare-sentire', q:'Autoimitazione.', t:'Dall\'imitazione del PT all\'imitazione di sé'},
+  {k:'competenza', b:'mostrare-sentire', q:'Sentire.', t:'Lo scarto tra previsto e sentito dice se lo sta facendo davvero'},
+  {k:'competenza', b:'proprieta',      q:'Fiducia in sé.', t:'La fonte più forte è riuscire in prima persona'},
+  {k:'competenza', b:'parlare-tacere', q:'Non sovraccaricare.', t:'Correggere ogni ripetizione lega il cliente alla voce del PT'},
+
+  {k:'relazione', b:'memoria',        q:'Il bisogno del cliente è emotivo', t:'Il bisogno è emotivo, la parte tecnica lo soddisfa'},
+  {k:'relazione', b:'memoria',        q:'Il professionista freddo', t:'Chi vede le persone solo come clienti'},
+  {k:'relazione', b:'economia',       q:'Cosa serve.', t:'Aiuto emotivo e fiducia nel PT'},
+  {k:'relazione', b:'parlare-tacere', q:'Picco e fine.', t:'Il ricordo è un momento vissuto insieme al PT'},
+  {k:'relazione', b:'parlare-tacere', q:'Il silenzio non è assenza.', t:'Vedere tutto e riconoscere il lavoro alla fine'},
+  {k:'relazione', b:'triangolo',      q:'Il PT non accetta nessuno dei due', t:'Né salvatore né aguzzino'}
+];
+const bis=k=>BISOGNI.find(x=>x.k===k);
+
+// Cerca un testo nel pannello aperto e ci porta la pagina.
+function seekText(q){
   let tries=0;
   const seek=()=>{
     const wrap=document.getElementById('dp-extras-wrap');
     let best=null;
     if(wrap){
       wrap.querySelectorAll('*').forEach(el=>{
-        if(el.offsetParent===null) return;
+        if(el.offsetParent===null||el.closest('.com-cross')) return;
         const tx=el.textContent||'';
-        if(tx.includes(a.q) && (!best || tx.length<=best.textContent.length)) best=el;
+        if(tx.includes(q) && (!best || tx.length<=best.textContent.length)) best=el;
       });
     }
     if(best){
@@ -5361,6 +5422,34 @@ function openNodeAt(i){
     } else if(++tries<12){ setTimeout(seek,150); }
   };
   setTimeout(seek,450);
+}
+function openPasso(i){ const a=PASSI[i]; if(!a) return; openNodeById(a.b); seekText(a.q); }
+function openBisogno(k){
+  openNodeById('comunicazione');
+  let tries=0;
+  const go=()=>{ const el=document.getElementById('bis-'+k);
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('com-hit'); void el.offsetWidth; el.classList.add('com-hit'); }
+    else if(++tries<12) setTimeout(go,150); };
+  setTimeout(go,450);
+}
+// In testa a ogni blocco: i bisogni che tocca.
+function comNeeds(id){
+  const ks=BISOGNI.filter(B=>PASSI.some(a=>a.b===id&&a.k===B.k));
+  if(!ks.length) return '';
+  return `<div class="com-needs">${ks.map(B=>`<span onclick="openBisogno('${B.k}')" style="color:${B.col};border-color:${B.col.replace('0.95','0.35')}">${B.nome}</span>`).join('')}</div>`;
+}
+// In fondo a ogni blocco: gli stessi bisogni negli altri blocchi.
+function comCross(id){
+  const ks=BISOGNI.filter(B=>PASSI.some(a=>a.b===id&&a.k===B.k));
+  if(!ks.length) return '';
+  let h=`<div class="com-sec">gli stessi bisogni negli altri blocchi</div><div class="com-cross">`;
+  ks.forEach(B=>{
+    h+=`<div class="com-ag"><div class="com-ag-h" style="color:${B.col}">${B.nome}</div>`;
+    PASSI.forEach((a,i)=>{ if(a.k!==B.k||a.b===id) return;
+      h+=`<div class="com-ag-r" onclick="openPasso(${i})"><span>${nodeMap[a.b].name}</span>${a.t}</div>`; });
+    h+=`</div>`;
+  });
+  return h+`</div>`;
 }
 
 // Striscia in fondo ai nodi che hanno agganci: porta ai blocchi di Comunicazione.
@@ -5374,10 +5463,33 @@ function comStrip(id){
 
 // Pagina d'ingresso della sezione
 function renderComIntro(){
-  const card=id=>`<div class="com-card" onclick="openNodeById('${id}')"><b>${nodeMap[id].name}</b><span>${COM[id].idea}</span></div>`;
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Questa sezione raccoglie la parte comunicativa, divisa nei blocchi del sottomenu.</div>`;
-  h+=`<div class="com-sec">agganci nel file</div>`;
+  h+=`<div class="com-idea" style="font-size:19px;">La sezione gira su tre bisogni: autonomia, competenza, relazione. Quando il PT li sostiene, la motivazione diventa del cliente e regge nel tempo.</div>`;
+
+  h+=`<div class="com-sec">i tre bisogni</div>`;
+  h+=`<div class="bis-cols">`;
+  BISOGNI.forEach(B=>{
+    h+=`<div class="bis-col" id="bis-${B.k}" style="border-top-color:${B.col.replace('0.95','0.55')}"><b style="color:${B.col}">${B.nome}</b><p>${B.def}</p>`;
+    PASSI.forEach((a,i)=>{ if(a.k!==B.k) return;
+      h+=`<div class="bis-r" onclick="openPasso(${i})"><span>${nodeMap[a.b].name}</span>${a.t}</div>`; });
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  h+=`<div class="com-list"><p>I tre bisogni si sostengono tra loro: per questo gli stessi blocchi tornano sotto bisogni diversi.</p></div>`;
+
+  h+=`<div class="com-sec">mappa</div>`;
+  h+=`<div class="bis-map"><div class="bis-mh"><span></span>${BISOGNI.map(B=>`<span style="color:${B.col}" onclick="openBisogno('${B.k}')">${B.nome}</span>`).join('')}</div>`;
+  COM_IDS.forEach(id=>{
+    h+=`<div class="bis-mr"><span onclick="openNodeById('${id}')">${nodeMap[id].name}</span>${BISOGNI.map(B=>{
+      const n=PASSI.filter(a=>a.b===id&&a.k===B.k).length;
+      return `<span>${n?`<i style="background:${B.col}"></i>`:''}</span>`;}).join('')}</div>`;
+  });
+  h+=`</div>`;
+
+  h+=`<div class="com-dato"><span>il dato</span>Una meta-analisi su 73 studi sperimentali nel campo della salute: gli interventi costruiti su questi tre bisogni producono cambiamenti piccoli-medi nella motivazione e nei comportamenti di salute. I cambiamenti di comportamento si associano alla motivazione autonoma e al sostegno ricevuto, non alla motivazione controllata. Nell'esercizio, una revisione sistematica indica come rilevante il sostegno all'autonomia da parte dei professionisti.</div>`;
+  h+=`<div class="com-fonti">Ryan R.M., Deci E.L. (2000) Am Psychol; (2017) Self-Determination Theory · Deci E.L., Ryan R.M. (2012) Int J Behav Nutr Phys Act — autonomia, non indipendenza · Ntoumanis N. et al. (2021) Health Psychol Rev · Teixeira P.J. et al. (2012) · Rodrigues F. et al. (2018) Front Psychol</div>`;
+
+  h+=`<div class="com-sec" style="margin-top:36px;">agganci nel file</div>`;
   h+=`<div class="com-list"><p style="font-size:14px;color:rgba(200,212,225,0.70);">Passaggi degli altri nodi che riguardano la comunicazione. Cliccando si apre il nodo sul passaggio.</p></div>`;
   COM_IDS.forEach(b=>{
     h+=`<div class="com-ag"><div class="com-ag-h">${nlink(b,nodeMap[b].name)}</div>`;
