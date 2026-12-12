@@ -811,7 +811,7 @@ body::before{
 .com-dato{margin:-12px 0 32px;padding:14px 18px;border-left:2px solid rgba(205,130,110,0.45);background:rgba(205,130,110,0.03);font-size:14px;font-weight:300;line-height:1.7;color:rgba(210,222,235,0.88);}
 .com-dato span{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.7);margin-bottom:6px;}
 .mem-sys{display:flex;flex-direction:column;gap:1px;background:rgba(150,180,210,0.08);margin-bottom:32px;}
-.mem-sys div{display:grid;grid-template-columns:190px 1fr;gap:16px;background:#0a0908;padding:12px 16px;}
+.mem-sys div{display:grid;grid-template-columns:260px 1fr;gap:16px;background:#0a0908;padding:12px 16px;}
 .mem-sys b{font-size:14px;font-weight:600;color:rgba(170,195,220,0.95);}
 .mem-sys span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);}
 @media(max-width:700px){.mem-sys div{grid-template-columns:1fr;gap:4px;}}
@@ -1248,7 +1248,7 @@ const nodes=[
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
-{id:'comunicazione',name:'Comunicazione',practicality:9.7,description:'',connections:[]},
+{id:'comunicazione',name:'Nella testa del cliente',practicality:9.7,description:'',connections:[]},
 {id:'memoria',name:'Memoria Emotiva',practicality:9.2,description:'',connections:[]},
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
@@ -5116,27 +5116,29 @@ function sbxlink(){
 }
 const COM = {
   'memoria': {
-    idea: 'Il bisogno del cliente è emotivo. La tecnica è il mezzo con cui gli rispondi.',
+    idea: 'Il cliente torna se si ricorda che è stato bene.',
     custom: true,
-    fonti: ['Salmoni A.W., Schmidt R.A., Walter C.B. (1984) Psychol Bull — ipotesi della guida','Guadagnoli M.A., Kohl R.M. (2001) J Mot Behav — stima dell\'errore e feedback'],
-    link: ['motivazione','warmup-cooldown','interocezione']
+    fonti: ['Brand R., Ekkekakis P. (2018) German J Exerc Sport Res — teoria affettivo-riflessiva','Kahneman D. et al. (1993) Psychol Sci — picco e fine','Zenko Z., Ekkekakis P., Ariely D. (2016) J Sport Exerc Psychol','Salmoni A.W., Schmidt R.A., Walter C.B. (1984) Psychol Bull — ipotesi della guida','Guadagnoli M.A., Kohl R.M. (2001) J Mot Behav — stima dell\'errore e feedback'],
+    link: ['comunicazione','triangolo','warmup-cooldown']
   },
 
   'triangolo': {
-    idea: 'Il cliente prova a metterti nel ruolo di salvatore o di persecutore. Non accetti nessuno dei due.',
+    idea: 'Davanti al self-handicapping il trainer ha due risposte sbagliate. Sono due ruoli del triangolo di Karpman.',
     succede: [
-      `<b>I ruoli.</b> Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte quasi sempre da vittima. Non lo fa per cattiveria. È una difesa, ed è comoda.`,
-      `<b>La rotazione.</b> Se accetti un ruolo, il triangolo comincia a girare. Il salvatore si stanca e diventa persecutore. La vittima, a quel punto, accusa chi la salvava.`,
-      `<b>Il costo.</b> Se non lo riconosci subito, il conto arriva dopo. È lo schema dei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, tu gestore del suo comfort.`
+      `<b>Da dove nasce.</b> Il cliente con un giudice esterno (livello 3) arriva con l'alibi pronto (livello 5, self-handicapping). Si mette nel ruolo di Vittima e ti consegna la scelta: salvarlo o condannarlo. Non lo fa per cattiveria. È una difesa, ed è comoda.`,
+      `<b>Il Salvatore.</b> Accetta l'alibi e toglie lo stimolo: «allora oggi lasciamo perdere». Davanti a una sensazione normale, togliere lo stimolo gli conferma che era un pericolo (${nlink('tre-muri','5 Muri')}).`,
+      `<b>Il Persecutore.</b> Contesta l'alibi: «ma dai, hai dormito benissimo». Il cliente lo deve difendere, e ne costruisce un altro.`,
+      `<b>La rotazione.</b> In tutti e due i ruoli il trainer fa il giudice. E il triangolo gira: il salvatore si stanca e diventa persecutore, la vittima accusa chi la salvava.`,
+      `<b>L'uscita.</b> Quella del livello 5: prendi l'alibi come un dato, adatti la sessione, non togli lo stimolo. Il giudice non lo fai: chiedi a lui com'è andata (${nlink('memoria','Memoria Emotiva')}).`
     ],
     alert: [
-      ['Ti classifica', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.']],
-      ['Ti consegna la scelta', ['Decidi tu, io mi fido.', 'Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
-      ['Si chiude', ['Io sono fatto così.', 'Oggi non ce la faccio, ma non è colpa mia.']]
+      ['Ti offre il Salvatore', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.', 'Decidi tu, io mi fido.']],
+      ['Ti consegna la scelta', ['Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
+      ['L\'alibi pronto', ['Stanotte non ho dormito.', 'Oggi non ce la faccio, ma non è colpa mia.', 'Io sono fatto così.']]
     ],
-    alertNota: `Ogni frase ti lascia due uscite: salvarlo o condannarlo. Tutte e due gli confermano il ruolo di vittima, e in tutte e due ti sei preso il ruolo di giudice (${nlink('comunicazione','Comunicazione')}).`,
-    fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico'],
-    link: ['tre-muri','motivazione']
+    alertNota: `Ogni frase ti lascia due uscite: salvarlo o condannarlo. Tutte e due gli confermano il ruolo di vittima, e in tutte e due ti sei preso il ruolo di giudice (${nlink('comunicazione','Nella testa del cliente')}).`,
+    fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico', 'Berglas S., Jones E.E. (1978) — self-handicapping'],
+    link: ['comunicazione','tre-muri','memoria']
   }
 };
 
@@ -5144,25 +5146,23 @@ const COM = {
 function renderMemoria(){
   const d=COM['memoria'];
   const sec=t=>`<div class="com-sec">${t}</div>`;
-  const box=(x,t1,t2,col)=>`<rect x="${x}" y="40" width="190" height="74" rx="3" fill="rgba(10,9,8,0.9)" stroke="${col}" stroke-opacity="0.55"/>
-    <text x="${x+95}" y="70" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="${col}">${t1}</text>
-    <text x="${x+95}" y="92" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.65)">${t2}</text>`;
-  const arr=(x1,x2)=>`<line x1="${x1}" y1="77" x2="${x2-6}" y2="77" stroke="rgba(200,212,225,0.4)"/><polygon points="${x2-6},73 ${x2},77 ${x2-6},81" fill="rgba(200,212,225,0.4)"/>`;
-  const E='rgba(225,150,125,0.95)', T='rgba(150,180,210,0.95)';
+  const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
+  const NT=nlink('comunicazione','Nella testa del cliente');
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
 
-  h+=sec('schema');
-  h+=`<div style="margin-bottom:10px;"><svg viewBox="0 0 860 200" style="width:100%;height:auto;display:block;">
-    ${box(0,'BISOGNO','emotivo',E)}${arr(190,222)}
-    ${box(222,'PARTE TECNICA','esercizi · obiettivi · risultati',T)}${arr(412,444)}
-    ${box(444,'ESPERIENZA','vissuta in sala',E)}${arr(634,666)}
-    ${box(666,'MEMORIA','emotiva',E)}
-    <path d="M761,114 L761,160 L95,160 L95,120" fill="none" stroke="rgba(225,150,125,0.4)"/>
-    <polygon points="91,120 95,114 99,120" fill="rgba(225,150,125,0.4)"/>
-    <text x="428" y="182" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">la memoria decide se il cliente torna</text>
-  </svg></div>`;
-  const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
+  h+=sec('il meccanismo');
+  h+=`<div class="com-list"><p>Ogni sessione lascia un'associazione automatica con l'allenamento: piacevole o spiacevole. Quando il cliente decide se venire lavorano due cose insieme. Il ragionamento: «so che mi fa bene». L'associazione: «come mi sento all'idea». Nei giorni in cui è stanco, stressato o di corsa il ragionamento perde peso, e decide l'associazione (Brand ed Ekkekakis).</p><p>È lo zoom sul giro di ${NT}: ogni livello lascia la sua traccia.</p></div>`;
+
+  h+=sec('dove si forma');
+  const dv=[
+    ['Livello 1 · il bisogno di valere','Ogni segnale di accettazione o di rifiuto, anche minimo. Il non verbale del trainer arriva prima delle parole.'],
+    ['Livello 4 · la lettura della richiesta','Quello che gli è già riuscito. La stima della volta dopo si costruisce lì sopra.'],
+    ['Livelli 3 e 7 · il giudice e il verdetto','«Ho sbagliato, e lui l\'ha visto», oppure «ce l\'ho fatta».'],
+    ['La chiusura',`Di una sessione si ricordano soprattutto il momento più duro e la fine, poco la durata (Kahneman). A parità di lavoro, una sessione che chiude scendendo di intensità viene ricordata come più piacevole (Zenko 2016). Il ${nlink('warmup-cooldown','cooldown')} è l'ultima cosa che vive.`]
+  ];
+  h+=`<div class="mem-sys">${dv.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
+
   h+=sec('"gliel\'ho detto cento volte"');
   h+=`<div class="com-list">
     ${p('Il cliente che non capisce.',`Ripeti la stessa indicazione per la decima volta e pensi che non capisca. Può darsi. Una sensibilità corporea bassa (${nlink('interocezione','interocezione')}) e un forte risparmio di energia bastano a rendere scadente un'esecuzione. Ma qui non lavoriamo per la prestazione.`)}
@@ -5170,7 +5170,7 @@ function renderMemoria(){
   </div>`;
   h+=sec('il giudice');
   h+=`<div class="com-list">
-    ${p('Il giudice è fuori.',`Mentre prova, il sedentario non ascolta il corpo. Guarda te e aspetta il verdetto. L'attenzione è tutta lì, e l'istruzione resta fuori. Come capire chi giudica: ${nlink('comunicazione','Comunicazione')}.`)}
+    ${p('Il giudice è fuori.',`Mentre prova, il sedentario non ascolta il corpo. Guarda te e aspetta il verdetto. L'attenzione è tutta lì, e l'istruzione resta fuori. Come capire chi giudica: ${NT}, livello 3.`)}
     ${p('Resta il verdetto.','Del momento gli rimane «ho sbagliato, e lui l\'ha visto». Ogni correzione ripetuta gli conferma che il giudice sei tu. Alla lunga si espone sempre meno.')}
   </div>`;
   h+=sec('costruire il giudice interno');
@@ -5195,9 +5195,11 @@ function renderCom(id){
     const col='rgba(225,120,105,0.90)';
     const pt=(x,y,l,ty)=>`<circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${ty}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${l}</text>`;
     h+=sec('schema');
-    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 400 250" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">
+    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 400 256" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">
       <polygon points="200,40 70,200 330,200" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
       ${pt(200,40,'Vittima',24)}${pt(70,200,'Salvatore',226)}${pt(330,200,'Persecutore',226)}
+      <text x="200" y="244" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.6)">toglie lo stimolo · contesta l'alibi</text>
+      <text x="200" y="150" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">uscita: non fare il giudice</text>
     </svg></div>`;
     h+=sec('frasi di alert');
     h+=`<div class="com-alert">${d.alert.map(([t,fr])=>`<div><b>${t}</b>${fr.map(f=>`<span>"${f}"</span>`).join('')}</div>`).join('')}</div>`;
@@ -5281,7 +5283,7 @@ function seekText(q){
 function comStrip(id){
   const items=AGGANCI.map((a,i)=>({...a,i})).filter(a=>a.n===id);
   if(!items.length) return '';
-  return `<div class="com-strip"><div class="com-strip-h">Comunicazione</div>${
+  return `<div class="com-strip"><div class="com-strip-h">Nella testa del cliente</div>${
     items.map(a=>`<div class="com-strip-r"><span class="com-strip-t">${a.t}</span><span class="com-strip-a">→ ${nlink(a.b,nodeMap[a.b].name)}</span></div>`).join('')
   }</div>`;
 }
@@ -5306,7 +5308,7 @@ function renderComIntro(){
   });
   h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
   h+=`</div>`;
-  h+=`<div class="com-sec">nella testa del cliente</div>`;
+  h+=`<div class="com-sec">i sette livelli</div>`;
   const tags=a=>`<div class="nt-tags">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
   const liv=[
     ['Il bisogno di valere',
@@ -5477,7 +5479,7 @@ function renderTreMuri(){
 
 
   h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
-    +"Comunicazione: "+nlink('triangolo','Il Triangolo')
+    +"Nella testa del cliente: "+nlink('triangolo','Il Triangolo')
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
