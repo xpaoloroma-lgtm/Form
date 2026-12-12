@@ -1234,9 +1234,9 @@ const nodes=[
 
 
 {id:'steady-state',name:'Aeros',practicality:5,description:'Lo steady state è la condizione in cui frequenza cardiaca, VO₂ e lattato smettono di salire, perché il lattato prodotto è pari a quello smaltito. Si raggiunge solo sotto LT1 e richiede 2-3 minuti di lavoro costante alla stessa intensità.',connections:[]},
-{id:'buffer',name:'Buffer Capacity',practicality:3,description:'Capacità del muscolo di tamponare H⁺ prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Sedentario ~164 mmol, allenato ~194 mmol (+18%). Prerequisito chimico di ipertrofia e forza — l\'acidosi inibisce mTORC1 (il principale segnale intracellulare che avvia la sintesi proteica muscolare) e accorcia la finestra anabolica.',connections:[]},
-{id:'lactate-shuttle',name:'Lactate Shuttle',practicality:3,description:'Il lattato prodotto dalla glicolisi viene redistribuito e ossidato da fibre lente, cuore e fegato (Brooks 1984). Il bruciore è H⁺, non lattato. La sequenza degli esercizi determina dove il lattato si accumula e con che velocità viene smaltito.',connections:[]},
-{id:'capillarizzazione',name:'Capillarizzazione',practicality:2,description:'La rete di vasi microscopici dove avviene lo scambio reale: O₂, nutrienti, lattato, CO₂. Il sedentario ha 1 capillare ogni 3-4 fibre — distanza di diffusione doppia rispetto all\'allenato. Lo stimolo principale non è l\'intensità: è il tempo con flusso ematico sostenuto nel muscolo target.',connections:[]},
+{id:'buffer',name:'Buffer Capacity',practicality:3,description:'Il buffer è la capacità del muscolo di tamponare gli ioni H⁺ prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Nel sedentario è di circa 164 mmol, nella persona allenata di circa 194 mmol (+18%). È una condizione chimica necessaria per ipertrofia e forza: l\'acidosi inibisce mTORC1, il principale segnale che avvia la sintesi proteica nel muscolo, e accorcia il tempo utile alla crescita.',connections:[]},
+{id:'lactate-shuttle',name:'Lactate Shuttle',practicality:3,description:'Il lattato prodotto dalla glicolisi non resta nel muscolo: viene redistribuito e usato come carburante dalle fibre lente, dal cuore e dal fegato (Brooks, 1984). Il bruciore è causato dagli ioni H⁺, non dal lattato. L\'ordine degli esercizi decide dove il lattato si accumula e quanto velocemente viene smaltito.',connections:[]},
+{id:'capillarizzazione',name:'Capillarizzazione',practicality:2,description:'I capillari sono la rete di vasi microscopici in cui avviene lo scambio vero e proprio: ossigeno, nutrienti, lattato e CO₂. Il sedentario ha 1 capillare ogni 3-4 fibre, quindi una distanza di diffusione doppia rispetto alla persona allenata. Lo stimolo principale per aumentarli non è l\'intensità, ma il tempo in cui il muscolo riceve un flusso di sangue elevato.',connections:[]},
 {id:'base-aerobica',name:'Base Aerobica',practicality:6,description:'Volume a bassa intensità nel tempo: cresce la rete capillare, i mitocondri, l\'efficienza del cuore. È il prerequisito silenzioso — senza non c\'è intensità che regga.',connections:[]},
 
 {id:'recupero-epoc',name:'Recupero & EPOC',practicality:3,description:'Costo metabolico del ripristino dell\'omeostasi cellulare post-esercizio: PCr (fosfocreatina — la riserva energetica immediata del muscolo, esauribile in 8-15 secondi di sforzo massimale, ricostituibile in 2-3 minuti di riposo), mioglobina, lattato, temperatura, ormoni. Non è un meccanismo brucia-grassi — è il costo di ritornare al basale. Rappresenta il 6-15% del costo energetico della sessione.',connections:[]},
@@ -2066,10 +2066,10 @@ function renderLactateShuttle(){
 
   // sensazioni: lattato vs H+
   var sensations=[
-    {cause:"H&#x207A; che abbassa il pH intracellulare",feel:"Bruciore muscolare",note:"Non &egrave; il lattato &mdash; il lattato si sta gi&agrave; smaltendo. &Egrave; l'acidosi da H&#x207A; che blocca i cross-bridge actina-miosina (il meccanismo molecolare della contrazione: le teste della miosina si agganciano all'actina e tirano &mdash; quando il pH scende troppo questo aggancio diventa meno efficiente)."},
-    {cause:"Accumulo di Pi (fosfato inorganico) da idrolisi ATP",feel:"Pesantezza, perdita di potenza",note:"Il Pi inibisce direttamente il rilascio di Ca&#178;&#x207A; dal reticolo sarcoplasmatico (il sistema di membrane interne alla fibra muscolare che immagazzina e rilascia calcio per innescare la contrazione). La contrazione diventa meno efficiente anche prima che l'acidosi diventi critica."},
-    {cause:"Chemocettori periferici che rilevano H&#x207A; e CO&#8322;",feel:"Affanno, urgenza respiratoria",note:"Il sistema ventilatorio cerca di eliminare CO&#8322; per compensare l'acidosi. &Egrave; per questo che il respiro accelera prima di quanto la FC giustifichi."},
-    {cause:"Governor che legge i segnali afferenti",feel:"Sensazione di non poter continuare",note:"Il cervello frena il reclutamento muscolare prima che il deficit sia reale. La fatica percepita precede il collasso periferico di 20-30 secondi."}
+    {cause:"H&#x207A; che abbassa il pH intracellulare",feel:"Bruciore muscolare",note:"Non &egrave; il lattato, che nel frattempo viene gi&agrave; smaltito. &Egrave; l'acidosi da H&#x207A;, che rende meno efficienti i ponti actina-miosina. Questi ponti sono il meccanismo della contrazione: le teste della miosina si agganciano all'actina e la tirano, e quando il pH scende troppo l'aggancio funziona peggio."},
+    {cause:"Accumulo di Pi (fosfato inorganico) da idrolisi ATP",feel:"Pesantezza, perdita di potenza",note:"Il fosfato inorganico (Pi) riduce il rilascio di calcio dal reticolo sarcoplasmatico, cio&egrave; il sistema di membrane all'interno della fibra che conserva il calcio e lo libera per avviare la contrazione. Per questo la contrazione diventa meno efficiente anche prima che l'acidosi diventi critica."},
+    {cause:"Chemocettori periferici che rilevano H&#x207A; e CO&#8322;",feel:"Affanno, urgenza respiratoria",note:"Il sistema respiratorio cerca di eliminare CO&#8322; per compensare l'acidosi. Per questo il respiro accelera prima di quanto farebbe pensare la frequenza cardiaca."},
+    {cause:"Governor che legge i segnali afferenti",feel:"Sensazione di non poter continuare",note:"Il cervello riduce il reclutamento muscolare prima che il deficit diventi reale. La fatica percepita arriva 20-30 secondi prima del cedimento del muscolo."}
   ];
 
   var sensHtml="";
@@ -2093,21 +2093,21 @@ function renderLactateShuttle(){
       title:"Stesso distretto consecutivo",
       color:"rgba(200,120,120,0.75)",
       badge:"accumulo locale",
-      meccanismo:"Il lattato locale non ha dove andare: le fibre lente sono gi&agrave; sature, il flusso ematico locale &egrave; parzialmente occluso dalla contrazione (pressione intramuscolare >30 mmHg = collasso capillare), i capillari adiacenti non riescono a portare via i metaboliti abbastanza velocemente.",
-      flusso:"Durante la contrazione muscolare la pressione intramuscolare supera quella di perfusione capillare. Il sangue entra nel muscolo durante il rilassamento, non durante la contrazione &mdash; con serie consecutive sullo stesso distretto la finestra di perfusione si riduce.",
-      vantaggio:"Stimolo glicolitico locale massimo. Tensione meccanica sostenuta. Stimolo ipertrofico elevato se il volume &egrave; gestito.",
-      svantaggio:"H&#x207A; si accumula rapidamente. Il buffer locale si satura prima (senza capillarizzazione sufficiente). La clearance dipende solo dal flusso inter-serie &mdash; che &egrave; lento nel sedentario.",
-      ptNote:"Il cedimento tecnico precoce sulle serie finali non &egrave; mancanza di forza &mdash; &egrave; acidosi locale. Aumentare il recupero, non il carico."
+      meccanismo:"Il lattato prodotto nel muscolo non ha dove andare: le fibre lente sono gi&agrave; sature, il flusso di sangue &egrave; in parte bloccato dalla contrazione (sopra i 30 mmHg di pressione nel muscolo i capillari si chiudono) e i capillari vicini non riescono a portare via i prodotti del metabolismo abbastanza in fretta.",
+      flusso:"Durante la contrazione la pressione all'interno del muscolo supera quella dei capillari. Il sangue entra nel muscolo durante il rilassamento, non durante la contrazione: con serie consecutive sullo stesso distretto, il tempo in cui il muscolo riceve sangue si riduce.",
+      vantaggio:"Lo stimolo glicolitico locale &egrave; massimo e la tensione meccanica &egrave; prolungata. Se il volume &egrave; gestito bene, lo stimolo per l'ipertrofia &egrave; elevato.",
+      svantaggio:"Gli H&#x207A; si accumulano rapidamente e, se i capillari non sono sufficienti, il buffer locale si satura prima. Lo smaltimento dipende solo dal flusso di sangue tra una serie e l'altra, che nel sedentario &egrave; lento.",
+      ptNote:"Se la tecnica cede nelle ultime serie, il problema non &egrave; la forza ma l'acidosi locale. Aumenta il recupero, non il carico."
     },
     {
       title:"Cambio di distretto",
       color:"rgba(120,200,150,0.75)",
       badge:"clearance attiva",
-      meccanismo:"Il distretto appena lavorato entra in perfusione attiva: il cuore pompa sangue verso i muscoli a riposo, il lattato locale viene ceduto al circolo sistemico e distribuito ai consumer attivi (cuore, altri muscoli, fegato). Il distretto successivo parte con H&#x207A; locale basso.",
-      flusso:"Con upper-lower alternati, quando il lower lavora il flusso aumenta verso le gambe. Il upper, ora a riposo, riceve perfusione piena &mdash; il lattato locale viene washout. Alla stazione successiva il buffer locale &egrave; parzialmente ricostituito.",
-      vantaggio:"Clearance locale attiva durante il recupero funzionale. H&#x207A; sistemico distribuito su pi&ugrave; consumer. Volume totale pi&ugrave; alto a parit&agrave; di qualit&agrave; tecnica.",
-      svantaggio:"Lo stimolo glicolitico locale &egrave; inferiore per singola stazione. Se il circuito &egrave; molto lungo il lattato sistemico si accumula comunque. Il cuore lavora di pi&ugrave; per redistribuire.",
-      ptNote:"L'upper-lower non &egrave; una regola estetica &mdash; &egrave; una scelta metabolica. Favorisce il volume e la qualit&agrave; tecnica a scapito dello stimolo glicolitico locale puro."
+      meccanismo:"Il distretto appena lavorato riceve di nuovo sangue: il cuore lo spinge verso i muscoli a riposo, e il lattato prodotto viene ceduto alla circolazione e distribuito ai tessuti che lo usano (cuore, altri muscoli, fegato). Il distretto successivo parte con pochi H&#x207A; locali.",
+      flusso:"Alternando parte alta e parte bassa del corpo, quando lavorano le gambe il flusso di sangue aumenta verso le gambe, mentre la parte alta, ora a riposo, riceve sangue pienamente e smaltisce il lattato. Alla stazione successiva il buffer locale &egrave; in parte ricostituito.",
+      vantaggio:"Lo smaltimento locale continua durante il recupero, e gli H&#x207A; vengono distribuiti su pi&ugrave; tessuti. A parit&agrave; di qualit&agrave; tecnica si riesce a fare pi&ugrave; volume totale.",
+      svantaggio:"Lo stimolo glicolitico locale di ogni stazione &egrave; minore. Se il circuito &egrave; molto lungo il lattato nel sangue si accumula comunque, e il cuore lavora di pi&ugrave; per redistribuirlo.",
+      ptNote:"Alternare parte alta e parte bassa non &egrave; una regola di forma, ma una scelta metabolica: favorisce volume e qualit&agrave; tecnica, a scapito dello stimolo glicolitico locale."
     }
   ];
 
@@ -2140,18 +2140,18 @@ function renderLactateShuttle(){
   var pressHtml=""
     +"<div style='margin-bottom:10px;padding:14px 16px;background:rgba(0,0,0,0.15);border-left:2px solid rgba(180,130,200,0.40);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(180,130,200,0.60);margin-bottom:6px;'>Pressione intramuscolare e perfusione</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Durante la contrazione la pressione intramuscolare supera 30 mmHg e comprime i capillari &mdash; il flusso ematico si blocca. Questo &egrave; fisiologico e non dannoso, ma ha una conseguenza diretta: i metaboliti (lattato, H&#x207A;, CO&#8322;) non vengono rimossi durante la serie, solo nei secondi di rilassamento tra le ripetizioni e nel rest. La clearance dipende dalla densit&agrave; capillare: pi&ugrave; capillari = pi&ugrave; superficie di scambio nelle finestre di perfusione.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Durante la contrazione la pressione all'interno del muscolo supera i 30 mmHg e comprime i capillari, per cui il flusso di sangue si interrompe. &Egrave; un fenomeno normale e non dannoso, ma ha una conseguenza diretta: lattato, H&#x207A; e CO&#8322; non vengono rimossi durante la serie, ma solo nei secondi di rilassamento tra una ripetizione e l'altra e durante il recupero. Lo smaltimento dipende quindi dal numero di capillari: pi&ugrave; capillari significano pi&ugrave; superficie di scambio nei momenti in cui il sangue passa.</div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-left:2px solid rgba(100,180,220,0.40);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(100,180,220,0.60);margin-bottom:6px;'>Capillarizzazione come infrastruttura dello shuttle</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Il lattate shuttle funziona solo se i capillari sono abbastanza densi da creare una rete di scambio efficiente. Il sedentario ha una densit&agrave; capillare ridotta del 20-40% rispetto all'allenato: il lattato prodotto localmente rimane pi&ugrave; a lungo nel muscolo prima di essere ceduto al circolo. Otto-dodici settimane di volume aerobico a bassa intensit&agrave; costruiscono questa infrastruttura. &Egrave; la ragione principale per cui la base aerobica migliora la qualit&agrave; del lavoro di forza &mdash; non solo la condizione generale.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Il lactate shuttle funziona solo se i capillari sono abbastanza numerosi da formare una rete di scambio efficiente. Il sedentario ha il 20-40% di capillari in meno rispetto alla persona allenata, per cui il lattato prodotto resta pi&ugrave; a lungo nel muscolo prima di passare nel sangue. Questa rete si costruisce con 8-12 settimane di volume aerobico a bassa intensit&agrave;, ed &egrave; il motivo principale per cui la base aerobica migliora anche la qualit&agrave; del lavoro di forza.</div>"
     +"</div>";
 
   var h="<div class='substrati-section'>";
 
   // ── intro ──
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"Il lattato prodotto dalla glicolisi non &egrave; uno scarto &mdash; viene ceduto al sangue e usato come carburante da muscoli lenti, cuore e fegato (Brooks 1984). Il bruciore non &egrave; lattato: &egrave; causato dagli H&#x207A; co-prodotti dalla glicolisi. La distinzione &egrave; operativa: il lattato si smaltisce continuamente durante l'esercizio, gli H&#x207A; si accumulano quando la produzione supera la capacit&agrave; di tamponamento (→ Buffer Capacity)."
+    +"Il lattato prodotto dalla glicolisi non &egrave; uno scarto: passa nel sangue e viene usato come carburante dalle fibre lente, dal cuore e dal fegato (Brooks, 1984). Il bruciore non &egrave; causato dal lattato, ma dagli H&#x207A; che la glicolisi produce insieme al lattato. La distinzione ha conseguenze pratiche: il lattato viene smaltito continuamente durante l'esercizio, mentre gli H&#x207A; si accumulano quando la produzione supera la capacit&agrave; di tamponarli (vedi Buffer Capacity)."
     +"</div>";
 
   // ── destino ──
@@ -2160,7 +2160,7 @@ function renderLactateShuttle(){
     +barSvg
     +clearHtml
     +"<div style='margin-top:14px;padding:12px 16px;background:rgba(200,160,100,0.05);border-left:2px solid rgba(200,160,100,0.30);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,180,0.75);line-height:1.60;'>"
-    +"Il cuore &egrave; il consumer pi&ugrave; efficiente: preferisce il lattato al glucosio durante l'esercizio perch&eacute; lo ossidat con resa energetica superiore e senza produrre H&#x207A; aggiuntivi. Un cuore ben allenato trasforma il lattato sistemico in un vantaggio, non in un problema."
+    +"Il cuore &egrave; il tessuto che usa il lattato in modo pi&ugrave; efficiente: durante l'esercizio lo preferisce al glucosio, perch&eacute; ne ricava pi&ugrave; energia senza produrre altri H&#x207A;. Un cuore allenato trasforma quindi il lattato in circolo in una risorsa."
     +"</div>"
     +"</div>";
 
@@ -2174,7 +2174,7 @@ function renderLactateShuttle(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Stesso distretto vs cambio distretto","rgba(180,195,210,0.85)","la scelta metabolica nella sequenza")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Ogni scelta di sequenza &egrave; una scelta su dove il lattato si accumula, come si distribuisce e quanto velocemente viene smaltito. Non esiste una regola universale &mdash; esiste un obiettivo."
+    +"Ogni scelta di sequenza decide dove il lattato si accumula, come si distribuisce e quanto velocemente viene smaltito. Non esiste una regola valida per tutti: la sequenza si sceglie in base all'obiettivo."
     +"</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>"
     +compHtml
@@ -2262,20 +2262,20 @@ function renderBuffer(){
   var upstreamHtml=""
     +"<div style='margin-bottom:10px;padding:14px 16px;background:rgba(0,0,0,0.15);border-left:3px solid rgba(200,175,90,0.50);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(200,175,90,0.60);margin-bottom:8px;'>Ipertrofia</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Il muscolo cresce quando riceve il segnale meccanico giusto in un ambiente chimico stabile. Se il pH &egrave; basso, le risorse cellulari vanno alla riparazione del danno da acidosi &mdash; non alla crescita. Il sedentario che arriva alle ultime serie gi&agrave; in acidosi &egrave; in condizioni in cui il volume non pu&ograve; costruire: le risorse vanno a gestire l'acidosi, non a crescere.</div><div style='margin-top:12px;padding:14px 18px;background:rgba(180,195,210,0.03);border:1px solid rgba(180,195,210,0.10);border-radius:2px;'><div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(195,210,225,0.80);margin-bottom:10px;'>NOTA TECNICA</div><div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.80);line-height:1.80;'>Il danno muscolare &egrave; uno dei tre meccanismi dell'ipertrofia &mdash; insieme a tensione meccanica e stress metabolico. In linea di principio, danno &rarr; riparazione &rarr; crescita. Il problema &egrave; che funziona cos&igrave; solo se due condizioni sono soddisfatte: il danno deve essere dentro un range che il corpo riesce a riparare costruttivamente, e l'ambiente anabolico deve essere intatto per trasformare la riparazione in crescita. Con buffer saturo entrambe si rompono. Il danno c'&egrave; stato &mdash; le fibre si sono rotte come dovevano. Ma le risorse proteiche disponibili bastano appena a rimettere a posto quello che si &egrave; rotto, senza avanzarne per costruire sopra. La riparazione avviene, ma senza surplus anabolico: il muscolo torna come era, non pi&ugrave; grande. L'acidosi sopprime mTOR e riduce il pool proteico disponibile esattamente nel momento in cui servirebbe. Nel sedentario nelle prime ~10 sessioni questo avviene gi&agrave; in condizioni normali (Damas 2018: MPS quasi interamente riparativa). Con acidosi aggiunta il rapporto segnale/rumore si inverte ulteriormente: pi&ugrave; danno, meno segnale di crescita, meno capacit&agrave; di trasformarlo in adattamento.</div></div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Il muscolo cresce quando riceve lo stimolo meccanico adatto in un ambiente chimico stabile. Se il pH &egrave; basso, la cellula usa le sue risorse per riparare il danno da acidosi, e non per crescere. Un sedentario che arriva alle ultime serie gi&agrave; in acidosi si trova quindi in una condizione in cui il volume di lavoro non produce crescita.</div><div style='margin-top:12px;padding:14px 18px;background:rgba(180,195,210,0.03);border:1px solid rgba(180,195,210,0.10);border-radius:2px;'><div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(195,210,225,0.80);margin-bottom:10px;'>NOTA TECNICA</div><div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;font-style:italic;color:rgba(195,210,225,0.80);line-height:1.80;'>Il danno muscolare &egrave; uno dei tre meccanismi dell'ipertrofia, insieme alla tensione meccanica e allo stress metabolico. In teoria la sequenza &egrave; danno, riparazione, crescita. Funziona per&ograve; solo a due condizioni: il danno deve restare entro un livello che il corpo riesce a riparare, e l'ambiente chimico deve permettere di trasformare la riparazione in crescita. Con il buffer saturo vengono meno entrambe. Le fibre si danneggiano come previsto, ma le proteine disponibili bastano appena a riparare il danno e non ne avanzano per costruire: il muscolo torna come prima, senza diventare pi&ugrave; grande. L'acidosi infatti blocca mTOR e riduce le proteine disponibili proprio quando servirebbero. Nel sedentario, nelle prime 10 sessioni circa, questo succede gi&agrave; in condizioni normali: la sintesi proteica serve quasi tutta alla riparazione (Damas, 2018). Se si aggiunge l'acidosi, la situazione peggiora: pi&ugrave; danno, meno segnale di crescita e meno capacit&agrave; di trasformarlo in adattamento.</div></div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-left:3px solid rgba(100,180,220,0.50);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(100,180,220,0.60);margin-bottom:8px;'>Forza</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Il cedimento tecnico a met&agrave; serie non &egrave; quasi mai un problema di forza. &Egrave; chimica: quando il pH scende abbastanza, il muscolo non riesce a contrarsi con la stessa efficienza anche se ha ancora energia disponibile. Il cliente che crolla sulla quinta ripetizione di un esercizio che dovrebbe farne dieci ha il buffer saturo, non i muscoli deboli. Aumentare il carico non risolve &mdash; aumenta il problema.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Quando la tecnica cede a met&agrave; serie, quasi mai il problema &egrave; la forza. &Egrave; un problema chimico: quando il pH scende abbastanza, il muscolo non riesce a contrarsi con la stessa efficienza, anche se ha ancora energia disponibile. Un cliente che crolla alla quinta ripetizione di un esercizio da dieci ha il buffer saturo, non i muscoli deboli. Aumentare il carico, in questo caso, peggiora il problema.</div>"
     +"</div>";
 
   // ── HIIT per il sedentario: logica del dosaggio ──
   var hiitLogic=[
-    {step:"Intensit&agrave;",val:"Intervalli brevi sopra LT2 (30-60s)",why:"Serve H&#x207A; alto per stimolare la sintesi di proteine buffer intracellulari. Sotto LT2 lo stimolo non arriva."},
-    {step:"Recupero",val:"60-120s — incompleto ma non esaurito",why:"Il recupero incompleto mantiene il pH basso abbastanza da sostenere lo stimolo, ma non cos&igrave; basso da inibire la sessione successiva. Nel sedentario 90s &egrave; spesso il punto di equilibrio."},
-    {step:"Volume iniziale",val:"4-6 intervalli, non di pi&ugrave;",why:"Il sedentario ha buffer piccolo: dopo 6 intervalli intensi il pH &egrave; gi&agrave; compromesso e gli intervalli successivi non producono stimolo aggiuntivo utile &mdash; producono solo danno."},
-    {step:"Frequenza",val:"2x/settimana nelle prime 4-6 settimane",why:"Il buffer si adatta in 48-72h. Ogni sessione deve trovare un sistema parzialmente recuperato. 3x nelle prime settimane non accelera l'adattamento &mdash; lo blocca."},
-    {step:"Progressione",val:"Da 4 a 8-10 intervalli in 6-8 settimane",why:"Man mano che il buffer cresce, il sedentario pu&ograve; sostenere pi&ugrave; intervalli mantenendo la qualit&agrave;. Il segnale di avanzamento: la FC si stabilizza pi&ugrave; in fretta tra gli intervalli."}
+    {step:"Intensit&agrave;",val:"Intervalli brevi sopra LT2 (30-60s)",why:"Serve una quantit&agrave; elevata di H&#x207A; per stimolare la produzione delle proteine che tamponano l'acidit&agrave; nella cellula. Sotto LT2 lo stimolo non &egrave; sufficiente."},
+    {step:"Recupero",val:"60-120s — incompleto ma non esaurito",why:"Un recupero incompleto mantiene il pH abbastanza basso da dare lo stimolo, ma non tanto da compromettere la sessione successiva. Nel sedentario 90 secondi sono spesso il punto di equilibrio."},
+    {step:"Volume iniziale",val:"4-6 intervalli, non di pi&ugrave;",why:"Il sedentario ha un buffer piccolo: dopo 6 intervalli intensi il pH &egrave; gi&agrave; compromesso, e gli intervalli successivi non aggiungono stimolo utile ma solo danno."},
+    {step:"Frequenza",val:"2x/settimana nelle prime 4-6 settimane",why:"Il buffer si adatta in 48-72 ore, quindi ogni sessione deve trovare il sistema almeno in parte recuperato. Tre sessioni a settimana nelle prime settimane non accelerano l'adattamento, lo bloccano."},
+    {step:"Progressione",val:"Da 4 a 8-10 intervalli in 6-8 settimane",why:"Man mano che il buffer cresce, il sedentario riesce a sostenere pi&ugrave; intervalli mantenendo la qualit&agrave;. Il segnale che puoi aumentare &egrave; la frequenza cardiaca che si stabilizza pi&ugrave; in fretta tra un intervallo e l'altro."}
   ];
 
   var hiitHtml="";
@@ -2291,14 +2291,14 @@ function renderBuffer(){
 
   // intro
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"Il buffer capacity &egrave; la quantit&agrave; di H&#x207A; che il muscolo pu&ograve; tamponare prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Il sedentario ha un buffer mediamente il 18% pi&ugrave; piccolo dell'allenato (164 vs 194 mmol/kg). Questo non &egrave; un problema di resistenza &mdash; &egrave; un prerequisito chimico per tutto ci&ograve; che viene dopo."
+    +"Il buffer capacity &egrave; la quantit&agrave; di H&#x207A; che il muscolo riesce a tamponare prima che il pH scenda abbastanza da bloccare la contrazione e la sintesi proteica. Nel sedentario il buffer &egrave; in media il 18% pi&ugrave; piccolo che nella persona allenata (164 contro 194 mmol/kg). Non &egrave; solo una questione di resistenza: &egrave; una condizione chimica necessaria per tutto il lavoro che viene dopo."
     +"</div>";
 
   // upstream
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Buffer come prerequisito","rgba(200,175,90,0.85)","upstream di ipertrofia e forza")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Se il buffer &egrave; piccolo, ogni sessione intensa finisce prima in acidosi. E in acidosi non si cresce &mdash; ci si difende. Costruire il buffer prima significa che il lavoro successivo &mdash; volume, carico, intensit&agrave; &mdash; produce quello per cui &egrave; stato progettato."
+    +"Se il buffer &egrave; piccolo, ogni sessione intensa arriva prima all'acidosi, e in acidosi il muscolo si protegge invece di crescere. Costruire il buffer per primo permette al lavoro successivo, cio&egrave; volume, carico e intensit&agrave;, di produrre l'effetto per cui &egrave; stato programmato."
     +"</div>"
     +upstreamHtml
     +"</div>";
@@ -2307,7 +2307,7 @@ function renderBuffer(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Velocit&agrave; di adattamento","rgba(180,195,210,0.85)","HIIT vs alternative")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Tre stimoli producono adattamento del buffer, ma con velocit&agrave; e meccanismi diversi. L'HIIT &egrave; il pi&ugrave; diretto: produce H&#x207A; in quantit&agrave; sufficiente a stimolare la sintesi delle proteine buffer intracellulari in 4-8 settimane. La base aerobica &egrave; il pi&ugrave; indiretto: non aumenta i buffer, ma riduce la necessit&agrave; di usarli spostando il crossover."
+    +"Tre tipi di stimolo fanno adattare il buffer, con velocit&agrave; e meccanismi diversi. L'HIIT &egrave; il pi&ugrave; diretto: produce abbastanza H&#x207A; da stimolare in 4-8 settimane la sintesi delle proteine che tamponano l'acidit&agrave;. La base aerobica &egrave; il pi&ugrave; indiretto: non aumenta il buffer, ma riduce il bisogno di usarlo perch&eacute; sposta il crossover pi&ugrave; in alto."
     +"</div>"
     +timelineSvg
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,215,228,0.68);text-align:center;margin-top:8px;'>Schema qualitativo &mdash; adattamento relativo del buffer capacity</div>"
@@ -2317,7 +2317,7 @@ function renderBuffer(){
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("HIIT nel sedentario","rgba(200,120,120,0.85)","logica del dosaggio")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Il sedentario pu&ograve; fare HIIT dalla prima settimana &mdash; a patto che il volume sia calibrato sul suo buffer attuale, non su quello che vuoi che abbia. Il principio: abbastanza H&#x207A; da stimolare l'adattamento, non abbastanza da bloccare la sessione successiva."
+    +"Il sedentario pu&ograve; fare HIIT fin dalla prima settimana, a condizione che il volume sia calibrato sul buffer che ha adesso, e non su quello che vorresti avesse. La regola &egrave; produrre abbastanza H&#x207A; da stimolare l'adattamento, ma non tanto da compromettere la sessione successiva."
     +"</div>"
     +"<div style='background:rgba(0,0,0,0.22);border:1px solid rgba(180,195,210,0.12);border-radius:2px;overflow:hidden;'>"
     +"<div style='display:grid;grid-template-columns:130px 1fr 1fr;border-bottom:1px solid rgba(180,195,210,0.10);'>"
@@ -2328,7 +2328,7 @@ function renderBuffer(){
     +hiitHtml
     +"</div>"
     +"<div style='margin-top:14px;padding:14px 16px;background:rgba(200,120,120,0.05);border-left:2px solid rgba(200,120,120,0.25);border-radius:0 2px 2px 0;font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(200,195,210,0.75);line-height:1.65;'>"
-    +"Il HIIT dosato correttamente nel sedentario &egrave; la strada pi&ugrave; breve verso un adattamento completo: costruisce buffer, crossover, capillarizzazione e tolleranza all'acidosi in 4-8 settimane &mdash; prima che l'ipertrofia o la forza diventino obiettivi sensati. Non &egrave; una scelta avanzata. &Egrave; una scelta di sequenza."
+    +"Nel sedentario un HIIT dosato correttamente &egrave; la via pi&ugrave; breve verso un adattamento completo: in 4-8 settimane costruisce buffer, sposta il crossover, aumenta i capillari e la tolleranza all'acidosi, prima che ipertrofia e forza diventino obiettivi sensati. Non &egrave; una scelta da clienti avanzati, ma una questione di ordine: viene prima."
     +"</div>"
     +"</div>";
 
@@ -2799,33 +2799,33 @@ function renderCapillarizzazione(){
       label:"Volume a bassa intensit&agrave; — stimolo principale",
       color:"rgba(120,200,150,0.75)",
       badge:"pi&ugrave; efficace",
-      meccanismo:"Flusso ematico sostenuto per 20-60 minuti nel muscolo target. Il flusso prolungato produce shear stress (la tensione meccanica che il sangue esercita sulle pareti dei capillari) sulle pareti capillari, che rilasciano VEGF (Vascular Endothelial Growth Factor — la proteina che avvia la formazione di nuovi vasi) — il segnale principale per la crescita di nuovi capillari.",
-      repCarico:"Rep/carico qui contano poco &mdash; conta il tempo. Camminata, ciclismo, ellittica a bassa intensit&agrave; per 30-60 minuti producono pi&ugrave; capillarizzazione di 3 serie pesanti allo squat.",
-      ptNote:"Per costruire rete capillare nel sedentario, il volume aerobico leggero non &egrave; riscaldamento &mdash; &egrave; lo stimolo principale."
+      meccanismo:"Un flusso di sangue sostenuto per 20-60 minuti nel muscolo che lavora. Il flusso prolungato esercita uno sfregamento sulle pareti dei capillari (shear stress), e le pareti rispondono rilasciando VEGF (Vascular Endothelial Growth Factor), la proteina che avvia la formazione di nuovi vasi. &Egrave; il segnale principale per la crescita dei capillari.",
+      repCarico:"Ripetizioni e carico contano poco, conta il tempo. Camminata, bici o ellittica a bassa intensit&agrave; per 30-60 minuti producono pi&ugrave; capillari di 3 serie pesanti di squat.",
+      ptNote:"Per costruire la rete capillare del sedentario, il volume aerobico leggero non &egrave; un riscaldamento: &egrave; lo stimolo principale."
     },
     {
       label:"Serie ad alte ripetizioni, carico moderato",
       color:"rgba(200,180,120,0.75)",
       badge:"efficace in sala pesi",
-      meccanismo:"Rep alte (15-25) con TUT lungo (Time Under Tension &mdash; il tempo totale in cui il muscolo rimane sotto carico durante la serie) mantengono il flusso ematico nel muscolo pi&ugrave; a lungo rispetto a serie brevi. Durante le contrazioni il capillare si occlude (pressione intramuscolare >30 mmHg), ma nella fase eccentrica e nel rest la riperfusione &egrave; pi&ugrave; lunga. Questo ciclo di occlusione-riperfusione &egrave; uno stimolo capillare specifico.",
-      repCarico:"3 serie da 20 reps producono pi&ugrave; stimolo capillare di 5 serie da 5. Il carico &egrave; secondario. Il meccanismo &egrave; il tempo totale di iperflusso relativo.",
-      ptNote:"Per un sedentario nelle prime settimane, lavorare a 15-20 rep con carico moderato &egrave; una scelta doppiamente corretta: rispetta il connettivo E costruisce rete capillare."
+      meccanismo:"Le ripetizioni alte (15-25) con un TUT lungo (Time Under Tension, il tempo totale in cui il muscolo resta sotto carico durante la serie) mantengono il flusso di sangue nel muscolo pi&ugrave; a lungo delle serie brevi. Durante la contrazione il capillare si chiude, perch&eacute; la pressione nel muscolo supera i 30 mmHg, ma nella fase eccentrica e nel recupero il sangue torna a scorrere pi&ugrave; a lungo. Questa alternanza tra chiusura e riapertura &egrave; uno stimolo specifico per i capillari.",
+      repCarico:"3 serie da 20 ripetizioni stimolano i capillari pi&ugrave; di 5 serie da 5. Il carico &egrave; secondario: conta il tempo totale in cui il flusso di sangue &egrave; aumentato.",
+      ptNote:"Per un sedentario nelle prime settimane, lavorare tra 15 e 20 ripetizioni con carico moderato &egrave; una scelta corretta per due motivi: rispetta il connettivo e costruisce la rete capillare."
     },
     {
       label:"HIIT — efficiente ma parziale",
       color:"rgba(200,150,80,0.70)",
       badge:"complementare",
-      meccanismo:"Picchi di flusso ematico elevato durante gli intervalli. Stimola VEGF ma il tempo effettivo in zona &egrave; breve. L'adattamento capillare da HIIT &egrave; reale ma pi&ugrave; lento rispetto al volume continuo a parit&agrave; di settimane.",
-      repCarico:"Efficace soprattutto per i capillari dei muscoli locomotori primari. Meno efficace per i distretti secondari che non partecipano direttamente all'intervallo.",
-      ptNote:"HIIT da solo non &egrave; sufficiente per costruire la rete capillare del sedentario. Va affiancato a volume aerobico."
+      meccanismo:"Durante gli intervalli il flusso di sangue raggiunge picchi elevati e stimola il VEGF, ma il tempo effettivo in cui il flusso resta alto &egrave; breve. L'HIIT fa aumentare i capillari, ma pi&ugrave; lentamente del volume continuo, a parit&agrave; di settimane.",
+      repCarico:"Funziona soprattutto sui capillari dei muscoli principali del movimento. Funziona meno sui distretti che non partecipano direttamente all'intervallo.",
+      ptNote:"Da solo l'HIIT non basta a costruire la rete capillare del sedentario: va affiancato al volume aerobico."
     },
     {
       label:"Serie brevi, carico alto (&gt;80% 1RM)",
       color:"rgba(200,120,120,0.65)",
       badge:"stimolo minimo",
-      meccanismo:"Contrazioni brevi e intense producono occlusione massima ma tempo di riperfusione limitato. Il flusso ematico nel muscolo &egrave; efficace ma distribuito su poche ripetizioni. Lo stimolo capillare &egrave; il pi&ugrave; basso tra tutti i formati.",
-      repCarico:"3-5 rep al massimale producono quasi nessuno stimolo capillare diretto. La capillarizzazione che si osserva negli atleti di forza arriva dal volume accessorio e dall'aerobico, non dalle serie pesanti.",
-      ptNote:"Il lavoro di forza puro non costruisce rete capillare. Se il sedentario fa solo serie brevi pesanti, accumula forza neurale ma rimane con una rete capillare scarsa &mdash; e questo limita il recupero inter-serie."
+      meccanismo:"Le contrazioni brevi e intense chiudono i capillari al massimo, ma lasciano poco tempo al sangue per tornare a scorrere. Il flusso nel muscolo &egrave; efficace, ma limitato a poche ripetizioni. Tra tutti i formati &egrave; quello che stimola meno i capillari.",
+      repCarico:"Le serie da 3-5 ripetizioni vicino al massimale non stimolano quasi per niente i capillari. I capillari che si osservano negli atleti di forza derivano dal lavoro complementare e dall'aerobico, non dalle serie pesanti.",
+      ptNote:"Il lavoro di forza puro non costruisce la rete capillare. Se il sedentario fa solo serie brevi e pesanti, guadagna forza neurale ma resta con pochi capillari, e questo limita il recupero tra le serie."
     }
   ];
 
@@ -2891,7 +2891,7 @@ function renderCapillarizzazione(){
 
   // ── intro ──
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"I capillari sono i vasi pi&ugrave; piccoli della rete vascolare &mdash; diametro di 5-10 micrometri, abbastanza stretto da far passare i globuli rossi in fila singola. &Egrave; l&igrave; che avviene tutto lo scambio reale: O&#8322; cede dall'emoglobina alla mioglobina muscolare, CO&#8322; e lattato passano in direzione opposta. Il cuore pu&ograve; pompare quanto vuole: se la rete capillare &egrave; scarsa, il sangue arriva ma non riesce a scambiare abbastanza velocemente."
+    +"I capillari sono i vasi pi&ugrave; piccoli del sistema circolatorio: hanno un diametro di 5-10 micrometri, appena sufficiente a far passare i globuli rossi uno alla volta. &Egrave; nei capillari che avviene lo scambio: l'O&#8322; passa dall'emoglobina del sangue alla mioglobina del muscolo, mentre CO&#8322; e lattato fanno il percorso opposto. Il cuore pu&ograve; pompare quanto vuole, ma se i capillari sono pochi il sangue arriva senza riuscire a scambiare abbastanza in fretta."
     +"</div>";
 
   // ── muscolo vs connettivo ──
@@ -2900,11 +2900,11 @@ function renderCapillarizzazione(){
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;'>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.18);border-top:2px solid rgba(120,200,150,0.50);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(120,200,150,0.60);margin-bottom:8px;'>Fibre muscolari</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Rete capillare densa: 1 capillare ogni 1-3 fibre nel sedentario, fino a 1 ogni fibra nell'allenato. La distanza di diffusione O&#8322; &egrave; di 20-30 micrometri &mdash; abbastanza breve da permettere scambi in millisecondi. Altamente adattabile: +20-40% in 8-12 settimane di stimolo adeguato.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>La rete capillare &egrave; fitta: 1 capillare ogni 1-3 fibre nel sedentario, fino a 1 per fibra nella persona allenata. La distanza che l'O&#8322; deve percorrere &egrave; di 20-30 micrometri, abbastanza breve da permettere scambi in pochi millisecondi. Si adatta molto: +20-40% in 8-12 settimane di stimolo adeguato.</div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.18);border-top:2px solid rgba(200,160,100,0.50);border-radius:0 0 2px 2px;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(200,160,100,0.60);margin-bottom:8px;'>Tendini e connettivo</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>Rete capillare molto pi&ugrave; scarsa: il tessuto connettivo &egrave; ipovascolarizzato per natura &mdash; ha bisogno di resistenza meccanica, non di metabolismo rapido. Questo spiega in parte perch&eacute; il connettivo si adatta cos&igrave; lentamente: meno capillari = meno consegna di nutrienti e meno segnali di adattamento per unit&agrave; di tempo.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.65;'>La rete capillare &egrave; molto pi&ugrave; scarsa. Il tessuto connettivo riceve per natura poco sangue, perch&eacute; deve resistere a forze meccaniche e non ha bisogno di un metabolismo rapido. Questo spiega in parte perch&eacute; il connettivo si adatta cos&igrave; lentamente: meno capillari significano meno nutrienti e meno segnali di adattamento nello stesso tempo.</div>"
     +"</div>"
     +"</div>"
     +svgDens
@@ -2915,7 +2915,7 @@ function renderCapillarizzazione(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Quale stimolo costruisce capillari","rgba(200,175,90,0.85)","la logica del flusso, non dell'intensit&agrave;")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Lo stimolo principale per la capillarizzazione non &egrave; l'intensit&agrave; &mdash; &egrave; il tempo con flusso ematico elevato nel muscolo target. Il meccanismo &egrave; lo shear stress sulle pareti capillari: il flusso sostenuto fa rilasciare VEGF (Vascular Endothelial Growth Factor) alle cellule endoteliali, che d&agrave; il via alla formazione di nuovi capillari."
+    +"Lo stimolo principale per formare nuovi capillari non &egrave; l'intensit&agrave;, ma il tempo in cui il muscolo riceve un flusso di sangue elevato. Il flusso sostenuto sfrega sulle pareti dei capillari (shear stress) e le cellule della parete rispondono rilasciando VEGF (Vascular Endothelial Growth Factor), che avvia la formazione di nuovi capillari."
     +"</div>"
     +stimoliHtml
     +"</div>";
@@ -2924,18 +2924,18 @@ function renderCapillarizzazione(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Tempi di adattamento","rgba(120,200,150,0.85)","e reversibilit&agrave;")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"VEGF sale gi&agrave; dopo le prime sessioni, ma i capillari strutturali richiedono settimane. La buona notizia: i capillari resistono pi&ugrave; a lungo del VO&#8322;max &mdash; Coyle (1984) ha documentato che la rete capillare &egrave; preservata fino a ~84 giorni di stop. La cattiva notizia: la perdita funzionale comincia gi&agrave; dopo 2-4 settimane di inattivit&agrave;."
+    +"Il VEGF aumenta gi&agrave; dopo le prime sessioni, ma per avere nuovi capillari servono settimane. In compenso i capillari si conservano pi&ugrave; a lungo del VO&#8322;max: Coyle (1984) ha osservato che la rete capillare resta intatta fino a circa 84 giorni di stop. La loro funzione, per&ograve;, comincia a ridursi gi&agrave; dopo 2-4 settimane di inattivit&agrave;."
     +"</div>"
     +timeSvg
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:300;color:rgba(200,215,228,0.68);text-align:center;margin-top:8px;margin-bottom:20px;'>Schema qualitativo &mdash; crescita relativa densit&agrave; capillare</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>"
     +"<div style='padding:12px 14px;background:rgba(120,200,150,0.05);border-left:2px solid rgba(120,200,150,0.25);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(120,200,150,0.45);margin-bottom:6px;'>Costruzione</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.55;'>VEGF: 24-48h dalla prima sessione. Capillari strutturali: settimane 3-4. +20-40% densit&agrave;: settimane 8-12. Continua a migliorare con stimolo costante.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.55;'>Il VEGF aumenta entro 24-48 ore dalla prima sessione. I primi nuovi capillari compaiono nelle settimane 3-4, e l'aumento del 20-40% arriva nelle settimane 8-12. Con uno stimolo costante la rete continua a migliorare.</div>"
     +"</div>"
     +"<div style='padding:12px 14px;background:rgba(200,120,120,0.05);border-left:2px solid rgba(200,120,120,0.25);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(220,130,110,0.82);margin-bottom:6px;'>Perdita</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.55;'>Riduzione funzionale: 2-4 settimane di stop. Struttura capillare preservata pi&ugrave; a lungo (~84 giorni). Il sedentario intermittente che si ferma ogni mese riparte sempre da una rete degradata.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.55;'>Dopo 2-4 settimane di stop la funzione si riduce, mentre la struttura dei capillari resta pi&ugrave; a lungo (circa 84 giorni). Un cliente che si ferma ogni mese riparte quindi sempre da una rete meno efficiente.</div>"
     +"</div>"
     +"</div>"
     +"</div>";
@@ -2944,16 +2944,16 @@ function renderCapillarizzazione(){
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("La distanza di diffusione","rgba(100,180,220,0.85)","perch&eacute; la densit&agrave; conta davvero")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;'>"
-    +"L'O&#8322; non si trasporta attivamente dal capillare alla fibra: diffonde per gradiente di concentrazione. La velocit&agrave; di diffusione dipende dalla distanza al quadrato &mdash; raddoppiare la distanza significa quadruplicare il tempo. Nel sedentario con rete capillare scarsa, alcune fibre sono lontane dal capillare pi&ugrave; vicino: ricevono meno O&#8322; per unit&agrave; di tempo anche se il sangue &egrave; ben ossigenato."
+    +"L'O&#8322; non viene trasportato attivamente dal capillare alla fibra: si sposta per diffusione, da dove &egrave; pi&ugrave; concentrato a dove lo &egrave; meno. Il tempo di diffusione cresce con il quadrato della distanza, quindi se la distanza raddoppia il tempo diventa quattro volte pi&ugrave; lungo. Nel sedentario, con pochi capillari, alcune fibre sono lontane dal capillare pi&ugrave; vicino e ricevono meno O&#8322; nello stesso tempo, anche se il sangue &egrave; ben ossigenato."
     +"</div>"
     +"<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-left:3px solid rgba(200,160,100,0.50);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(200,160,100,0.60);margin-bottom:6px;'>Sedentario</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>1 capillare ogni 3-4 fibre. Distanza media di diffusione: 40-60 &mu;m. Le fibre pi&ugrave; lontane lavorano in semi-ipossia anche a intensit&agrave; moderate. Pi&ugrave; fibre di tipo II vengono reclutate precocemente per compensare.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>1 capillare ogni 3-4 fibre, con una distanza media di diffusione di 40-60 &mu;m. Le fibre pi&ugrave; lontane ricevono poco ossigeno anche a intensit&agrave; moderate, e per compensare il corpo recluta prima le fibre di tipo II.</div>"
     +"</div>"
     +"<div style='padding:14px 16px;background:rgba(0,0,0,0.15);border-left:3px solid rgba(120,200,150,0.50);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(120,200,150,0.60);margin-bottom:6px;'>Allenato</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>1 capillare per fibra o pi&ugrave;. Distanza media: 20-30 &mu;m. Tutte le fibre ricevono O&#8322; efficacemente. Le fibre di tipo II vengono reclutate pi&ugrave; tardi &mdash; il sistema aerobico regge pi&ugrave; a lungo prima di dover passare alla glicolisi.</div>"
+    +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.60;'>1 capillare per fibra o pi&ugrave;, con una distanza media di 20-30 &mu;m. Tutte le fibre ricevono ossigeno in modo efficace, e le fibre di tipo II vengono reclutate pi&ugrave; tardi: il sistema aerobico regge pi&ugrave; a lungo prima di dover passare alla glicolisi.</div>"
     +"</div>"
     +"</div>"
     +"</div>";
