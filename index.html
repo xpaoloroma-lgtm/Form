@@ -820,13 +820,6 @@ body::before{
 .com-alert b{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(225,140,120,0.90);}
 .com-alert span{font-size:14px;font-weight:300;line-height:1.5;color:rgba(215,225,236,0.92);font-style:italic;}
 @media(max-width:700px){.com-alert{grid-template-columns:1fr;}}
-.fe{margin-bottom:30px;}
-.fe-h,.fe-r{display:grid;grid-template-columns:200px 1fr 1fr;gap:18px;}
-.fe-h span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.5);padding-bottom:8px;}
-.fe-r{border-top:1px solid rgba(255,255,255,0.06);padding:11px 0;}
-.fe-r span{font-size:14px;font-weight:300;line-height:1.55;color:rgba(212,222,233,0.92);}
-.fe-r span:first-child{font-weight:500;}
-@media(max-width:700px){.fe-h{display:none;}.fe-r{grid-template-columns:1fr;gap:4px;}}
 .flusso{margin:0 0 28px;}
 .flusso-r{display:grid;grid-template-columns:280px 1fr 44px;gap:14px;align-items:center;padding:7px 0;}
 .flusso-r span{font-size:14px;font-weight:300;color:rgba(212,222,233,0.92);}
@@ -5287,41 +5280,13 @@ function renderComIntro(){
   });
   h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
   h+=`</div>`;
-  h+=`<div class="com-list"><p>Ogni passaggio perde qualcosa. Non è un passaggio logico: sono due persone che parlano, e in ogni punto lo stato emotivo di entrambi stringe o allarga quello che passa.</p></div>`;
-
-  h+=`<div class="com-sec">il flusso emotivo</div>`;
-  const fe=[
-    ['Sa → comunica','trainer','Vuole dimostrare quanto sa: parla troppo e dice tutto.','Sceglie una cosa e dice quella.'],
-    ['Comunica → capisce','cliente','Si sente osservato e valutato: l\'attenzione va sul giudizio e l\'istruzione non entra.','Si fida, quindi può ascoltare.'],
-    ['Capisce → fa','cliente',`Ha paura di sbagliare davanti al trainer, oppure scarica la scelta: "decidi tu" (${nlink('triangolo','Il Triangolo')}).`,'Sa che sbagliare è previsto.'],
-    ['Fa → capisce cosa ha fatto','cliente',`Aspetta il verdetto del trainer invece di sentire.`,`Valuta prima lui, poi il trainer (${nlink('memoria','il giudice interno')}).`],
-    ['Capisce → ricorda','cliente','Gli resta "ho sbagliato, e lui l\'ha visto".','Gli resta "ci sono riuscito".']
-  ];
-  h+=`<div class="fe"><div class="fe-h"><span>passaggio</span><span>stringe</span><span>allarga</span></div>`;
-  fe.forEach(([pp,chi,st,al])=>{
-    const col=chi==='trainer'?T:C;
-    h+=`<div class="fe-r"><span style="color:${col}">${pp}</span><span>${st}</span><span>${al}</span></div>`;
-  });
-  h+=`</div>`;
-
-  h+=`<div class="com-sec">il circolo</div>`;
-  const nd=(x,y,t,col)=>`<rect x="${x-110}" y="${y-22}" width="220" height="44" rx="3" fill="rgba(10,9,8,0.9)" stroke="${col}" stroke-opacity="0.55"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="13" fill="${col}">${t}</text>`;
-  const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(200,212,225,0.4)" marker-end="url(#fa)"/>`;
-  h+=`<div style="margin-bottom:14px;"><svg viewBox="0 0 640 230" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;">
-    <defs><marker id="fa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="rgba(200,212,225,0.5)"/></marker></defs>
-    ${nd(160,40,'Il trainer si spazientisce',T)}${nd(480,40,'Il cliente si sente giudicato',C)}
-    ${nd(480,190,'Capisce meno',C)}${nd(160,190,'Sbaglia di nuovo',C)}
-    ${ar(272,40,366,40)}${ar(480,64,480,164)}${ar(368,190,274,190)}${ar(160,166,160,66)}
-  </svg></div>`;
-  h+=`<div class="com-list"><p>Le emozioni passano da una persona all'altra in modo automatico, attraverso espressione, voce e postura. Il cliente sente che il trainer si è spazientito anche se lui non lo dice. E sentirsi valutati da un altro è tra gli stimoli più forti per la risposta di stress: vale per il cliente, e vale per il trainer.</p></div>`;
-
-  h+=`<div class="com-sec">di chi è</div>`;
+  h+=`<div class="com-sec">la prima volta in sala</div>`;
   h+=`<div class="com-list">
-    <p><b>Del trainer.</b> Cosa sa, cosa sceglie di dire, come lo dice, il clima in sala.</p>
-    <p><b>Non del trainer.</b> La sensibilità corporea del cliente, il suo risparmio di energia, la sua giornata.</p>
-    <p><b>La resa del cliente non è la prestazione del trainer.</b> In un esperimento, agli insegnanti veniva detto che erano responsabili del rendimento dei loro studenti. Rispetto agli altri parlavano di più, davano più ordini e lasciavano meno spazio. Il trainer che vive il risultato del cliente come un proprio esame stringe il flusso proprio nel passaggio che dipende da lui.</p>
+    <p><b>L'approccio prestazionale.</b> Alla prima sessione il cliente sente di dover mostrare cosa è in grado di fare: a se stesso e a una persona che non conosce. È un approccio prestazionale, e lo mette in difficoltà.</p>
+    <p><b>È inevitabile.</b> Non si elimina. Va comunicato nel modo corretto e gestito sul piano emotivo.</p>
+    <p><b>Leggere il cliente.</b> Per gestirlo bisogna capire chi giudica e quanto giudica (${nlink('memoria','il giudice')}).</p>
   </div>`;
-  h+=`<div class="com-fonti">Hatfield E., Cacioppo J.T., Rapson R.L. (1993) — contagio emotivo · Dickerson S.S., Kemeny M.E. (2004) Psychol Bull — valutazione sociale e stress · Deci E.L. et al. (1982) J Educ Psychol — standard di prestazione e stile dell'insegnante<br>I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
+  h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
   h+=`</div></div>`;
   return h;
 }
