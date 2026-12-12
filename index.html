@@ -5134,7 +5134,7 @@ const COM = {
       ['Ti consegna la scelta', ['Decidi tu, io mi fido.', 'Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
       ['Si chiude', ['Io sono fatto così.', 'Oggi non ce la faccio, ma non è colpa mia.']]
     ],
-    alertNota: 'Ogni frase ti lascia due uscite: salvarlo o condannarlo. Tutte e due gli confermano il ruolo di vittima.',
+    alertNota: `Ogni frase ti lascia due uscite: salvarlo o condannarlo. Tutte e due gli confermano il ruolo di vittima, e in tutte e due ti sei preso il ruolo di giudice (${nlink('comunicazione','Comunicazione')}).`,
     fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico'],
     link: ['tre-muri','motivazione']
   }
@@ -5170,7 +5170,7 @@ function renderMemoria(){
   </div>`;
   h+=sec('il giudice');
   h+=`<div class="com-list">
-    ${p('Il giudice è fuori.','Mentre prova, il sedentario non ascolta il corpo. Guarda te e aspetta il verdetto. L\'attenzione è tutta lì, e l\'istruzione resta fuori.')}
+    ${p('Il giudice è fuori.',`Mentre prova, il sedentario non ascolta il corpo. Guarda te e aspetta il verdetto. L'attenzione è tutta lì, e l'istruzione resta fuori. Come capire chi giudica: ${nlink('comunicazione','Comunicazione')}.`)}
     ${p('Resta il verdetto.','Del momento gli rimane «ho sbagliato, e lui l\'ha visto». Ogni correzione ripetuta gli conferma che il giudice sei tu. Alla lunga si espone sempre meno.')}
   </div>`;
   h+=sec('costruire il giudice interno');
