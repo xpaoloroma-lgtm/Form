@@ -810,16 +810,16 @@ body::before{
 .com-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:28px;}
 .com-dato{margin:-12px 0 32px;padding:14px 18px;border-left:2px solid rgba(205,130,110,0.45);background:rgba(205,130,110,0.03);font-size:14px;font-weight:300;line-height:1.7;color:rgba(210,222,235,0.88);}
 .com-dato span{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(215,145,125,0.7);margin-bottom:6px;}
-.mem-ev{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(205,130,110,0.08);margin-bottom:36px;}
-.mem-ev div{background:#0a0908;padding:14px 16px;display:flex;flex-direction:column;gap:6px;}
-.mem-ev b{font-size:14px;font-weight:600;color:rgba(225,160,140,0.95);}
-.mem-ev span{font-size:13px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);flex:1;}
-.mem-ev em{font-style:normal;font-size:11px;color:rgba(200,212,225,0.45);}
 .mem-sys{display:flex;flex-direction:column;gap:1px;background:rgba(150,180,210,0.08);margin-bottom:32px;}
 .mem-sys div{display:grid;grid-template-columns:190px 1fr;gap:16px;background:#0a0908;padding:12px 16px;}
 .mem-sys b{font-size:14px;font-weight:600;color:rgba(170,195,220,0.95);}
 .mem-sys span{font-size:14px;font-weight:300;line-height:1.6;color:rgba(210,222,235,0.88);}
-@media(max-width:700px){.mem-ev{grid-template-columns:1fr;}.mem-sys div{grid-template-columns:1fr;gap:4px;}}
+@media(max-width:700px){.mem-sys div{grid-template-columns:1fr;gap:4px;}}
+.com-alert{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(225,120,105,0.10);margin-bottom:18px;}
+.com-alert div{background:#0a0908;padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
+.com-alert b{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(225,140,120,0.90);}
+.com-alert span{font-size:14px;font-weight:300;line-height:1.5;color:rgba(215,225,236,0.92);font-style:italic;}
+@media(max-width:700px){.com-alert{grid-template-columns:1fr;}}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
 @media(max-width:700px){
   .com-idea{font-size:18px;padding:20px 12px 24px;}
@@ -1237,9 +1237,6 @@ const nodes=[
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
 {id:'comunicazione',name:'Comunicazione',practicality:9.7,description:'',connections:[]},
 {id:'memoria',name:'Memoria Emotiva',practicality:9.2,description:'',connections:[]},
-{id:'proprieta',name:'La Proprietà',practicality:9.2,description:'',connections:[]},
-{id:'parlare-tacere',name:'Parlare e Tacere',practicality:9.25,description:'',connections:[]},
-{id:'mostrare-sentire',name:'Mostrare e Sentire',practicality:9.35,description:'',connections:[]},
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'economia',name:'Economia',practicality:9.4,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
@@ -1263,7 +1260,7 @@ const grid=document.getElementById('cells-grid');
 let activeCell=null;
 
 // sort P10→P1 descending; Situazione appended separately at bottom
-[...nodes].filter(n=>n.id!=='situazione' && !['economia','mostrare-sentire','memoria','triangolo','parlare-tacere','proprieta'].includes(n.id)).sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
+[...nodes].filter(n=>n.id!=='situazione' && !['economia','memoria','triangolo'].includes(n.id)).sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
   const cell=document.createElement('div');
   const isOther = node.id !== 'situazione';
   cell.className='node-cell';
@@ -1278,7 +1275,7 @@ let activeCell=null;
 
   // Sotto-celle di Comunicazione, subito dopo la cella madre
   if(node.id==='comunicazione'){
-    ['economia','mostrare-sentire','parlare-tacere','proprieta','memoria','triangolo'].forEach(cid=>{
+    ['economia','memoria','triangolo'].forEach(cid=>{
       const sub=document.createElement('div');
       sub.className='sandbox-sub com-sub';
       sub.dataset.id=cid;
@@ -1338,10 +1335,7 @@ const nodeCatMap = {
   'comunicazione':     {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'economia':          {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'memoria':           {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
-  'mostrare-sentire':  {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   'triangolo':         {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
-  'parlare-tacere':    {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
-  'proprieta':         {border:'rgba(190,115,95,0.38)',  led:'rgba(205,130,110,0.58)'},
   // ── OPERATIVITÀ ────────────────────────────────────────────
   'densita':           {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
   'warmup-cooldown':   {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
@@ -1683,17 +1677,14 @@ function openNode(id,cellEl){
     'comunicazione':  ()=>renderComIntro(),
     'economia':       ()=>renderCom('economia'),
     'memoria':        ()=>renderMemoria(),
-    'mostrare-sentire':()=>renderCom('mostrare-sentire'),
     'triangolo':      ()=>renderCom('triangolo'),
-    'parlare-tacere': ()=>renderCom('parlare-tacere'),
-    'proprieta':      ()=>renderCom('proprieta'),
     'sandbox':        ()=>renderSandbox(),
     'resoconto':      ()=>renderResoconto(),
     'controindicazioni':()=>renderControindicazioni(),
   };
   // Nodes that should not have their own name autolinked (self-reference)
   // Sandbox and Governor are fully self-contained — skip autolink entirely
-  const _noAutolink = new Set(['sandbox','governor','comunicazione','economia','mostrare-sentire','memoria','triangolo','parlare-tacere','proprieta']);
+  const _noAutolink = new Set(['sandbox','governor','comunicazione','economia','memoria','triangolo']);
 
   if(_renderMap[id]){
     const html = _renderMap[id]();
@@ -5115,99 +5106,37 @@ function sbxlink(){
 }
 const COM = {
   'economia': {
-    idea: 'Il cliente tende a risparmiare energia. È un comportamento normale: va rispettato, non alimentato.',
+    idea: 'Il sedentario tende a risparmiare energia. È un comportamento normale: va rispettato, non alimentato.',
     succede: [
-      `Il corpo è costruito per risparmiare energia: l'attività fisica non necessaria viene evitata (Lieberman).`,
-      `Nel sedentario il risparmio è anche protezione: ${nlink('governor','il governor')} frena prima di un limite reale.`,
-      `<b>La novità.</b> Uno stimolo che coinvolge tutto il corpo è nuovo per il sedentario e non è ancora stato metabolizzato. Il cervello lo tratta come un potenziale danno e porta il corpo in preallarme.`,
-      `<b>Il margine.</b> Il cliente non sa come si sentirà a fine sessione, né in energia né emotivamente, e ha davanti il resto della giornata. Per questo vuole chiudere l'allenamento vicino a ciò che sa di poter gestire, non sfinito.`,
-      `<b>Sopra soglia.</b> Oltre la soglia ventilatoria il piacere cala in quasi tutti i soggetti (Ekkekakis). Scoprire che lì non succede niente di grave non si può pretendere dal sedentario: si costruisce nel tempo (${nlink('tre-muri','5 Muri')}).`
+      `<b>La novità.</b> Uno stimolo che coinvolge tutto il corpo è nuovo e non ancora metabolizzato: il cervello lo tratta come potenziale danno e porta il corpo in preallarme (${nlink('governor','Central Governor')}).`,
+      `<b>Il margine.</b> Il cliente non sa come starà a fine sessione e ha davanti il resto della giornata: chiude vicino a ciò che sa di poter gestire. Il margine si riduce quando verifica che lo stimolo è gestibile e che dopo sta meglio.`,
+      `<b>Un intervallo, non uno stop.</b> Negli esercizi muscolari si lavora tra 8 e 12 ripetizioni. Un numero preciso diventa il punto in cui il cliente si sente autorizzato a fermarsi: la fatica percepita segue il riferimento dato, non solo il lavoro (Baden 2005).`
     ],
-    sala: [
-      `<b>Rispettare, non alimentare.</b> La gestione dell'economia è del cliente e non va giudicata: nessun segnale che sta facendo poco. Se però viene solo assecondata, il cliente impara che può fare ciò che vuole e il tentativo di fare di più non arriva.`,
-      `<b>Cosa serve.</b> Un obiettivo di miglioramento, un aiuto emotivo più che pratico, fiducia. Il margine si riduce quando il cliente verifica che lo stimolo è gestibile e che dopo sta meglio. Richiede fiducia nel PT e tempo.`,
-      `<b>Il risparmio è un dato.</b> Quale stazione, famiglia, esercizio o protocollo il cliente evita: se ne tiene conto nella programmazione.`,
-      `<b>Un intervallo, non uno stop.</b> Negli esercizi muscolari si lavora indicativamente tra 8 e 12 ripetizioni: è lo spazio in cui muoversi, non una regola. Un numero preciso diventa il punto in cui il cliente si sente autorizzato a essere stanco. Se arriva più volte a 20 l'esercizio è leggero, e l'ideale è che sia lui a dirlo (${nlink('interocezione','"Fanne 10"')}).`
-    ],
-    dato: `Baden (2005): corridori a velocità costante, avvisati di correre 10 minuti e poi fatti proseguire. Tra il minuto 10 e l'11 la fatica percepita sale e l'umore cala, a sforzo invariato. La fatica percepita segue il riferimento dato, non solo il lavoro.`,
-    fonti: ['Lieberman D. (2020) Exercised', 'Ekkekakis P. et al. (2008) Ann Behav Med — intensità e piacere', 'Baden D. et al. (2005) Br J Sports Med — durata attesa e fatica percepita'],
-    link: ['governor','tre-muri','interocezione','steady-state']
-  },
-
-  'mostrare-sentire': {
-    idea: 'All\'inizio il cliente imita, ed è normale. Il passaggio da costruire è dall\'imitazione alla lettura di quello che succede mentre si muove.',
-    succede: [
-      `<b>Mostrare.</b> Tutti abbiamo imparato a muoverci imitando. Davanti a un esercizio nuovo il cliente non ha altri riferimenti: imita quello che gli viene mostrato, e non gli va fatto pesare. Il limite è che la dimostrazione passa la forma esterna: il cliente riproduce la sagoma del PT, come se si guardasse da fuori. Quello che serve è altro: cosa succede nel corpo mentre esegue, e come gestisce il ${nlink('respirazione','respiro')}.`,
-      `<b>Autoimitazione.</b> Nei secondi prima di partire il cliente si immagina mentre esegue l'esercizio e prova a imitarsi. È un passaggio corretto, e viene prima della parte sensoriale.`,
-      `<b>Cosa succede nel cervello.</b> Un movimento volontario parte dall'anticipazione dei suoi effetti: come sarà e come si sentirà (principio ideomotorio, James 1890). Immaginare un movimento attiva aree motorie simili a quelle dell'esecuzione: i tempi del gesto immaginato ricalcano quelli reali, e anche le risposte autonomiche seguono quelle dell'esercizio vero (Decety 1996; Jeannerod 2001).`,
-      `<b>Sentire.</b> Quando il movimento parte, il cervello usa una copia del comando motorio per prevedere le sensazioni attese e le confronta con quelle reali (modelli anticipatori, Wolpert). Lo scarto tra previsto e sentito è l'informazione che dice al cliente se lo sta facendo davvero. Su un esercizio nuovo la previsione è povera: si costruisce ripetendo (${nlink('interocezione','interocezione')}).`
-    ],
-    sala: [
-      `Le prime volte il PT mostra e spiega. Poi guida con la voce.`
-    ],
-    fonti: ['James W. (1890) Principles of Psychology — principio ideomotorio', 'Decety J. (1996) Cogn Brain Res — azione immaginata ed eseguita', 'Jeannerod M. (2001) — teoria della simulazione motoria', 'Blakemore, Wolpert & Frith — modelli anticipatori'],
-    link: ['interocezione','guadagni-neurali','respirazione']
+    fonti: ['Lieberman D. (2020) Exercised', 'Baden D. et al. (2005) Br J Sports Med — durata attesa e fatica percepita'],
+    link: ['governor','tre-muri','interocezione']
   },
 
   'memoria': {
-    idea: 'Il bisogno del cliente è emotivo. La parte tecnica e razionale serve a soddisfarlo.',
+    idea: 'Il bisogno del cliente è emotivo. La parte tecnica serve a soddisfarlo.',
     custom: true,
-    fonti: ['Bechara A., Damasio H., Damasio A.R. (1999, 2004) — marcatori somatici','Segar M. et al. (2008, 2011) — obiettivi e partecipazione','Teixeira P.J. et al. (2012) Int J Behav Nutr Phys Act — autodeterminazione','Rodrigues F. et al. (2018) Front Psychol — comportamento del professionista','Rhodes R.E., Kates A. (2015) Ann Behav Med — risposta affettiva','Kahneman D. et al. (1993); Redelmeier D. et al. (2003) — picco e fine','Zenko Z., Ekkekakis P., Ariely D. (2016)','McGaugh J.L. (2004) — consolidamento emotivo','Brand R., Ekkekakis P. (2018) — teoria affettivo-riflessiva','Ambady N. & Rosenthal R. (1993); Ambady N. et al. (2002)'],
-    link: ['motivazione','governor','emodinamica','warmup-cooldown']
-  },
-
-  'parlare-tacere': {
-    idea: 'Parlare e tacere fanno parte entrambi del saper comunicare. Anche il silenzio comunica: conta quando e per cosa.',
-    succede: [
-      `<b>Tacere dopo l'impegno.</b> Quando il cliente ha lavorato bene e sta recuperando, soprattutto se sa di aver lavorato bene, non cerca informazioni. Il PT non va a rassicurarlo, a chiedergli come va, ad anticipargli il lavoro successivo o a correggerlo nel dettaglio. Lo lascia con se stesso: sarà il cliente a cercarlo.`,
-      `<b>Non sovraccaricare.</b> La parte più importante del parlare è non riempire il cliente di informazioni. Le istruzioni esplicite pesano sulla memoria di lavoro (Buszard), e correggere ogni ripetizione rende il cliente dipendente dalla voce del PT (Salmoni; ricerca non unanime).`,
-      `<b>Picco e fine.</b> Il ricordo della sessione si forma soprattutto sul momento più intenso e sulla chiusura (Kahneman, ${nlink('emodinamica','Pressione')}). Il picco non deve essere il momento in cui il PT ha spiegato qualcosa. Quello che il cliente ricorda è un momento di esperienza vissuto insieme al PT, comunicato a volte con uno sguardo o un gesto.`,
-      `<b>Il silenzio non è assenza.</b> Un PT che resta in silenzio per gran parte dell'ora, vede tutto, lascia fare e alla fine riconosce il buon lavoro, ha comunicato per tutta l'ora.`,
-      `<b>Il PT che parla troppo.</b> Può sembrare preparato, ma in sala distrae. Spesso è ansia da prestazione, oppure il bisogno di tenere la comunicazione dove vuole lui, per paura di subire il cliente.`,
-      `<b>Carattere e giornata.</b> Ognuno ha il suo modo, più o meno loquace, e va rispettato: un PT silenzioso non è un PT meno valido. Né il PT né il cliente sono automi. Una giornata in cui il PT parla meno il cliente la percepisce e di solito la rispetta.`
-    ],
-    sala: [
-      `Quando parlare: il respiro si insegna a riposo, prima che serva (${nlink('tre-muri','5 Muri')}). Le sensazioni prevedibili, come DOMS e calo pressorio post-serie, si anticipano prima, non si spiegano dopo.`
-    ],
-    fonti: ['Kahneman D. et al. (1993) Psychol Sci — regola del picco e della fine', 'Buszard et al. (2017) — memoria di lavoro e istruzioni', 'Salmoni et al. (1984) — ipotesi della guida'],
-    link: ['emodinamica','governor','tre-muri']
-  },
-
-  'proprieta': {
-    idea: 'L\'esperienza deve restare del cliente. Il PT fornisce strumenti e contesto, poi lascia gestire.',
-    succede: [
-      `Il miglioramento che conta non è fisico: è che il cliente è più indipendente, fa le cose, le capisce.`,
-      `<b>Fiducia in sé.</b> La fonte più forte è riuscire in prima persona; le parole del PT contano meno (Bandura). In uno studio su anziani, tra le fonti della fiducia solo i risultati ottenuti hanno predetto l'attività fisica.`,
-      `<b>Il riflesso di correzione.</b> Voler aggiustare o convincere il cliente di solito aumenta la resistenza (colloquio motivazionale).`,
-      `<b>Nota.</b> Dare scelte non fa sempre imparare il gesto più in fretta. Serve a far restare il cliente e a farlo sentire padrone di quello che fa (${nlink('motivazione','autonomia')}).`
-    ],
-    fasi: [
-      ['Prime volte','Il PT fa di più: mostra, spiega.'],
-      ['Il recinto',`Il ${sbxlink()}: spazio sicuro, strumenti dentro. Il cliente li gestisce.`],
-      ['Collaborazione','Il cliente gestisce gli strumenti insieme al PT.']
-    ],
-    sala: [
-      `<b>Nota sul respiro.</b> Nelle terapie di esposizione alle sensazioni si discute se la respirazione controllata, usata per "gestire" una sensazione, comunichi che quella sensazione è pericolosa. Il respiro va dato come strumento di regolazione, non come via di fuga.`
-    ],
-    si: [['Io sono qui, prova e dimmi come va.','Open'],['Cosa hai notato nel tuo corpo oggi?','Motivazione e Autonomia']],
-    no: [['Sei soddisfatto?','Motivazione e Autonomia']],
-    fonti: ['Bandura A. (1977) — autoefficacia', 'Miller & Rollnick — colloquio motivazionale', 'Deci & Ryan — autodeterminazione', 'Deacon et al. (2013) — respiro e esposizione alle sensazioni'],
-    link: ['motivazione','governor','interocezione']
+    fonti: ['Bechara A., Damasio A.R. (1999, 2004) — marcatori somatici','Segar M. et al. (2008, 2011)','Teixeira P.J. et al. (2012) Int J Behav Nutr Phys Act','Rodrigues F. et al. (2018) Front Psychol','McGaugh J.L. (2004) Annu Rev Neurosci','Kahneman D. et al. (1993); Redelmeier D. et al. (2003); Zenko Z. et al. (2016)','Brand R., Ekkekakis P. (2018) — teoria affettivo-riflessiva','Ambady N., Rosenthal R. (1993)'],
+    link: ['motivazione','emodinamica','warmup-cooldown']
   },
 
   'triangolo': {
-    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di aguzzino. Il PT non accetta nessuno dei due.',
+    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di persecutore. Il PT non accetta nessuno dei due.',
     succede: [
-      `Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima — "aiutami". Non è cattiveria: è un meccanismo di difesa comodo.`,
-      `Se il PT accetta un ruolo, i ruoli girano: il salvatore stanco diventa persecutore, la vittima accusa il salvatore.`,
-      `Se non viene riconosciuto subito, la disfunzione arriva dopo. È il pattern descritto nei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, il PT gestore del suo comfort.`
+      `<b>I ruoli.</b> Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima. Non è cattiveria: è un meccanismo di difesa comodo.`,
+      `<b>La rotazione.</b> Se il PT accetta un ruolo, i ruoli girano: il salvatore stanco diventa persecutore, la vittima accusa il salvatore.`,
+      `<b>Il costo.</b> Se non viene riconosciuto subito, la disfunzione arriva dopo. È il pattern dei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, il PT gestore del suo comfort.`
     ],
-    uscita: [
-      ['Vittima → Vulnerabile','Riconosce la difficoltà senza consegnarla al PT.'],
-      ['Salvatore → Premuroso','Ascolta e sostiene senza fare al posto del cliente.'],
-      ['Persecutore → Assertivo','Limiti chiari, senza svalutare il cliente.']
+    alert: [
+      ['Ti classifica', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.']],
+      ['Ti consegna la scelta', ['Decidi tu, io mi fido.', 'Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
+      ['Si chiude', ['Io sono fatto così.', 'Oggi non ce la faccio, ma non è colpa mia.']]
     ],
-    fonti: ['Karpman S. (1968) — triangolo drammatico', 'Choy A. (1990) Transactional Analysis Journal — triangolo del vincitore'],
+    alertNota: 'Ogni frase offre al PT due uscite: salvare o condannare. Entrambe confermano il ruolo di vittima.',
+    fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico'],
     link: ['tre-muri','motivazione']
   }
 };
@@ -5216,54 +5145,46 @@ const COM = {
 function renderMemoria(){
   const d=COM['memoria'];
   const sec=t=>`<div class="com-sec">${t}</div>`;
-  const box=(x,y,w,t1,t2,col)=>`<rect x="${x}" y="${y}" width="${w}" height="74" rx="3" fill="rgba(10,9,8,0.9)" stroke="${col}" stroke-opacity="0.55"/>
-    <text x="${x+w/2}" y="${y+30}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="${col}">${t1}</text>
-    <text x="${x+w/2}" y="${y+52}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.65)">${t2}</text>`;
-  const arr=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2-6}" y2="${y}" stroke="rgba(200,212,225,0.4)"/><polygon points="${x2-6},${y-4} ${x2},${y} ${x2-6},${y+4}" fill="rgba(200,212,225,0.4)"/>`;
+  const box=(x,t1,t2,col)=>`<rect x="${x}" y="40" width="190" height="74" rx="3" fill="rgba(10,9,8,0.9)" stroke="${col}" stroke-opacity="0.55"/>
+    <text x="${x+95}" y="70" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="${col}">${t1}</text>
+    <text x="${x+95}" y="92" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.65)">${t2}</text>`;
+  const arr=(x1,x2)=>`<line x1="${x1}" y1="77" x2="${x2-6}" y2="77" stroke="rgba(200,212,225,0.4)"/><polygon points="${x2-6},73 ${x2},77 ${x2-6},81" fill="rgba(200,212,225,0.4)"/>`;
   const E='rgba(225,150,125,0.95)', T='rgba(150,180,210,0.95)';
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
-  h+=comNeeds('memoria');
 
   h+=sec('schema');
   h+=`<div style="margin-bottom:10px;"><svg viewBox="0 0 860 200" style="width:100%;height:auto;display:block;">
-    ${box(0,40,190,'BISOGNO','emotivo',E)}
-    ${arr(190,222,77)}
-    ${box(222,40,190,'PARTE TECNICA','esercizi · obiettivi · risultati',T)}
-    ${arr(412,444,77)}
-    ${box(444,40,190,'ESPERIENZA','vissuta in sala',E)}
-    ${arr(634,666,77)}
-    ${box(666,40,190,'MEMORIA','emotiva',E)}
+    ${box(0,'BISOGNO','emotivo',E)}${arr(190,222)}
+    ${box(222,'PARTE TECNICA','esercizi · obiettivi · risultati',T)}${arr(412,444)}
+    ${box(444,'ESPERIENZA','vissuta in sala',E)}${arr(634,666)}
+    ${box(666,'MEMORIA','emotiva',E)}
     <path d="M761,114 L761,160 L95,160 L95,120" fill="none" stroke="rgba(225,150,125,0.4)"/>
     <polygon points="91,120 95,114 99,120" fill="rgba(225,150,125,0.4)"/>
-    <text x="428" y="182" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">la memoria alimenta il bisogno: il cliente torna, o non torna</text>
+    <text x="428" y="182" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">la memoria decide se il cliente torna</text>
   </svg></div>`;
-  h+=`<div class="com-list"><p>La parte tecnica va fatta bene, ma è il mezzo. Il cliente la percepisce mentre accade e non la ricorda come tale: ricorda come si è sentito. Vale come per l'atleta, che vuole vincere una gara ed è disposto a qualsiasi preparazione per riuscirci. Il sedentario funziona allo stesso modo: il motore è emotivo, e non si può aggirare.</p></div>`;
+  h+=`<div class="com-list"><p>Esercizi, obiettivi e risultati sono lo strumento. Il cliente li percepisce mentre accadono; nella memoria resta lo stato emotivo associato. Vale per il sedentario come per l'atleta, che accetta qualsiasi preparazione per vincere una gara: il motore è emotivo e la dipendenza dal lavoro è emotiva.</p></div>`;
 
-  h+=sec('cosa dicono gli studi');
+  h+=sec('meccanismo');
   const ev=[
-    ['Decidere richiede l\'emozione','Pazienti con lesione della corteccia prefrontale ventromediale conservano l\'intelligenza ma decidono male nella vita quotidiana: non riescono a usare i segnali emotivi per orientare le scelte.','Damasio, Bechara'],
-    ['Gli obiettivi razionali reggono meno','Donne di mezza età con obiettivi di salute o di peso facevano meno attività, a 1 mese e a 1 anno, di chi cercava benessere e meno stress nella giornata.','Segar 2008, 2011'],
-    ['Resta la motivazione interna','La motivazione intrinseca predice meglio l\'aderenza a lungo termine. Un approccio utilitaristico, con l\'esercizio prescritto dall\'esterno, è indicato come possibile causa degli abbandoni.','Teixeira 2012'],
-    ['Il professionista freddo','Gli abbandoni vengono collegati anche a professionisti che usano approcci forzati e commerciali e vedono le persone solo come clienti.','Rodrigues 2018'],
-    ['Cosa si prova durante','Un miglioramento della risposta affettiva durante esercizio moderato è legato all\'attività futura.','Rhodes & Kates 2015'],
-    ['Picco e fine','Il ricordo di un\'esperienza dipende soprattutto dal momento più intenso e dalla chiusura, poco dalla durata. Chiudere la sessione scendendo di intensità migliora il piacere ricordato e quello previsto.','Kahneman; Redelmeier; Zenko 2016'],
-    ['Perché resta l\'emozione','L\'attivazione emotiva rinforza il consolidamento della memoria, attraverso l\'amigdala e gli ormoni dello stress.','McGaugh'],
-    ['Il ricordo decide la volta dopo','Le esperienze passate creano una valutazione automatica dell\'allenamento. Con stanchezza o una giornata pesante è lei a decidere se il cliente viene.','Brand & Ekkekakis 2018'],
-    ['Le piccole cose','Pochi secondi di comportamento non verbale di un insegnante predicevano le valutazioni di fine semestre. Nei chirurghi, il solo tono di voce distingueva chi aveva già subito cause.','Ambady 1993, 2002']
+    ['Decisione','Le scelte usano segnali emotivi legati all\'esperienza passata. Con lesione prefrontale ventromediale l\'intelligenza resta integra e le decisioni quotidiane peggiorano.','Bechara, Damasio'],
+    ['Obiettivi','Obiettivi di peso e salute, lontani nel tempo, si associano a meno attività rispetto a obiettivi di benessere immediato.','Segar 2008, 2011'],
+    ['Aderenza','L\'aderenza a lungo termine è predetta dalla motivazione intrinseca. Un approccio prescrittivo e utilitaristico è associato all\'abbandono.','Teixeira 2012; Rodrigues 2018'],
+    ['Consolidamento','L\'attivazione emotiva rinforza il consolidamento della memoria, tramite amigdala e ormoni dello stress.','McGaugh 2004'],
+    ['Picco e fine','Il ricordo dipende dal picco e dalla chiusura, poco dalla durata. Una chiusura a intensità decrescente migliora il piacere ricordato.','Kahneman 1993; Zenko 2016'],
+    ['Ritorno','L\'esperienza passata produce una valutazione automatica dell\'allenamento: con risorse basse è questa a decidere se il cliente viene.','Brand & Ekkekakis 2018'],
+    ['Segnali minimi','Pochi secondi di comportamento non verbale bastano a orientare il giudizio su una persona.','Ambady 1993']
   ];
-  h+=`<div class="mem-ev">${ev.map(([t,x,src])=>`<div><b>${t}</b><span>${x}</span><em>${src}</em></div>`).join('')}</div>`;
+  h+=`<div class="mem-sys">${ev.map(([t,x,src])=>`<div><b>${t}</b><span>${x} <em style="font-style:normal;font-size:11px;color:rgba(200,212,225,0.45);">${src}</em></span></div>`).join('')}</div>`;
 
-  h+=sec('nel nostro sistema');
+  h+=sec('nel sistema');
   const sys=[
-    [`Protocolli autoregolanti`,`La soddisfazione viene dalla proprietà della scelta: in ${plink('open-floor','Open')} l'ordine e le reps, in ${plink('self','Self')} il posto di ogni famiglia (${nlink('proprieta','La Proprietà')}).`],
-    [`Preparazione fredda`,`Una sessione fatta solo di istruzioni operative lavora sulla parte tecnica e lascia scoperto il bisogno (${nlink('parlare-tacere','Parlare e Tacere')}; ${nlink('interocezione','"Fanne 10"')}).`],
-    [`Economia e fiducia`,`Il margine si riduce quando il cliente verifica che dopo sta meglio (${nlink('economia','Economia')}).`],
-    [`Governor`,`Il rilascio non si richiede: segue le evidenze accumulate (${nlink('governor','Central Governor')}).`],
-    [`Chiusura`,`Il cooldown come momento di feedback pesa sul ricordo (${nlink('warmup-cooldown','Warm-up / Cooldown')}).`]
+    ['Protocolli autoregolanti',`In ${plink('open-floor','Open')} e ${plink('self','Self')} la scelta è del cliente: la soddisfazione passa dalla proprietà della scelta.`],
+    ['Istruzioni operative',`Una sessione fatta solo di istruzioni lavora sulla parte tecnica e lascia scoperto il bisogno (${nlink('interocezione','"Fanne 10"')}).`],
+    ['Margine',`Si riduce quando il cliente verifica che dopo sta meglio (${nlink('economia','Economia')}).`],
+    ['Chiusura',`Il cooldown come momento di feedback pesa sul ricordo (${nlink('warmup-cooldown','Warm-up / Cooldown')}).`]
   ];
   h+=`<div class="mem-sys">${sys.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
-  h+=comCross('memoria');
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
   h+=`</div></div>`;
@@ -5275,26 +5196,19 @@ function renderCom(id){
   const sec=t=>`<div class="com-sec">${t}</div>`;
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
-  h+=comNeeds(id);
   h+=sec('cosa succede');
   h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
-  if(d.uscita){
-    const tri=(x,top1,top2,bot,col,tit)=>`
-      <text x="${x+150}" y="22" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" letter-spacing="3" fill="rgba(200,212,225,0.55)">${tit}</text>
-      <polygon points="${x+40},70 ${x+260},70 ${x+150},230" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
-      <circle cx="${x+40}" cy="70" r="4" fill="${col}"/><circle cx="${x+260}" cy="70" r="4" fill="${col}"/><circle cx="${x+150}" cy="230" r="4" fill="${col}"/>
-      <text x="${x+40}" y="54" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${top1}</text>
-      <text x="${x+260}" y="54" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${top2}</text>
-      <text x="${x+150}" y="256" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${bot}</text>`;
+  if(d.alert){
+    const col='rgba(225,120,105,0.90)';
+    const pt=(x,y,l,ty)=>`<circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${ty}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${l}</text>`;
     h+=sec('schema');
-    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 700 270" style="width:100%;height:auto;display:block;">
-      ${tri(0,'Persecutore','Salvatore','Vittima','rgba(225,120,105,0.90)','TRIANGOLO DRAMMATICO')}
-      ${tri(400,'Assertivo','Premuroso','Vulnerabile','rgba(130,200,160,0.90)','TRIANGOLO DEL VINCITORE')}
-      <line x1="318" y1="150" x2="382" y2="150" stroke="rgba(200,212,225,0.35)" stroke-width="1"/>
-      <polygon points="382,146 390,150 382,154" fill="rgba(200,212,225,0.35)"/>
+    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 400 250" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">
+      <polygon points="200,40 70,200 330,200" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
+      ${pt(200,40,'Vittima',24)}${pt(70,200,'Salvatore',226)}${pt(330,200,'Persecutore',226)}
     </svg></div>`;
-    h+=sec('l\'uscita — triangolo del vincitore');
-    h+=`<div class="com-grid3">${d.uscita.map(([r,t])=>`<div><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
+    h+=sec('frasi di alert');
+    h+=`<div class="com-alert">${d.alert.map(([t,fr])=>`<div><b>${t}</b>${fr.map(f=>`<span>"${f}"</span>`).join('')}</div>`).join('')}</div>`;
+    h+=`<div class="com-list"><p>${d.alertNota}</p></div>`;
   }
   if(d.fasi){
     h+=sec('le fasi');
@@ -5315,7 +5229,6 @@ function renderCom(id){
       <div class="no"><b>no</b>${f(d.no)}</div>
     </div>`;
   }
-  h+=comCross(id);
   h+=sec('collegamenti');
   h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
@@ -5326,38 +5239,20 @@ function renderCom(id){
 // ── COMUNICAZIONE · AGGANCI ───────────────────────────────────────────────────
 // Passaggi del file che riguardano la comunicazione, raggruppati per blocco.
 // n = nodo (o p = protocollo Sandbox), t = etichetta, q = testo da trovare nella pagina.
-const COM_IDS=['economia','mostrare-sentire','parlare-tacere','proprieta','memoria','triangolo'];
+const COM_IDS=['economia','memoria','triangolo'];
 const AGGANCI=[
   {b:'economia', n:'governor', t:'Il rilascio non si accelera con incoraggiamenti', q:'Non si accelera con incoraggiamenti'},
   {b:'economia', p:'open-floor', n:'sandbox', t:'Open · le reps minime non sono un obiettivo', q:'Le reps minime non sono un obiettivo'},
   
   {b:'economia', n:'interocezione', t:'"Sono stanco quindi devo fermarmi"', q:'Sono stanco quindi'},
 
-  {b:'mostrare-sentire', n:'base-aerobica', t:'Il cue sul respiro: non serve spiegare la fisiologia', q:'Non serve spiegare la fisiologia'},
-  {b:'mostrare-sentire', n:'steady-state', t:'"Riesci a parlarmi?" è interocezione guidata', q:'interocezione guidata'},
-  {b:'mostrare-sentire', n:'crossover', t:'Quando educare il cliente: la prima domanda sul respiro', q:'senti quando il respiro cambia'},
-  {b:'mostrare-sentire', n:'interocezione', t:'Stimare la FC prima di guardarla', q:'stimare la propria frequenza'},
 
   {b:'triangolo', n:'tre-muri', t:'Il cliente vittima, il PT gestore del comfort', q:'gestore del suo comfort'},
   {b:'triangolo', n:'resoconto', t:'Richiede un supporto, non un soccorritore', q:'non un soccorritore'},
   {b:'triangolo', n:'governor', t:'Trainer apprensivo, trainer distaccato', q:'trainer apprensivo'},
   {b:'triangolo', p:'open-floor', n:'sandbox', t:'Open · la strategia del cliente non si discute', q:'La strategia del cliente non si discute'},
 
-  {b:'parlare-tacere', n:'governor', t:'Comunicazione nocebo: "attento alla schiena"', q:'attento alla schiena'},
-  {b:'parlare-tacere', n:'governor', t:'Il non verbale del PT', q:'non verbale conta'},
-  {b:'parlare-tacere', n:'emodinamica', t:'Il calo post-serie si anticipa, non si spiega dopo', q:'va anticipato verbalmente'},
-  {b:'parlare-tacere', n:'tre-muri', t:'DOMS: anticipare prima, non rassicurare dopo', q:'va anticipato esplicitamente'},
-  {b:'parlare-tacere', n:'tre-muri', t:'Il respiro si insegna a riposo', q:'va insegnata a riposo'},
-  {b:'parlare-tacere', n:'sna', t:'Il respiro lento non richiede spiegazioni teoriche', q:'Non richiede spiegazioni'},
-  {b:'parlare-tacere', n:'interocezione', t:'"Fanne 10": le istruzioni quantitative', q:'Fanne 10'},
-  {b:'parlare-tacere', n:'warmup-cooldown', t:'La parte comunicativa prima del warm-up', q:'parte comunicativa'},
-  {b:'parlare-tacere', n:'controindicazioni', t:'"Parlane col tuo medico"', q:'parlane col tuo medico'},
 
-  {b:'proprieta', n:'motivazione', t:'Non chiedere "sei soddisfatto?"', q:'Non chiedere "sei soddisfatto?"'},
-  {b:'proprieta', n:'motivazione', t:'Il PT che non lascia spazio all\'errore', q:'spazio all\'errore'},
-  {b:'proprieta', n:'governor', t:'Il rilascio del governor non si può richiedere', q:'Il rilascio del governor non si può richiedere'},
-  {b:'proprieta', p:'open-floor', n:'sandbox', t:'Open · un test di fiducia, per entrambi', q:'test di fiducia'},
-  {b:'proprieta', n:'sandbox', t:'La mappa dei protocolli: l\'asse dell\'autonomia', q:'Ricorda da solo gli esercizi'},
   {b:'memoria', n:'emodinamica', t:'Peak-End: la sessione si ricorda dal picco e dalla fine', q:'Peak-End Rule'},
   {b:'memoria', n:'warmup-cooldown', t:'Il cooldown come momento di feedback', q:'Momento di feedback'},
   {b:'memoria', n:'governor', t:'Il non verbale del PT arriva prima delle parole', q:'non verbale conta'}
@@ -5370,39 +5265,6 @@ function openNodeAt(i){
   seekText(a.q);
 }
 
-// ── COMUNICAZIONE · I TRE BISOGNI ───────────────────────────────────────────
-const BISOGNI=[
-  {k:'autonomia', nome:'Autonomia', col:'rgba(130,200,160,0.95)',
-   def:'Sentire che quello che si fa è scelto e condiviso, non imposto. Non è indipendenza: si può essere seguiti da vicino e sentirsi autonomi.'},
-  {k:'competenza', nome:'Competenza', col:'rgba(150,185,220,0.95)',
-   def:'Sentirsi capaci di fare quello che si sta facendo.'},
-  {k:'relazione', nome:'Relazione', col:'rgba(225,150,125,0.95)',
-   def:'Sentirsi considerati come persona da chi si ha accanto: in sala, dal PT.'}
-];
-// Passaggi dei blocchi della sezione, per bisogno. q = testo da trovare nel blocco.
-const PASSI=[
-  {k:'autonomia', b:'proprieta',      q:"L'esperienza deve restare del cliente", t:'Il PT dà strumenti e contesto, poi lascia gestire'},
-  {k:'autonomia', b:'proprieta',      q:'spazio sicuro, strumenti dentro', t:'Il recinto: gli strumenti li gestisce il cliente'},
-  {k:'autonomia', b:'economia',       q:'Un intervallo, non uno stop', t:'Le ripetizioni come intervallo: è il cliente a dire se è leggero'},
-  {k:'autonomia', b:'parlare-tacere', q:"Tacere dopo l'impegno", t:'Dopo lo sforzo il PT tace: sarà il cliente a cercarlo'},
-  {k:'autonomia', b:'triangolo',      q:'Salvatore → Premuroso', t:'Sostenere senza fare al posto del cliente'},
-
-  {k:'competenza', b:'economia',       q:'Il margine.', t:'Chiudere vicino a ciò che sa di poter gestire'},
-  {k:'competenza', b:'economia',       q:'Sopra soglia.', t:'Oltre la soglia si impara col tempo, non si pretende'},
-  {k:'competenza', b:'mostrare-sentire', q:'Autoimitazione.', t:'Dall\'imitazione del PT all\'imitazione di sé'},
-  {k:'competenza', b:'mostrare-sentire', q:'Sentire.', t:'Lo scarto tra previsto e sentito dice se lo sta facendo davvero'},
-  {k:'competenza', b:'proprieta',      q:'Fiducia in sé.', t:'La fonte più forte è riuscire in prima persona'},
-  {k:'competenza', b:'parlare-tacere', q:'Non sovraccaricare.', t:'Correggere ogni ripetizione lega il cliente alla voce del PT'},
-
-  {k:'relazione', b:'memoria',        q:'Il bisogno del cliente è emotivo', t:'Il bisogno è emotivo, la parte tecnica lo soddisfa'},
-  {k:'relazione', b:'memoria',        q:'Il professionista freddo', t:'Chi vede le persone solo come clienti'},
-  {k:'relazione', b:'economia',       q:'Cosa serve.', t:'Aiuto emotivo e fiducia nel PT'},
-  {k:'relazione', b:'parlare-tacere', q:'Picco e fine.', t:'Il ricordo è un momento vissuto insieme al PT'},
-  {k:'relazione', b:'parlare-tacere', q:'Il silenzio non è assenza.', t:'Vedere tutto e riconoscere il lavoro alla fine'},
-  {k:'relazione', b:'triangolo',      q:'Il PT non accetta nessuno dei due', t:'Né salvatore né aguzzino'}
-];
-const bis=k=>BISOGNI.find(x=>x.k===k);
-
 // Cerca un testo nel pannello aperto e ci porta la pagina.
 function seekText(q){
   let tries=0;
@@ -5411,7 +5273,7 @@ function seekText(q){
     let best=null;
     if(wrap){
       wrap.querySelectorAll('*').forEach(el=>{
-        if(el.offsetParent===null||el.closest('.com-cross')) return;
+        if(el.offsetParent===null) return;
         const tx=el.textContent||'';
         if(tx.includes(q) && (!best || tx.length<=best.textContent.length)) best=el;
       });
@@ -5423,35 +5285,6 @@ function seekText(q){
   };
   setTimeout(seek,450);
 }
-function openPasso(i){ const a=PASSI[i]; if(!a) return; openNodeById(a.b); seekText(a.q); }
-function openBisogno(k){
-  openNodeById('comunicazione');
-  let tries=0;
-  const go=()=>{ const el=document.getElementById('bis-'+k);
-    if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('com-hit'); void el.offsetWidth; el.classList.add('com-hit'); }
-    else if(++tries<12) setTimeout(go,150); };
-  setTimeout(go,450);
-}
-// In testa a ogni blocco: i bisogni che tocca.
-function comNeeds(id){
-  const ks=BISOGNI.filter(B=>PASSI.some(a=>a.b===id&&a.k===B.k));
-  if(!ks.length) return '';
-  return `<div class="com-needs">${ks.map(B=>`<span onclick="openBisogno('${B.k}')" style="color:${B.col};border-color:${B.col.replace('0.95','0.35')}">${B.nome}</span>`).join('')}</div>`;
-}
-// In fondo a ogni blocco: gli stessi bisogni negli altri blocchi.
-function comCross(id){
-  const ks=BISOGNI.filter(B=>PASSI.some(a=>a.b===id&&a.k===B.k));
-  if(!ks.length) return '';
-  let h=`<div class="com-sec">gli stessi bisogni negli altri blocchi</div><div class="com-cross">`;
-  ks.forEach(B=>{
-    h+=`<div class="com-ag"><div class="com-ag-h" style="color:${B.col}">${B.nome}</div>`;
-    PASSI.forEach((a,i)=>{ if(a.k!==B.k||a.b===id) return;
-      h+=`<div class="com-ag-r" onclick="openPasso(${i})"><span>${nodeMap[a.b].name}</span>${a.t}</div>`; });
-    h+=`</div>`;
-  });
-  return h+`</div>`;
-}
-
 // Striscia in fondo ai nodi che hanno agganci: porta ai blocchi di Comunicazione.
 function comStrip(id){
   const items=AGGANCI.map((a,i)=>({...a,i})).filter(a=>a.n===id);
@@ -5464,33 +5297,8 @@ function comStrip(id){
 // Pagina d'ingresso della sezione
 function renderComIntro(){
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-idea" style="font-size:19px;">La sezione gira su tre bisogni: autonomia, competenza, relazione. Quando il PT li sostiene, la motivazione diventa del cliente e regge nel tempo.</div>`;
-
-  h+=`<div class="com-sec">i tre bisogni</div>`;
-  h+=`<div class="bis-cols">`;
-  BISOGNI.forEach(B=>{
-    h+=`<div class="bis-col" id="bis-${B.k}" style="border-top-color:${B.col.replace('0.95','0.55')}"><b style="color:${B.col}">${B.nome}</b><p>${B.def}</p>`;
-    PASSI.forEach((a,i)=>{ if(a.k!==B.k) return;
-      h+=`<div class="bis-r" onclick="openPasso(${i})"><span>${nodeMap[a.b].name}</span>${a.t}</div>`; });
-    h+=`</div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="com-list"><p>I tre bisogni si sostengono tra loro: per questo gli stessi blocchi tornano sotto bisogni diversi.</p></div>`;
-
-  h+=`<div class="com-sec">mappa</div>`;
-  h+=`<div class="bis-map"><div class="bis-mh"><span></span>${BISOGNI.map(B=>`<span style="color:${B.col}" onclick="openBisogno('${B.k}')">${B.nome}</span>`).join('')}</div>`;
-  COM_IDS.forEach(id=>{
-    h+=`<div class="bis-mr"><span onclick="openNodeById('${id}')">${nodeMap[id].name}</span>${BISOGNI.map(B=>{
-      const n=PASSI.filter(a=>a.b===id&&a.k===B.k).length;
-      return `<span>${n?`<i style="background:${B.col}"></i>`:''}</span>`;}).join('')}</div>`;
-  });
-  h+=`</div>`;
-
-  h+=`<div class="com-dato"><span>il dato</span>Una meta-analisi su 73 studi sperimentali nel campo della salute: gli interventi costruiti su questi tre bisogni producono cambiamenti piccoli-medi nella motivazione e nei comportamenti di salute. I cambiamenti di comportamento si associano alla motivazione autonoma e al sostegno ricevuto, non alla motivazione controllata. Nell'esercizio, una revisione sistematica indica come rilevante il sostegno all'autonomia da parte dei professionisti.</div>`;
-  h+=`<div class="com-fonti">Ryan R.M., Deci E.L. (2000) Am Psychol; (2017) Self-Determination Theory · Deci E.L., Ryan R.M. (2012) Int J Behav Nutr Phys Act — autonomia, non indipendenza · Ntoumanis N. et al. (2021) Health Psychol Rev · Teixeira P.J. et al. (2012) · Rodrigues F. et al. (2018) Front Psychol</div>`;
-
-  h+=`<div class="com-sec" style="margin-top:36px;">agganci nel file</div>`;
-  h+=`<div class="com-list"><p style="font-size:14px;color:rgba(200,212,225,0.70);">Passaggi degli altri nodi che riguardano la comunicazione. Cliccando si apre il nodo sul passaggio.</p></div>`;
+  h+=`<div class="com-idea" style="font-size:19px;">In sala una parte del lavoro è tecnica e una parte è comunicativa. Questa sezione raccoglie la parte comunicativa.</div>`;
+  h+=`<div class="com-sec">agganci nel file</div>`;
   COM_IDS.forEach(b=>{
     h+=`<div class="com-ag"><div class="com-ag-h">${nlink(b,nodeMap[b].name)}</div>`;
     AGGANCI.forEach((a,i)=>{
@@ -5637,7 +5445,7 @@ function renderTreMuri(){
 
 
   h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
-    +"Comunicazione: "+nlink('parlare-tacere','Parlare e Tacere')+" &middot; "+nlink('proprieta','La Proprietà')+" &middot; "+nlink('triangolo','Il Triangolo')
+    +"Comunicazione: "+nlink('triangolo','Il Triangolo')
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
