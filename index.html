@@ -820,6 +820,15 @@ body::before{
 .com-alert b{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(225,140,120,0.90);}
 .com-alert span{font-size:14px;font-weight:300;line-height:1.5;color:rgba(215,225,236,0.92);font-style:italic;}
 @media(max-width:700px){.com-alert{grid-template-columns:1fr;}}
+.flusso{margin:0 0 28px;}
+.flusso-r{display:grid;grid-template-columns:280px 1fr 44px;gap:14px;align-items:center;padding:7px 0;}
+.flusso-r span{font-size:14px;font-weight:300;color:rgba(212,222,233,0.92);}
+.flusso-r div{height:14px;}
+.flusso-r i{display:block;height:100%;border-left:2px solid;}
+.flusso-r b{font-size:14px;font-weight:600;text-align:right;}
+.flusso-leg{display:flex;gap:18px;justify-content:flex-end;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
+.flusso-emo{margin-top:14px;padding:10px 14px;border:1px dashed rgba(200,212,225,0.25);font-size:13px;font-weight:300;color:rgba(200,212,225,0.75);text-align:center;}
+@media(max-width:700px){.flusso-r{grid-template-columns:1fr 36px;}.flusso-r span{grid-column:1/3;}}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
 @media(max-width:700px){
   .com-idea{font-size:18px;padding:20px 12px 24px;}
@@ -5254,7 +5263,31 @@ function comStrip(id){
 
 // Pagina d'ingresso della sezione
 function renderComIntro(){
-  return '';
+  const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)';
+  const passi=[
+    ['Cosa sa il trainer',100,T],
+    ['Cosa riesce a comunicare',80,T],
+    ['Cosa il cliente capisce e può usare',60,C],
+    ['Cosa mette in pratica',40,C],
+    ['Cosa capisce di quello che ha fatto',25,C],
+    ['Cosa ricorda nel tempo',15,C]
+  ];
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=`<div class="com-sec">da quello che si vorrebbe a quello che resta</div>`;
+  h+=`<div class="flusso">`;
+  passi.forEach(([t,v,col])=>{
+    h+=`<div class="flusso-r"><span>${t}</span><div><i style="width:${v}%;background:${col.replace('0.95','0.35')};border-color:${col}"></i></div><b style="color:${col}">${v}</b></div>`;
+  });
+  h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
+  h+=`<div class="flusso-emo">in ogni passaggio: lo stato emotivo del trainer e del cliente, che allarga o stringe il flusso</div>`;
+  h+=`</div>`;
+  h+=`<div class="com-list">
+    <p>Ogni passaggio perde qualcosa. Le prime perdite sono del trainer, le altre del cliente. Quando il cliente non fa quello che gli è stato detto, la perdita può essere in un punto qualunque: a volte è del cliente, a volte del trainer, a volte di nessuno dei due.</p>
+    <p>Non è un passaggio logico. Sono due persone che parlano, e in ogni punto lo stato emotivo di entrambi regola quanto passa.</p>
+  </div>`;
+  h+=`<div class="com-fonti">I numeri non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
+  h+=`</div></div>`;
+  return h;
 }
 
 function renderTreMuri(){
