@@ -4245,14 +4245,14 @@ function renderInterocezione(){
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Alcune volte non sanno dirlo.<br>Peggio ancora, alcune volte non sanno nemmeno che non lo sanno.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">A volte il cliente non sa dire come sta.<br>E a volte non sa nemmeno di non saperlo.</div>
   </div>`;
 
   // ── APERTURA ──
   h+=`<div style="max-width:884px;margin:0 auto 36px;font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-    Spesso vorremmo sapere come sta andando l'allenamento veramente "nel" cliente, e quindi chiediamo "come va?" con un campionario di domande molto variegato. Ma alcune volte loro non sanno dirlo, e peggio ancora, alcune volte non sanno nemmeno che non lo sanno.<br><br>
-    Non hanno mai dovuto saperlo perché sono informazioni che non sono mai servite a uno scopo preciso — quindi oltre a essere poche, sono confuse.<br><br>
-    Quelle che sanno riconoscere sono quelle che nel tempo hanno sviluppato un collegamento a uno stato d'animo. Per nostra sfortuna, sono tutte negative.
+    Spesso vorremmo sapere come il cliente sta vivendo l'allenamento dall'interno, e per questo gli chiediamo "come va?" in molti modi diversi. A volte però il cliente non sa rispondere, e a volte non sa nemmeno di non saperlo.<br><br>
+    Non ha mai avuto bisogno di saperlo, perché quelle informazioni non gli sono mai servite a uno scopo preciso. Per questo sono poche e confuse.<br><br>
+    Le sensazioni che riconosce sono quelle che, con il tempo, ha collegato a uno stato d'animo, e purtroppo sono tutte negative.
   </div>`;
 
 
@@ -4267,9 +4267,9 @@ function renderInterocezione(){
     </div>
     <div style="width:32px;height:1px;background:rgba(120,180,220,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-      Chiedere al cliente di stimare la propria frequenza cardiaca prima di guardarla è un test semplice e informativo — quando capita, non come routine obbligatoria. Lo scarto tra la stima e il dato reale dice qualcosa di concreto su quanto il sistema interocettivo è sviluppato. Nelle prime sessioni l'errore è spesso di 20-30 bpm — non perché il cliente non si stia sforzando, ma perché non ha mai avuto motivo di prestare attenzione a quel segnale.<br><br>
-      Lo scarto si riduce nel tempo, spontaneamente, per effetto dell'esposizione ripetuta. Non è necessario insegnarlo — è sufficiente che il cliente abbia accesso al dato reale subito dopo la stima.<br><br>
-      Se dopo 8-10 sessioni lo scarto rimane alto è un'informazione utile: il cliente gestisce ancora l'intensità in modo esterno, senza un riferimento interno consolidato.
+      Chiedere al cliente di stimare la propria frequenza cardiaca prima di guardarla è un test semplice e utile, da fare quando capita e non come routine. La differenza tra la stima e il dato reale indica in modo concreto quanto è sviluppata la sua interocezione. Nelle prime sessioni l'errore è spesso di 20-30 battiti, non perché il cliente non si impegni, ma perché non ha mai avuto motivo di fare attenzione a quel segnale.<br><br>
+      La differenza si riduce da sola nel tempo, con l'esposizione ripetuta. Non serve insegnarlo: basta che il cliente veda il dato reale subito dopo la stima.<br><br>
+      Se dopo 8-10 sessioni la differenza resta alta, hai un'informazione utile: il cliente regola ancora l'intensità con riferimenti esterni, perché non ne ha ancora uno interno.
     </div>
   </div>`;
 
@@ -4281,14 +4281,14 @@ function renderInterocezione(){
     </div>
     <div style="width:32px;height:1px;background:rgba(200,180,120,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;">
-      Spesso non hai accesso diretto ai tuoi stati interni — fame, stanchezza, motivazione. Li <em>inferisci</em> osservando te stesso e il contesto dall'esterno, esattamente come faresti con un'altra persona.
+      Secondo la teoria dell'auto-percezione (Self-Perception Theory) spesso non percepiamo direttamente i nostri stati interni, come fame, stanchezza o motivazione. Li <em>deduciamo</em> osservando noi stessi e il contesto dall'esterno, come faremmo con un'altra persona.
     </div>
 
     <div style="max-width:884px;margin:0 auto 28px;background:rgba(0,0,0,0.15);border:1px solid rgba(200,180,120,0.10);border-radius:3px;overflow:hidden;">
       ${[
-        {cue:'"Sono le 7:30',stato:'ho fame"',note:"non stai sentendo la fame — la stai deducendo dall'orario"},
-        {cue:'"Sono 3 ore',stato:'sono stufo"',note:'la durata come sostituto della saturazione'},
-        {cue:'"40 kg',stato:'troppi"',note:'il dato oggettivo del peso corregge la percezione interna'},
+        {cue:'"Sono le 7:30',stato:'ho fame"',note:"non senti la fame: la deduci dall'orario"},
+        {cue:'"Sono 3 ore',stato:'sono stufo"',note:'la durata prende il posto della sensazione di essere stufo'},
+        {cue:'"40 kg',stato:'troppi"',note:'il numero sul peso prevale su quello che senti'},
       ].map((r,i)=>`
       <div style="display:grid;grid-template-columns:140px 130px 1fr;gap:0;align-items:center;padding:12px 20px;${i>0?'border-top:1px solid rgba(200,180,120,0.06);':''}">
         <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(210,222,232,0.88);">${r.cue}</div>
@@ -4298,15 +4298,15 @@ function renderInterocezione(){
     </div>
 
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;">
-      Chi non ha storia motoria non ha mai allenato il riconoscimento degli stati corporei. I segnali interni sono deboli e mal interpretati. Il cervello compensa con segnali esterni — ma quelli disponibili sono spesso sbagliati o fuorvianti.
+      Chi non ha mai fatto attività fisica non ha mai allenato la capacità di riconoscere gli stati del proprio corpo. I segnali interni gli arrivano deboli e li interpreta male, e il cervello li sostituisce con segnali esterni, che però spesso sono sbagliati o fuorvianti.
     </div>
 
     <div style="display:flex;flex-direction:column;gap:6px;">
       ${[
-        {frase:'"Sono stanco quindi devo fermarmi"',spieg:"Spesso è fatica percepita da deconditioning, non danno reale. Il sedentario non ha il riferimento per distinguere fatica utile da segnale di stop."},
-        {frase:'"Non sento nulla, allora sto andando bene"',spieg:"L'assenza di segnali non significa intensità appropriata — può significare che i recettori non sono ancora sensibili. La comfort zone viene scambiata per zona ottimale."},
-        {frase:'"Ho fatto 20 minuti, allora ho fatto abbastanza"',spieg:"Riferimento temporale esterno che sostituisce la lettura dell'sforzo reale. La durata come sostituto del lavoro svolto."},
-        {frase:'"Mi fa male qui, allora mi sono fatto male"',spieg:"DOMS, tensione muscolare da vasodilatazione, fatica locale — per chi non ha sistema di riferimento, qualsiasi segnale insolito viene categorizzato come danno."},
+        {frase:'"Sono stanco quindi devo fermarmi"',spieg:"Spesso è fatica dovuta al deallenamento, non un danno. Il sedentario non ha un riferimento per distinguere la fatica utile da un vero segnale di stop."},
+        {frase:'"Non sento nulla, allora sto andando bene"',spieg:"L'assenza di segnali non vuol dire che l'intensità sia giusta: può voler dire che i recettori non sono ancora sensibili. In questo caso il cliente scambia la zona di comfort per la zona di lavoro adatta."},
+        {frase:'"Ho fatto 20 minuti, allora ho fatto abbastanza"',spieg:"Il tempo trascorso, un riferimento esterno, prende il posto della percezione dello sforzo reale."},
+        {frase:'"Mi fa male qui, allora mi sono fatto male"',spieg:"Può essere DOMS, tensione muscolare dovuta all'aumento del flusso di sangue o fatica locale. Chi non ha riferimenti classifica come danno qualsiasi segnale insolito."},
       ].map(r=>`
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 16px;background:rgba(0,0,0,0.12);border-left:2px solid rgba(200,180,120,0.20);border-radius:0 2px 2px 0;">
         <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(200,180,120,0.75);">${r.frase}</div>
@@ -4323,13 +4323,13 @@ function renderInterocezione(){
     </div>
     <div style="width:32px;height:1px;background:rgba(120,200,150,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;">
-      Quando il cliente riceve un numero di reps, lo usa come mappa della fatica attesa — non come stimolo da esplorare. "Fanne 10" significa: alla decima dovrei essere stanco, raggiungere un massimo ipotetico di disagio. Il numero diventa il riferimento esterno per capire come dovrebbe sentirsi, non una soglia da attraversare per scoprire cosa c'è dall'altra parte.
+      Quando il cliente riceve un numero di ripetizioni, lo usa per prevedere quanta fatica deve sentire, non come uno stimolo da esplorare. "Fanne 10" per lui significa: alla decima dovrei essere stanco, al massimo del disagio. Il numero diventa il riferimento esterno per capire come dovrebbe sentirsi, invece che una soglia da superare per scoprire cosa succede dopo.
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
       ${[
-        {formula:'"Fanne 10"',problema:'Crea un\'aspettativa di saturazione calibrata sul numero. Il cliente gestisce le energie per arrivare alla decima, non per esplorare. Se alla sesta è già al limite, sente di aver fallito. Se alla decima sta bene, si ferma comunque — il compito è finito.',col:'rgba(200,120,120,0.70)'},
-        {formula:'"Fanne quante riesci"',problema:'Non risolve il problema — lo sposta. Toglie il tetto numerico ma mette dentro la dimensione valutativa. È un invito a performare, non a esplorare. Il cliente smette quando pensa che tu abbia visto abbastanza.',col:'rgba(200,160,100,0.70)'},
+        {formula:'"Fanne 10"',problema:'Crea l\'aspettativa di arrivare al limite proprio a quel numero. Il cliente dosa le energie per arrivare alla decima, non per esplorare. Se alla sesta è già al limite, sente di aver fallito; se alla decima sta bene, si ferma comunque, perché il compito è finito.',col:'rgba(200,120,120,0.70)'},
+        {formula:'"Fanne quante riesci"',problema:'Non risolve il problema, lo sposta. Toglie il limite numerico ma introduce il giudizio: è un invito a dare una prestazione, non a esplorare. Il cliente smette quando pensa che tu abbia visto abbastanza.',col:'rgba(200,160,100,0.70)'},
       ].map(r=>`
       <div style="padding:16px 18px;background:rgba(0,0,0,0.15);border-top:3px solid ${r.col};border-radius:0 0 3px 3px;">
         <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:${r.col};margin-bottom:10px;">${r.formula}</div>
@@ -4339,7 +4339,7 @@ function renderInterocezione(){
 
     <div style="padding:16px 20px;background:rgba(0,0,0,0.12);border-left:3px solid rgba(180,195,210,0.15);border-radius:0 2px 2px 0;">
       <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);">
-        Qualsiasi istruzione quantitativa — con o senza numero — ancora il cliente a un riferimento esterno invece di costruire uno interno. Che è esattamente il problema della Self-Perception Theory.
+        Qualsiasi istruzione basata sulla quantità, con o senza un numero, lega il cliente a un riferimento esterno invece di aiutarlo a costruirne uno interno. È esattamente il problema descritto dalla teoria dell'auto-percezione.
       </div>
     </div>
   </div>`;
@@ -4347,9 +4347,9 @@ function renderInterocezione(){
   // ── IMPLICAZIONE PT ──
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il cliente che dice "sto bene" dopo tre serie pesanti non sta mentendo — sta usando un segnale esterno sbagliato. Il PT che conosce la self-perception theory non corregge la risposta, costruisce il contesto in cui il cliente impara a produrne una migliore.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Non dare numeri di reps come obiettivo. Dai un numero come soglia minima oltre cui inizia lo spazio di esplorazione — e lascia che il cliente decida sulla base di quello che sente, non di quello che pensa tu voglia vedere.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">"A parole tue, come stai?" vale più di qualsiasi scala numerica — ma solo dopo che il cliente ha sviluppato abbastanza vocabolario interocettivo per rispondere in modo non automatico.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il cliente che dice "sto bene" dopo tre serie pesanti non mente: sta usando un segnale esterno sbagliato. Non correggere la sua risposta, ma crea le condizioni perché impari a darne una più precisa.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Non dare il numero di ripetizioni come obiettivo. Dallo come soglia minima, oltre la quale il cliente è libero di esplorare, e lascia che decida in base a quello che sente, non a quello che pensa tu voglia vedere.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">"A parole tue, come stai?" è più utile di qualsiasi scala numerica, ma solo quando il cliente ha sviluppato abbastanza vocabolario interocettivo, cioè parole per descrivere quello che sente, da rispondere in modo non automatico.</div>
   </div>`;
 
   h+='</div>';
