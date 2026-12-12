@@ -5837,24 +5837,24 @@ function renderSandbox(){
 
   <div style="padding:48px 56px;background:linear-gradient(180deg,rgba(200,185,140,0.04) 0%,transparent 100%);text-align:center;border-top:1px solid rgba(200,185,140,0.18);border-bottom:1px solid rgba(200,185,140,0.10);">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:rgba(200,185,140,0.40);margin-bottom:28px;">premessa</div>
-    <p style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;line-height:1.95;color:rgba(225,232,240,0.85);letter-spacing:0.2px;margin:0 auto;max-width:720px;">Il sandbox dei bambini non ha istruzioni perché non ne ha bisogno: i limiti dello spazio proteggono senza dirigere, la sabbia assorbe ogni errore senza conseguenze, e il bambino impara a costruire nell&#8217;unico modo in cui si può imparare davvero&#160;&#8212;&#160;esplorando da solo le conseguenze delle proprie scelte assieme agli altri.</p>
+    <p style="font-family:'Exo 2',sans-serif;font-size:19px;font-weight:300;line-height:1.95;color:rgba(225,232,240,0.85);letter-spacing:0.2px;margin:0 auto;max-width:720px;">Il recinto di sabbia dei bambini non ha istruzioni, perché non ne ha bisogno. I bordi proteggono senza dirigere, la sabbia assorbe ogni errore senza conseguenze, e il bambino impara a costruire nell&#8217;unico modo in cui si impara davvero: esplorando da solo, insieme agli altri, le conseguenze delle proprie scelte.</p>
     <div style="width:32px;height:1px;background:rgba(200,185,140,0.30);margin:32px auto 0;"></div>
   </div>
 
   <div style="padding:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;">
     <div>
       <div class="sbx-sec" style="border:none;margin-bottom:14px;padding:0;">il meccanismo</div>
-      <div class="sbx-txt">Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. ${nlink('governor','Il governor')} si calibra, l'${nlink('interocezione','interocezione')} si sviluppa, i ${nlink('motivazione','circuiti dopaminergici')} si costruiscono.</div>
+      <div class="sbx-txt">Il Sandbox è uno spazio in cui il sedentario si espone in modo sicuro e ripetuto: incontra stati fisiologici nuovi in un contesto in cui non può farsi male. In questo modo ${nlink('governor','il governor')} si calibra, l'${nlink('interocezione','interocezione')} si sviluppa e i ${nlink('motivazione','circuiti dopaminergici')} si rafforzano.</div>
     </div>
     <div>
       <div class="sbx-sec" style="border:none;margin-bottom:14px;padding:0;">per il PT</div>
-      <div class="sbx-txt">I vincoli del Sandbox — protocolli, sequenze, regole — non servono a dirigere il risultato. Servono a rendere l'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.</div>
+      <div class="sbx-txt">Le regole del Sandbox, cioè protocolli e sequenze, non servono a determinare il risultato, ma a rendere l'esperienza comprensibile. Il cliente non ha bisogno di capire cosa sta costruendo: l'importante è che torni.</div>
     </div>
   </div>
 
   <div style="margin-top:48px;">
     ${sec('la mappa dei protocolli')}
-    <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona: quanto è difficile e quanta autonomia chiede al cliente. Clicca un nome per aprirlo.</div>
+    <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona della mappa, definita da quanto è difficile e da quanta autonomia chiede al cliente. Clicca un nome per aprirlo.</div>
     ${mappa}
   </div>
 
@@ -5867,15 +5867,15 @@ function renderSandbox(){
       ${card('move','move','MOVE','per l’anziano: mobilità e attivazioni blande, alternate a cardio')}
     </div>
     <div class="sbx-altri">
-      <div><b style="color:${C.lift}">LIFT</b> in arrivo — non esiste ancora.</div>
-      <div><b style="color:${C.grid}">GRID</b> fuori dal Sandbox: scheda libera scritta dal PT, singolo o gruppo fino a 5.</div>
-      <div><b style="color:${C.grid}">SKIP GRUPPO</b> tolto: va rifatto da capo.</div>
+      <div><b style="color:${C.lift}">LIFT</b> in arrivo: non esiste ancora.</div>
+      <div><b style="color:${C.grid}">GRID</b> è fuori dal Sandbox: una scheda libera scritta dal trainer, per un singolo o per un gruppo fino a 5 persone.</div>
+      <div><b style="color:${C.grid}">SKIP GRUPPO</b> è stato tolto: va rifatto da capo.</div>
     </div>
   </div>
 
   <div style="margin-top:32px;padding:18px 24px;border-left:3px solid rgba(200,185,140,0.30);background:rgba(200,185,140,0.02);">
     <div class="sbx-sec" style="border:none;margin-bottom:10px;padding:0;">NB</div>
-    <div class="sbx-txt">I protocolli sostituiscono per intero l'allenamento. Non ci sono compromessi o eccezioni — non c'è il "vabbè ma prima un po' di hip-thrust ci può stare". Comportamenti del genere ufficializzerebbero la mancata comprensione di tutto il percorso. Le ${nlink('controindicazioni','red flags')} valgono in tutti i protocolli.</div>
+    <div class="sbx-txt">I protocolli sostituiscono l'allenamento per intero, senza compromessi né eccezioni: non esiste il "va bene, ma prima un po' di hip thrust ci sta". Un comportamento del genere dimostrerebbe che il senso del percorso non è stato capito. Le ${nlink('controindicazioni','red flags')} valgono in tutti i protocolli.</div>
   </div>
 
 </div>`;
@@ -5902,30 +5902,30 @@ function renderSandbox(){
     extra:`${sec('il focus e l’ordine di progressione')}
       <div class="sbx-focus">
         ${[
-          ['Cardio Tempo','Il sistema aerobico non regge ancora il lavoro. Di solito prepara il terreno.',[['Upper',2],['Core',2],['Buffer',2],['Lower',2],['Cardio',2],['Core',3],['Buffer',3],['Lower',3],['Cardio',3]]],
-          ['Secondo Lower','Il distretto più grande e più lento da adattare. Partire qui evita di tornare indietro.',[['Core',2],['Upper',2],['Buffer',2],['Lower A',2],['Lower B',2],['Core',3],['Lower A',3],['Lower B',3]]],
-          ['Secondo Core','Se le forze non passano bene tra sopra e sotto, ogni composto perde resa.',[['Core A',2],['Upper',2],['Core B',2],['Buffer',2],['Lower',2],['Upper',3],['Lower',3],['Core A',3],['Core B',3]]],
-          ['Secondo Upper','Meno variabili da gestire: primi risultati visibili più rapidi.',[['Upper A',2],['Upper B',2],['Core',2],['Buffer',2],['Lower',2],['Core',3],['Lower',3],['Upper A',3],['Upper B',3]]],
-          ['Secondo Buffer','La scelta più impegnativa. Difficilmente di partenza.',[['Upper',2],['Core',2],['Buffer A',2],['Lower',2],['Buffer B',2],['Upper',3],['Buffer A',3],['Lower',3],['Buffer B',3]]]
+          ['Cardio Tempo','Il sistema aerobico non regge ancora il lavoro. Di solito è la scelta che prepara il terreno.',[['Upper',2],['Core',2],['Buffer',2],['Lower',2],['Cardio',2],['Core',3],['Buffer',3],['Lower',3],['Cardio',3]]],
+          ['Secondo Lower','È il distretto più grande e il più lento ad adattarsi: partire da qui evita di dover tornare indietro.',[['Core',2],['Upper',2],['Buffer',2],['Lower A',2],['Lower B',2],['Core',3],['Lower A',3],['Lower B',3]]],
+          ['Secondo Core','Se le forze non si trasmettono bene tra parte alta e parte bassa, ogni esercizio multiarticolare rende meno.',[['Core A',2],['Upper',2],['Core B',2],['Buffer',2],['Lower',2],['Upper',3],['Lower',3],['Core A',3],['Core B',3]]],
+          ['Secondo Upper','Ci sono meno variabili da gestire, e i primi risultati si vedono prima.',[['Upper A',2],['Upper B',2],['Core',2],['Buffer',2],['Lower',2],['Core',3],['Lower',3],['Upper A',3],['Upper B',3]]],
+          ['Secondo Buffer','È la scelta più impegnativa, e raramente si usa per cominciare.',[['Upper',2],['Core',2],['Buffer A',2],['Lower',2],['Buffer B',2],['Upper',3],['Buffer A',3],['Lower',3],['Buffer B',3]]]
         ].map(([n,nota,seq])=>`<div class="sbx-frow">
           <div class="sbx-fname">${n}<span>${nota}</span></div>
           <div class="sbx-fseq">${seq.map(([f,l])=>step(f,F[f.split(' ')[0]],'L'+l)).join('<i>›</i>')}</div>
         </div>`).join('')}
       </div>
-      <div class="sbx-txt sbx-small">Gate = la condizione per salire. Esempi: Upper regge grip, scapole e ROM nelle ultime visite · Core non va in apnea (${nlink('respirazione','competizione respiratoria')}) · Buffer tiene il ritmo tra respiro e gesto (${nlink('buffer','buffer capacity')}).</div>`,
+      <div class="sbx-txt sbx-small">Il gate è la condizione per salire di livello. Per esempio: in Upper il cliente tiene presa, scapole e ampiezza di movimento nelle ultime visite; in Core non va in apnea (${nlink('respirazione','competizione respiratoria')}); in Buffer mantiene il ritmo tra respiro e gesto (${nlink('buffer','buffer capacity')}).</div>`,
     guarda:[
-      'Programmazione: poca. Open è flessibile — gli esercizi si possono cambiare anche se la stazione non è ancora salita di livello.',
-      'Il gate si legge nelle ultime visite alla stazione, non nella sessione migliore.'
+      'Programmazione: poca. Open è flessibile: gli esercizi si possono cambiare anche se la stazione non è ancora salita di livello.',
+      'Il gate si valuta sulle ultime visite alla stazione, non sulla sessione migliore.'
     ],
     link:['governor','interocezione','guadagni-neurali','densita','base-aerobica','respirazione','tre-muri'],
     note:[
-       {title:'Le reps minime non sono un obiettivo',text:'Il numero minimo indicato per ogni stazione è un riferimento orientativo — non va ricordato al cliente, può anche non saperlo, anzi meglio se non lo sa. Il cliente si sente stanco sulla base della percentuale di completamento percepita: nelle reps, nelle serie, nell\'ora intera. L\'unica cosa che deve imparare è sentirsi — e sulla base di come si sente prendere decisioni. \"Io sono qui, prova e dimmi come va. L\'esplorazione è l\'obiettivo. Il numero è un riferimento che servirà più avanti — per ora non ci pensare.\"'},
-      {title:'Il cliente che fa il minimo: tre letture possibili',text:'<b style="color:rgba(200,160,100,0.85);">1. Fatica o carico</b> — il corpo non permette di più. Nessun intervento necessario.<br><b style="color:rgba(200,160,100,0.85);">2. Strategia</b> — il cliente gestisce le energie consciamente. È normale, soprattutto nelle prime volte. Nessun intervento necessario.<br><b style="color:rgba(200,160,100,0.85);">3. Blocco esplorativo</b> — il cliente non aderisce all\'approccio per paura (di cosa, è tutto da scoprire). Questo è l\'unico caso che richiede intervento del PT.',highlight:true},
-      {title:'Reps basse: il tranello del miglioramento precoce',text:'Lavorare con il sedentario a reps minime o quasi provoca un adattamento controproducente: reps basse migliorano la forza neurale ma non gli adattamenti connettivali. Esiste la reale possibilità di cadere in un tranello — la forza prodotta crea una sensazione di miglioramento nel cliente che può trascinare il PT a sovrastimare la situazione e prendere decisioni affrettate: aprire anticipatamente la porta ad attività di forza, pliometria, componenti esplosive, ROM con angoli nuovi e impegnativi. Ricordarsi che nella Sandbox, soprattutto in OPEN, si gioca — non si costruisce. Finché il cliente avrà il freno a mano tirato non si esce dalla Sandbox.'},
-      {title:'OPEN è un test — per entrambi',text:"<strong>OPEN è un test di fiducia del cliente. E un test per il PT. Sposta il PT da una posizione di comando a una di supporto, è il passaggio tra dare istruzioni e dare consigli.</strong><br><br>Il cervello reagisce all'ambiente non alle istruzioni."},
-      {title:'La strategia del cliente non si discute mai',text:"Il PT pone l'ostacolo. Il cliente impara ESPLORANDO se stesso come affrontarlo — a modo suo, nei suoi tempi. La strategia che sceglie, anche se \"inefficiente\", è parte del processo di autoconoscenza. Metterla in discussione interrompe esattamente il meccanismo che il Sandbox è progettato per attivare."},
-      {title:'Il rilascio del governor non si può richiedere',text:"Il cliente deve arrivare a capire IN AUTONOMIA cosa succede durante l'allenamento. Il rilascio del governor è un'operazione praticamente esente da feedback interno cosciente — il cliente non lo sente accadere, lo scopre attraverso l'esperienza ripetuta. Non puoi accelerarlo chiedendoglielo."},
-      {title:'Valutare le interferenze',text:"Il PT ha l'importante compito di valutare le <span style=\"text-decoration:underline;text-underline-offset:3px;cursor:default;position:relative;\" class=\"interferenze-tt\">interferenze</span>, sia in fase di progettazione sia in fase di sviluppo.<style>.interferenze-tt{display:inline-block;}.interferenze-tt::after{content:'Le interferenze sono la base dei benchmark: sono le difficoltà specifiche pensate in fase di progettazione, richiedono allenamento specifico.';position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:380px;background:#161412;border:1px solid rgba(200,185,140,0.25);border-radius:2px;padding:14px 16px;font-family:\'Exo 2\',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;letter-spacing:0;text-decoration:none;white-space:normal;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:100;}.interferenze-tt:hover::after{opacity:1;}</style>"}
+       {title:'Le reps minime non sono un obiettivo',text:'Il numero minimo indicato per ogni stazione è un riferimento per il trainer. Non va ricordato al cliente, che può anche non conoscerlo, ed è meglio così. Il cliente si sente stanco in base a quanto pensa di aver completato: delle ripetizioni, delle serie, dell\'ora intera. L\'unica cosa che deve imparare è ascoltarsi e prendere decisioni in base a come si sente. \"Io sono qui, prova e dimmi come va. L\'obiettivo è esplorare. Il numero è un riferimento che servirà più avanti: per ora non pensarci.\"'},
+      {title:'Il cliente che fa il minimo: tre spiegazioni possibili',text:'<b style="color:rgba(200,160,100,0.85);">1. Fatica o carico</b> Il corpo non permette di più. Non serve intervenire.<br><b style="color:rgba(200,160,100,0.85);">2. Strategia</b> Il cliente gestisce le energie in modo consapevole. È normale, soprattutto le prime volte. Non serve intervenire.<br><b style="color:rgba(200,160,100,0.85);">3. Blocco esplorativo</b> Il cliente non si lascia andare all\'esplorazione per paura (di cosa, è da scoprire). È l\'unico caso in cui il trainer deve intervenire.',highlight:true},
+      {title:'Ripetizioni basse: la trappola del miglioramento precoce',text:'Far lavorare il sedentario con le ripetizioni minime o poco più produce un adattamento controproducente: le ripetizioni basse migliorano la forza neurale, ma non il connettivo. Il rischio concreto è una trappola. L\'aumento di forza dà al cliente la sensazione di migliorare, e questa sensazione può portare anche il trainer a sopravvalutare la situazione e a decidere in fretta: introdurre in anticipo lavoro di forza, pliometria, componenti esplosive, ampiezze di movimento nuove e impegnative. Nel Sandbox, soprattutto in OPEN, si gioca, non si costruisce. Finché il cliente ha il freno a mano tirato, dal Sandbox non si esce.'},
+      {title:'OPEN è un test — per entrambi',text:"<strong>OPEN mette alla prova la fiducia del cliente, e mette alla prova anche il trainer, che passa da una posizione di comando a una di supporto: dal dare istruzioni al dare consigli.</strong><br><br>Il cervello reagisce all'ambiente, non alle istruzioni."},
+      {title:'La strategia del cliente non si discute mai',text:"Il trainer pone l'ostacolo, e il cliente impara ad affrontarlo esplorando se stesso, a modo suo e con i suoi tempi. La strategia che sceglie, anche se \"inefficiente\", fa parte del processo con cui impara a conoscersi. Metterla in discussione interrompe proprio il meccanismo che il Sandbox deve attivare."},
+      {title:'Il rilascio del governor non si può richiedere',text:"Il cliente deve arrivare da solo a capire cosa succede durante l'allenamento. Il governor allenta il freno senza che il cliente se ne accorga: non lo sente succedere, lo scopre con l'esperienza ripetuta. Non puoi accelerarlo chiedendoglielo."},
+      {title:'Valutare le interferenze',text:"Il trainer ha il compito di valutare le <span style=\"text-decoration:underline;text-underline-offset:3px;cursor:default;position:relative;\" class=\"interferenze-tt\">interferenze</span>, sia in fase di progettazione sia in fase di sviluppo.<style>.interferenze-tt{display:inline-block;}.interferenze-tt::after{content:'Le interferenze sono la base dei benchmark: sono le difficoltà specifiche previste in fase di progettazione, e richiedono un allenamento specifico.';position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:380px;background:#161412;border:1px solid rgba(200,185,140,0.25);border-radius:2px;padding:14px 16px;font-family:\'Exo 2\',sans-serif;font-size:15px;font-weight:300;color:rgba(218,228,238,0.96);line-height:1.70;letter-spacing:0;text-decoration:none;white-space:normal;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:100;}.interferenze-tt:hover::after{opacity:1;}</style>"}
      ],
     chart:true
   },
@@ -5979,7 +5979,7 @@ function renderSandbox(){
       `<b>Regola del primo.</b> Chi apre un round non apre il successivo — anche tra una seduta e l'altra.`,
       `<b>Ciclo di 10 round</b> (5 sedute da 2 round). Si conta il posto medio di ogni famiglia.`,
       `<b>Il cambio.</b> A fine ciclo cambia l'esercizio della famiglia usata di meno: quella con il posto medio più basso, cioè messa più spesso in testa. A pari merito cambiano tutte e due.`,
-      `<b>Il lato psicologico.</b> Gestendo l'ordine nel tempo, il cliente si tiene gli esercizi che gli piacciono e gli riescono meglio — facendone di più.`
+      `<b>Il lato psicologico.</b> Gestendo l'ordine nel tempo, il cliente conserva gli esercizi che gli piacciono e che gli riescono meglio, e ne fa di più.`
     ],
     extra:`${sec('5 sedute: i conti')}
       <div class="sbx-conti">
@@ -5987,7 +5987,7 @@ function renderSandbox(){
         <div><b>15–50</b><span>serie per famiglia in 5 sedute<br>(minimo 15: non può aprire due round di fila)</span></div>
         <div><b>22'30"–75'</b><span>Cardio Tempo in 5 sedute<br>(sempre in testa ↔ sempre in coda)</span></div>
       </div>
-      <div class="sbx-txt sbx-small" style="margin-bottom:10px;">Conti dalle regole del protocollo, non misure. La fatica sulle 5 serie da qualche parte va messa: la famiglia in coda prende fino a 10 serie a seduta, quella in testa almeno 3 (1 + 2).</div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:10px;">Sono conti ricavati dalle regole del protocollo, non misure. La fatica delle 5 serie va messa da qualche parte: la famiglia in coda arriva fino a 10 serie a seduta, quella in testa ne fa almeno 3 (1 + 2).</div>
       <div class="sbx-attese">
         <div><b>Cosa aspettarsi</b><span>5 sedute = 2–3 settimane a 2x, 5 settimane a 1x. Stima dai tempi del blocco ${nlink('timing','Timing')}.</span></div>
         <div><b style="color:#78cd9b">Sì</b><span>${nlink('guadagni-neurali','Guadagni neurali')} — soprattutto sulla famiglia in coda: più serie, più reclutamento e coordinazione.</span></div>
@@ -5995,9 +5995,9 @@ function renderSandbox(){
         <div><b style="color:#e08a6a">No</b><span>Ipertrofia reale: entro 4 sessioni è edema, la crescita modesta arriva verso le 10 (${nlink('ipertrofia','Ipertrofia')}).</span></div>
         <div><b style="color:#e08a6a">No</b><span>${nlink('capillarizzazione','Capillari')}, mitocondri, connettivo: settimane, non sedute.</span></div>
       </div>
-      <div class="sbx-txt sbx-small" style="margin-bottom:26px;">In 5 sedute il dato leggibile è la scelta: dove il cliente mette la fatica.</div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:26px;">In 5 sedute l'unico dato che si può leggere è la scelta del cliente: dove mette la fatica.</div>
       ${sec('la coda: cosa sta allenando')}
-      <div class="sbx-txt sbx-small" style="margin-bottom:14px;">I posti 3-4-5 sono la coda: lì ci sono più serie e più fatica, è lo stimolo che allena. Ogni famiglia porta tre cose in misura diversa (valori della Sandbox: scelte, non misure).</div>
+      <div class="sbx-txt sbx-small" style="margin-bottom:14px;">I posti 3, 4 e 5 sono la coda: lì ci sono più serie e più fatica, ed è lì che arriva lo stimolo allenante. Ogni famiglia porta tre componenti in misura diversa (i valori sono scelte della Sandbox, non misure).</div>
       <div class="sbx-mix">
         <div class="sbx-mix-h"><span></span><span>Aerobico</span><span>Intensità</span><span>Forza</span></div>
         ${[['Upper',[0.1,0.3,1.0]],['Lower',[0.2,0.5,1.0]],['Buffer',[0.5,1.0,0.3]],['Cardio Tempo',[1.0,0.3,0.0]],['Core',[0.2,0.3,0.6]]].map(([n,v])=>{
