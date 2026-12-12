@@ -1239,7 +1239,7 @@ const nodes=[
 {id:'capillarizzazione',name:'Capillarizzazione',practicality:2,description:'I capillari sono la rete di vasi microscopici in cui avviene lo scambio vero e proprio: ossigeno, nutrienti, lattato e CO₂. Il sedentario ha 1 capillare ogni 3-4 fibre, quindi una distanza di diffusione doppia rispetto alla persona allenata. Lo stimolo principale per aumentarli non è l\'intensità, ma il tempo in cui il muscolo riceve un flusso di sangue elevato.',connections:[]},
 {id:'base-aerobica',name:'Base Aerobica',practicality:6,description:'La base aerobica si costruisce con volume a bassa intensità nel tempo: aumentano i capillari, i mitocondri e l\'efficienza del cuore. È una condizione necessaria per tutto il resto, anche se il cliente non la percepisce: senza base aerobica nessuna intensità è sostenibile.',connections:[]},
 
-{id:'recupero-epoc',name:'Recupero & EPOC',practicality:3,description:'Costo metabolico del ripristino dell\'omeostasi cellulare post-esercizio: PCr (fosfocreatina — la riserva energetica immediata del muscolo, esauribile in 8-15 secondi di sforzo massimale, ricostituibile in 2-3 minuti di riposo), mioglobina, lattato, temperatura, ormoni. Non è un meccanismo brucia-grassi — è il costo di ritornare al basale. Rappresenta il 6-15% del costo energetico della sessione.',connections:[]},
+{id:'recupero-epoc',name:'Recupero & EPOC',practicality:3,description:'L\'EPOC è il costo energetico per riportare le cellule allo stato di riposo dopo l\'esercizio. Comprende il ripristino della fosfocreatina (PCr, la riserva di energia immediata del muscolo, che si esaurisce in 8-15 secondi di sforzo massimale e si ricostituisce in 2-3 minuti di riposo), della mioglobina, del lattato, della temperatura e degli ormoni. Non è un meccanismo che brucia grassi, ma il costo del ritorno alla condizione di partenza, e vale il 6-15% del costo energetico della sessione.',connections:[]},
 {id:'detraining',name:'Monosettimanale',practicality:5,description:'',connections:[]},
 {id:'densita',name:'Densità',practicality:8,description:'Lavoro ÷ tempo. La stessa sessione può essere blanda o devastante in base ai recuperi. Alta per metabolico, bassa per forza — non esiste un default.',connections:[]},
 {id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti neurali: reclutamento, coordinazione, inibizione.',connections:[]},
@@ -2449,19 +2449,19 @@ function renderEpoc(){
   var sleepData=[
     {study:"Nedeltcheva et al. 2010",
      stat:"-55% grasso perso",
-     context:"14 giorni, stessa restrizione calorica. 5.5h vs 8.5h di sonno: grasso perso 0.6 vs 1.4 kg. Massa magra persa: 2.4 vs 1.5 kg.",
+     context:"14 giorni con la stessa restrizione calorica, dormendo 5,5 ore oppure 8,5 ore: il grasso perso &egrave; stato di 0,6 kg contro 1,4 kg, la massa magra persa di 2,4 kg contro 1,5 kg.",
      col:"rgba(120,180,220,0.75)"},
     {study:"Lamon et al. 2021",
      stat:"-18% sintesi proteica",
-     context:"Una singola notte di privazione totale: sintesi proteica muscolare -18%, cortisolo +21%, testosterone -24%.",
+     context:"Una sola notte senza sonno: sintesi proteica muscolare -18%, cortisolo +21%, testosterone -24%.",
      col:"rgba(200,150,80,0.75)"},
     {study:"Leproult & Van Cauter 2011",
      stat:"-10-15% testosterone",
-     context:"7 giorni a 5h di sonno in uomini sani: testosterone diurno -10-15%. I livelli scendono a quelli tipici di uomini 10-15 anni pi&ugrave; vecchi. Effetto acuto e reversibile &mdash; ma durante quella settimana il sistema anabolico funziona come quello di un sedentario pi&ugrave; anziano.",
+     context:"Uomini sani, 7 giorni dormendo 5 ore: il testosterone diurno cala del 10-15% e scende ai livelli tipici di uomini di 10-15 anni pi&ugrave; vecchi. L'effetto &egrave; temporaneo e reversibile, ma per quella settimana il sistema che costruisce muscolo funziona come quello di un sedentario pi&ugrave; anziano.",
      col:"rgba(180,130,200,0.75)"},
     {study:"Covassin et al. 2022",
      stat:"+11% grasso viscerale",
-     context:"21 giorni a 4h. Il grasso viscerale accumulato non si reversisce con il sonno di recupero.",
+     context:"21 giorni dormendo 4 ore. Il grasso viscerale accumulato non torna indietro con il sonno di recupero.",
      col:"rgba(200,100,100,0.75)"}
   ];
 
@@ -2480,13 +2480,13 @@ function renderEpoc(){
   // ── meccanismi del cortisolo cronico ──
   var cortMechanisms=[
     {label:"Blocca GH",
-     desc:"Il picco notturno di GH coincide con le prime onde lente del sonno. Cortisolo alto inibisce la secrezione di GHRH (Growth Hormone-Releasing Hormone &mdash; l'ormone ipotalamico che ordina all'ipofisi di rilasciare GH) a livello ipotalamico &mdash; il segnale anabolico principale non arriva."},
+     desc:"Il picco notturno di GH (ormone della crescita) coincide con le prime fasi di sonno profondo. Un cortisolo alto blocca nell'ipotalamo la produzione di GHRH (Growth Hormone-Releasing Hormone, l'ormone che ordina all'ipofisi di rilasciare GH), e cos&igrave; il principale segnale di costruzione non arriva."},
     {label:"Inibisce la sintesi proteica",
-     desc:"Il cortisolo attiva il catabolismo muscolare via ubiquitina-proteasoma (il sistema cellulare di degradazione proteica: l'ubiquitina marca le proteine da smaltire, il proteasoma le demolisce) e inibisce mTORC1 (il principale segnale che avvia la sintesi proteica). L'allenamento aveva dato il segnale giusto &mdash; il cortisolo cronico lo sovrascrive."},
+     desc:"Il cortisolo attiva la demolizione delle proteine muscolari attraverso il sistema ubiquitina-proteasoma (l'ubiquitina segna le proteine da eliminare e il proteasoma le demolisce) e blocca mTORC1, il principale segnale che avvia la sintesi proteica. L'allenamento aveva dato il segnale giusto, ma il cortisolo alto per lunghi periodi lo annulla."},
     {label:"Promuove accumulo viscerale",
-     desc:"I recettori per i glucocorticoidi sono particolarmente densi nel tessuto adiposo viscerale. Cortisolo alto = lipolisi periferica + lipogenesi centrale."},
+     desc:"Il grasso viscerale ha molti recettori per i glucocorticoidi. Con il cortisolo alto il corpo libera grasso dalle zone periferiche e lo accumula nell'addome."},
     {label:"Disturba il sonno profondo",
-     desc:"Cortisolo elevato la sera frammenta le onde lente N3 (la fase di sonno pi&ugrave; profondo, dove avviene la maggior parte del rilascio di GH e della sintesi proteica). Meno N3 = meno GH = meno recupero. Il ciclo si autoalimenta: stress &rarr; cortisolo &rarr; sonno peggiore &rarr; pi&ugrave; cortisolo."}
+     desc:"Un cortisolo elevato la sera interrompe le onde lente della fase N3, la fase di sonno pi&ugrave; profondo, in cui avviene la maggior parte del rilascio di GH e della sintesi proteica. Meno sonno profondo significa meno GH e meno recupero. Il meccanismo si alimenta da solo: lo stress alza il cortisolo, il cortisolo peggiora il sonno, e il sonno peggiore alza ancora il cortisolo."}
   ];
 
   var mechHtml="";
@@ -2500,7 +2500,7 @@ function renderEpoc(){
   // ── segnali pratici ──
   var signals=[
     {s:"FC mattutina +5-7 bpm sopra il valore di riferimento",d:"tono simpatico alto, recupero incompleto"},
-    {s:"HRV (Heart Rate Variability) &ge;20% sotto il valore di riferimento per 2+ giorni",d:"variabilit&agrave; degli intervalli tra battiti &mdash; indicatore pi&ugrave; affidabile dello stato di recupero nel sedentario"},
+    {s:"HRV (Heart Rate Variability) &ge;20% sotto il valore di riferimento per 2+ giorni",d:"la variabilit&agrave; dell'intervallo tra un battito e l'altro, l'indicatore pi&ugrave; affidabile dello stato di recupero nel sedentario"},
     {s:"DOMS oltre 72h",d:"capacit&agrave; di recupero ridotta"},
     {s:"Forza piatta da 2+ sessioni",d:"sintesi proteica inibita dal cortisolo"},
     {s:"Sonno disturbato la notte dopo la sessione",d:"cortisolo non scende al baseline serale"}
@@ -2512,15 +2512,15 @@ function renderEpoc(){
   h+="<div style='max-width:884px;margin:0 auto 40px;padding:16px 20px;background:rgba(180,195,210,0.03);border-left:2px solid rgba(180,195,210,0.12);border-radius:0 2px 2px 0;'>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(195,210,225,0.80);margin-bottom:10px;'>EPOC &mdash; sintesi</div>"
     +"<div style='font-family:Exo 2,sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.75;'>"
-    +"L'EPOC &egrave; il costo di ripristino dell'omeostasi post-esercizio: risintesi PCr, riossigenazione, smaltimento lattato, ritorno della temperatura al basale, normalizzazione ormonale. Rappresenta il 6-15% del costo energetico della sessione &mdash; tipicamente 30-80 kcal per una sessione moderata. Non &egrave; un meccanismo brucia-grassi: l'ossidazione lipidica post-esercizio dipende principalmente dal deficit calorico, non dall'EPOC in s&eacute; (LaForgia et al. 2006). Un EPOC prolungato richiede intensit&agrave; che il sedentario nelle prime settimane non raggiunge."
+    +"L'EPOC &egrave; il costo per riportare l'organismo allo stato di riposo dopo l'esercizio: ricostituire la fosfocreatina, riossigenare i tessuti, smaltire il lattato, riportare la temperatura al livello di base e normalizzare gli ormoni. Vale il 6-15% del costo energetico della sessione, di solito 30-80 kcal per una sessione moderata. Non &egrave; un meccanismo che brucia grassi: il grasso usato dopo l'esercizio dipende soprattutto dal deficit calorico, non dall'EPOC (LaForgia e colleghi, 2006). Un EPOC prolungato richiede intensit&agrave; che il sedentario, nelle prime settimane, non raggiunge."
     +"</div>"
     +"</div>";
 
   // ── sonno ──
   h+="<div style='max-width:884px;margin:0 auto 48px;'>"
-    +sec("Sonno e adattamento","rgba(120,180,220,0.85)","dove avviene la vera risposta all'allenamento")
+    +sec("Sonno e adattamento","rgba(120,180,220,0.85)","dove l'allenamento si trasforma in adattamento")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"Il 70% dei picchi notturni di GH coincide con le prime fasi di sonno profondo. Senza sonno di qualit&agrave;, la sintesi proteica si riduce, il cortisolo non scende, il segnale anabolico non viene consegnato. I numeri seguenti vengono da condizioni di privazione che il sedentario stressato avvicina ogni notte."
+    +"Il 70% dei picchi notturni di GH coincide con le prime fasi di sonno profondo. Se il sonno &egrave; scarso, la sintesi proteica si riduce, il cortisolo non scende e il segnale di costruzione non arriva. I dati che seguono vengono da studi di privazione del sonno, ma un sedentario stressato si avvicina a quelle condizioni quasi ogni notte."
     +"</div>"
     +sleepHtml
     +"</div>";
@@ -2529,7 +2529,7 @@ function renderEpoc(){
   h+="<div style='max-width:884px;margin:0 auto 48px;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
     +sec("Cortisolo cronico","rgba(200,120,80,0.85)","il sedentario stressato")
     +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;'>"
-    +"La curva fisiologica prevede un picco mattutino e un calo progressivo verso sera. Nel sedentario con stress lavorativo cronico e sonno insufficiente il calo non avviene: il cortisolo rimane elevato per tutta la giornata. Questo non &egrave; un problema ormonale astratto &mdash; &egrave; ci&ograve; che determina se l'allenamento del giorno prima si &egrave; trasformato in adattamento o in catabolismo."
+    +"Normalmente il cortisolo ha un picco al mattino e cala gradualmente verso sera. Nel sedentario con stress da lavoro cronico e poco sonno questo calo non avviene, e il cortisolo resta alto tutto il giorno. Non &egrave; un dettaglio ormonale: &egrave; quello che decide se l'allenamento del giorno prima diventa adattamento o demolizione muscolare."
     +"</div>"
         +mechHtml
     +"</div>";
@@ -2648,7 +2648,7 @@ function renderDetraining(){
 
   // ── INTRO ──
   h+=`<div style="text-align:center;margin-bottom:48px;">
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Il cliente viene una volta a settimana.<br>Non è una fase — è la sua frequenza.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.55);line-height:1.7;max-width:640px;margin:0 auto;">Molti clienti vengono una volta a settimana.<br>Per loro non è una fase iniziale, ma la frequenza stabile.</div>
   </div>`;
 
   // ── COSA DICE LA RICERCA ──
@@ -2659,12 +2659,12 @@ function renderDetraining(){
     </div>
     <div style="width:32px;height:1px;background:rgba(200,160,100,0.20);margin:18px auto 28px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:24px;">
-      Quasi nessuno studio ha testato sedentari che <em>iniziano da zero</em> a 1x/settimana. La letteratura sul mantenimento è solida — quella sullo sviluppo da zero a bassa frequenza è un punto cieco empirico. Le meta-analisi fissano la soglia minima per sviluppo aerobico a 2x/settimana, ma quella soglia è stata derivata da studi che raramente hanno testato frequenze inferiori.
+      Quasi nessuno studio ha valutato sedentari che <em>partono da zero</em> allenandosi una volta a settimana. Gli studi sul mantenimento sono solidi, mentre su come si sviluppa la forma fisica partendo da zero a bassa frequenza i dati mancano. Le meta-analisi fissano la frequenza minima per migliorare la capacità aerobica a 2 volte a settimana, ma quella soglia deriva da studi che raramente hanno provato frequenze più basse.
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
       <div style="padding:18px 20px;background:rgba(0,0,0,0.15);border-top:3px solid rgba(120,200,150,0.60);border-radius:0 0 3px 3px;">
         <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(120,200,150,0.70);text-transform:uppercase;margin-bottom:10px;">Cosa produce</div>
-        ${['Mantenimento del VO₂peak esistente (non miglioramento)','Riduzione della pressione arteriosa submassimale','Guadagni di forza reali nelle prime 12–24 settimane (adattamenti neurali)','Ipertrofia mantenuta con 1/3 del volume originale se intensità conservata','Benefici metabolici acuti per 16–48h dopo ogni sessione'].map(s=>`<div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.85);padding:4px 0;border-bottom:1px solid rgba(180,195,210,0.06);line-height:1.5;">${s}</div>`).join('')}
+        ${['Mantenimento del VO₂peak di partenza (senza miglioramento)','Riduzione della pressione arteriosa durante sforzi submassimali','Guadagni di forza reali nelle prime 12–24 settimane (adattamenti neurali)','Ipertrofia mantenuta con un terzo del volume originale, se l\'intensità resta la stessa','Benefici metabolici acuti per 16–48h dopo ogni sessione'].map(s=>`<div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(195,210,225,0.85);padding:4px 0;border-bottom:1px solid rgba(180,195,210,0.06);line-height:1.5;">${s}</div>`).join('')}
         <div style="margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(200,215,228,0.68);">Engeroff et al. 2021 — circuito 1x/sett, sedentari 51aa, 32 sett.</div>
       </div>
       <div style="padding:18px 20px;background:rgba(0,0,0,0.15);border-top:3px solid rgba(200,120,120,0.60);border-radius:0 0 3px 3px;">
@@ -2683,12 +2683,12 @@ function renderDetraining(){
     </div>
     <div style="width:32px;height:1px;background:rgba(200,185,140,0.20);margin:18px auto 24px;"></div>
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:20px;">
-      I criteri dei protocolli si contano in sessioni o in visite, non in settimane. A 1x/settimana non cambiano i criteri — cambia quanto tempo serve per arrivarci.
+      I criteri dei protocolli si contano in sessioni o in visite, non in settimane. Con una sessione a settimana i criteri restano gli stessi: cambia solo il tempo che serve per raggiungerli.
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;">
       ${[
-        {id:'open-floor',nome:'OPEN',criterio:'Ha una fine. Calibrazione e gate si leggono nelle ultime visite alla stazione.',uno:'Meno visite a settimana: ogni gate arriva più tardi. Non anticiparlo.'},
-        {id:'load',nome:'LOAD',criterio:'Nessuna fine. Un esercizio in ipertrofia è maturo dopo 12 sessioni.',uno:'12 sessioni = 12 settimane.'},
+        {id:'open-floor',nome:'OPEN',criterio:'Ha una fine. Calibrazione e gate si leggono nelle ultime visite alla stazione.',uno:'Con meno visite a settimana ogni gate arriva più tardi. Non anticiparlo.'},
+        {id:'load',nome:'LOAD',criterio:'Non ha una fine. Un esercizio in ipertrofia è maturo dopo 12 sessioni.',uno:'12 sessioni = 12 settimane.'},
         {id:'self',nome:'SELF',criterio:'Ciclo di 10 round, 2 a seduta.',uno:'5 sedute = 5 settimane per un cambio.'},
         {id:'move',nome:'MOVE',criterio:'Si costruisce di volta in volta: non c’è un criterio di passaggio.',uno:'—'}
       ].map(r=>`
@@ -2710,17 +2710,17 @@ function renderDetraining(){
     <div style="width:32px;height:1px;background:rgba(180,195,210,0.12);margin:18px auto 28px;"></div>
 
     <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin-bottom:28px;">
-      A 55 anni i tempi di adattamento sono più lunghi, la finestra MPS (Muscle Protein Synthesis — sintesi proteica muscolare) post-esercizio è ridotta rispetto ai giovani adulti, e il connettivo risponde più lentamente. Il governor è spesso più rigido perché decenni di sedentarietà hanno costruito schemi di evitamento consolidati. Bickel et al. 2011 avvertono esplicitamente: gli anziani richiedono un volume minimo più alto dei giovani per mantenere l'ipertrofia a frequenza ridotta.
+      A 55 anni i tempi di adattamento sono più lunghi: dopo l'esercizio la sintesi proteica muscolare (MPS, Muscle Protein Synthesis) dura meno che in un giovane adulto, e il connettivo risponde più lentamente. Il governor è spesso più rigido, perché decenni di sedentarietà hanno consolidato abitudini di evitamento. Bickel e colleghi (2011) lo dicono esplicitamente: le persone anziane hanno bisogno di un volume minimo più alto dei giovani per mantenere l'ipertrofia allenandosi meno spesso.
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
       <div style="background:rgba(0,0,0,0.15);border:1px solid rgba(180,195,210,0.08);border-radius:3px;padding:18px 20px;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(200,180,120,0.60);text-transform:uppercase;margin-bottom:14px;">Cosa aspettarsi — mese 1–6</div>
         ${[
-          {item:'Forza',val:'Guadagni neurali reali (+20–35%) ma più lenti — 16–20 settimane invece di 8–12'},
-          {item:'Aerobico',val:'Nessun incremento misurabile di VO₂max. Possibile riduzione FC submassimale e PA'},
-          {item:'Ipertrofia',val:'Minima nelle prime 24 settimane. Il connettivo è il collo di bottiglia — non forzare'},
-          {item:'Governor',val:'Allentamento percettivo lento — 3–4 mesi per segnali comportamentali stabili'},
+          {item:'Forza',val:'Guadagni neurali reali (+20–35%), ma più lenti: 16–20 settimane invece di 8–12'},
+          {item:'Aerobico',val:'Nessun aumento misurabile del VO₂max. È possibile una riduzione della frequenza cardiaca e della pressione durante sforzi submassimali'},
+          {item:'Ipertrofia',val:'Minima nelle prime 24 settimane. Il limite è il connettivo: non forzare'},
+          {item:'Governor',val:'Si allenta lentamente: servono 3–4 mesi per vedere cambiamenti stabili nel comportamento'},
 ].map(r=>`
         <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(180,195,210,0.05);">
           <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(200,180,120,0.65);">${r.item}</div>
@@ -2731,10 +2731,10 @@ function renderDetraining(){
       <div style="background:rgba(0,0,0,0.15);border:1px solid rgba(180,195,210,0.08);border-radius:3px;padding:18px 20px;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(120,200,150,0.60);text-transform:uppercase;margin-bottom:14px;">Priorità del PT</div>
         ${[
-          {n:'1',titolo:'Non misurare il VO₂max',nota:'Non migliorerà in modo documentabile. La metrica giusta è la descrizione della fatica e la FC submassimale nel tempo.'},
-          {n:'2',titolo:'Connettivo prima di tutto',nota:'Progressione dei carichi lenta e conservativa. A 55 anni la forbice muscolo/connettivo è il rischio principale del periodo di adattamento.'},
-          {n:'3',titolo:'Intensità relativa stabile',nota:'Non scendere con i carichi per "facilitare". L\'intensità è la variabile che mantiene il segnale adattivo a bassa frequenza.'},
-          {n:'4',titolo:'Tempi lunghi senza ansia',nota:'A questa frequenza ogni gate di Open arriva più tardi. È fisiologia, non fallimento.'},
+          {n:'1',titolo:'Non misurare il VO₂max',nota:'Non migliorerà in modo misurabile. Gli indicatori giusti sono come il cliente descrive la fatica e la frequenza cardiaca durante sforzi submassimali nel tempo.'},
+          {n:'2',titolo:'Connettivo prima di tutto',nota:'Aumenta i carichi lentamente e con prudenza. A 55 anni la differenza di velocità tra muscolo e connettivo è il rischio principale del periodo di adattamento.'},
+          {n:'3',titolo:'Intensità relativa stabile',nota:'Non abbassare i carichi per "facilitare". Con poche sessioni è l\'intensità a mantenere lo stimolo per l\'adattamento.'},
+          {n:'4',titolo:'Tempi lunghi senza ansia',nota:'Con questa frequenza ogni gate di Open arriva più tardi. È un tempo fisiologico, non un insuccesso.'},
         ].map(r=>`
         <div style="display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid rgba(180,195,210,0.05);">
           <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(120,200,150,0.50);padding-top:1px;">${r.n}</div>
@@ -2749,8 +2749,8 @@ function renderDetraining(){
 
   h+=`<div style="max-width:884px;margin:0 auto;padding:18px 24px;background:rgba(200,175,90,0.07);border-left:3px solid rgba(200,175,90,0.52);border-radius:0 2px 2px 0;">
     <div style="font-family:'Exo 2',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(210,185,100,0.72);text-transform:uppercase;margin-bottom:12px;">IMPLICAZIONE PT</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il percorso Sandbox funziona a 1x/settimana. I criteri di avanzamento non cambiano — cambiano i tempi. Non forzare un gate prima che la stazione regga nelle ultime visite, indipendentemente da quante settimane sono passate.</div>
-    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se esiste la possibilità di fare anche solo 4–6 settimane iniziali a 2–3x in Open, usarla: costruisce la base percettiva che poi si mantiene bene anche a 1x/settimana. Se non è possibile, i tempi si dilatano e la calibrazione e i gate di Open diventano lo strumento principale per leggere la progressione.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;margin-bottom:12px;">Il percorso Sandbox funziona anche con una sessione a settimana. I criteri di avanzamento non cambiano, cambiano i tempi. Non forzare un gate prima che il cliente regga la stazione nelle ultime visite, indipendentemente da quante settimane sono passate.</div>
+    <div style="font-family:'Exo 2',sans-serif;font-size:16px;font-weight:400;color:rgba(222,208,165,0.96);line-height:1.85;">Se è possibile fare all'inizio anche solo 4–6 settimane di Open con 2–3 sessioni a settimana, conviene farlo: il cliente costruisce i riferimenti sulle proprie sensazioni, che poi si mantengono bene anche con una sessione a settimana. Se non è possibile, i tempi si allungano, e la calibrazione e i gate di Open diventano lo strumento principale per leggere i progressi.</div>
   </div>`;
 
   h+='</div>';
