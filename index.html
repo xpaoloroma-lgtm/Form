@@ -820,6 +820,22 @@ body::before{
 .com-alert b{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:rgba(225,140,120,0.90);}
 .com-alert span{font-size:14px;font-weight:300;line-height:1.5;color:rgba(215,225,236,0.92);font-style:italic;}
 @media(max-width:700px){.com-alert{grid-template-columns:1fr;}}
+.nt{margin-bottom:22px;}
+.nt-h,.nt-r{display:grid;grid-template-columns:40px 1fr 230px;gap:18px;}
+.nt-h span{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding-bottom:8px;}
+.nt-h span:nth-child(2){color:rgba(225,150,125,0.85);}
+.nt-h span:nth-child(3){color:rgba(150,180,210,0.85);}
+.nt-r{border-top:1px solid rgba(255,255,255,0.06);padding:14px 0;}
+.nt-r>b{font-size:22px;font-weight:300;color:rgba(225,150,125,0.75);line-height:1;}
+.nt-t{font-size:15px;font-weight:600;color:rgba(230,236,242,0.95);margin-bottom:5px;}
+.nt-x{font-size:14px;font-weight:300;line-height:1.6;color:rgba(212,222,233,0.90);}
+.nt-x p{margin:10px 0 0;}
+.nt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.nt-tags span{font-size:12px;padding:3px 9px;border:1px solid rgba(225,150,125,0.30);color:rgba(225,180,160,0.90);border-radius:2px;}
+.nt-pt{font-size:13px;font-weight:300;line-height:1.55;color:rgba(160,190,220,0.95);border-left:1px solid rgba(150,180,210,0.30);padding-left:14px;}
+.nt-line{display:flex;justify-content:space-between;border-top:1px dashed rgba(200,212,225,0.45);padding:6px 0 2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.6);}
+.nt-loop{border-top:1px solid rgba(255,255,255,0.06);padding-top:10px;font-size:12px;letter-spacing:1px;color:rgba(225,150,125,0.75);text-align:center;}
+@media(max-width:700px){.nt-h{display:none;}.nt-r{grid-template-columns:30px 1fr;}.nt-pt{grid-column:2;border-left:none;padding-left:0;}}
 .flusso{margin:0 0 28px;}
 .flusso-r{display:grid;grid-template-columns:280px 1fr 44px;gap:14px;align-items:center;padding:7px 0;}
 .flusso-r span{font-size:14px;font-weight:300;color:rgba(212,222,233,0.92);}
@@ -5286,6 +5302,23 @@ function renderComIntro(){
     <p><b>È inevitabile.</b> Non si elimina. Va comunicato nel modo corretto e gestito sul piano emotivo.</p>
     <p><b>Leggere il cliente.</b> Per gestirlo bisogna capire chi giudica e quanto giudica (${nlink('memoria','il giudice')}).</p>
   </div>`;
+  h+=`<div class="com-sec">nella testa del cliente</div>`;
+  const liv=[
+    ['Il bisogno di valere','Sentire di valere qualcosa, per sé e per gli altri. È la radice di tutto quello che segue.',''],
+    ['La posta',`Gli ambiti su cui il cliente appoggia il proprio valore. Un successo in quell'ambito alza l'autostima, un fallimento la minaccia; per questo tende a evitare le situazioni in cui potrebbe fallire proprio lì.<div class="nt-tags"><span>aspetto fisico</span><span>approvazione degli altri</span><span>competizione con gli altri</span><span>competenza</span><span>sostegno della famiglia</span><span>virtù</span><span>fede</span></div>`,'Non li valuta: li conosce.'],
+    ['Il giudice','Chi tiene lo standard: il cliente stesso (interno), oppure qualcuno a cui lo ha affidato (esterno).','Può diventarlo lui, anche senza volerlo.'],
+    ['La lettura della richiesta','Spesso in automatico, il cliente confronta quello che gli viene chiesto con le risorse che sente di avere. Se bastano è una sfida, e lo avvicina. Se non bastano è una minaccia, e lo allontana.','Qui entra quello che chiede.'],
+    ['La strategia',`È in uscita, ed è protettiva: il cliente fa qualcosa finché può prevedere come si sentirà dopo averla fatta.<div class="nt-tags"><span>la prende come sfida</span><span>discute</span><span>la razionalizza</span><span>la prende sul personale</span><span>chiede aiuto</span><span>rifiuta l'aiuto</span><span>vorrebbe chiedere, ma si vergogna</span></div><p>Mettere le mani avanti ("oggi non ho dormito") è un autosabotaggio preventivo: se va male la colpa è fuori, se va bene il merito è doppio. Chi punta a dimostrare quanto vale tende anche a non chiedere aiuto, perché lo vive come una minaccia.</p>`,'Da qui comincia quello che vede.'],
+    ['La prestazione','I gesti con cui il cliente cerca di farsi giudicare bravo, da sé o da un altro.','Lo vede.'],
+    ['Il verdetto',`Interno o esterno. Diventa ${nlink('memoria','memoria emotiva')} e torna al bisogno di valere: lo conferma o lo ferisce, e decide se la volta dopo il cliente si rimette in gioco o evita.`,'Può darlo lui, o lasciarlo al cliente.']
+  ];
+  h+=`<div class="nt"><div class="nt-h"><span></span><span>cliente</span><span>trainer</span></div>`;
+  liv.forEach(([t,x,pt],i)=>{
+    if(i===4) h+=`<div class="nt-line"><span>sopra: non si vede</span><span>sotto: si vede</span></div>`;
+    h+=`<div class="nt-r"><b>${i+1}</b><div><div class="nt-t">${t}</div><div class="nt-x">${x}</div></div><div class="nt-pt">${pt}</div></div>`;
+  });
+  h+=`<div class="nt-loop">7 → 1 · il verdetto torna al bisogno di valere</div></div>`;
+  h+=`<div class="com-fonti">Crocker J., Wolfe C.T. (2001) Psychol Rev — ambiti del valore personale · Rogers C.R. (1951) — luogo della valutazione · Blascovich J., Tomaka J. (1996) — sfida e minaccia · Berglas S., Jones E.E. (1978) J Pers Soc Psychol — autosabotaggio preventivo · Ryan A., Hicks L., Midgley C. (1997) J Early Adolesc — evitare di chiedere aiuto</div>`;
   h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
   h+=`</div></div>`;
   return h;
