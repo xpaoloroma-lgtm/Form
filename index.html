@@ -5116,25 +5116,25 @@ function sbxlink(){
 }
 const COM = {
   'memoria': {
-    idea: 'Il bisogno del cliente è emotivo. La parte tecnica serve a soddisfarlo.',
+    idea: 'Il bisogno del cliente è emotivo. La tecnica è il mezzo con cui gli rispondi.',
     custom: true,
     fonti: ['Salmoni A.W., Schmidt R.A., Walter C.B. (1984) Psychol Bull — ipotesi della guida','Guadagnoli M.A., Kohl R.M. (2001) J Mot Behav — stima dell\'errore e feedback'],
     link: ['motivazione','warmup-cooldown','interocezione']
   },
 
   'triangolo': {
-    idea: 'Il cliente tende a mettere il PT nel ruolo di salvatore o di persecutore. Il PT non accetta nessuno dei due.',
+    idea: 'Il cliente prova a metterti nel ruolo di salvatore o di persecutore. Non accetti nessuno dei due.',
     succede: [
-      `<b>I ruoli.</b> Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte spesso da vittima. Non è cattiveria: è un meccanismo di difesa comodo.`,
-      `<b>La rotazione.</b> Se il PT accetta un ruolo, i ruoli girano: il salvatore stanco diventa persecutore, la vittima accusa il salvatore.`,
-      `<b>Il costo.</b> Se non viene riconosciuto subito, la disfunzione arriva dopo. È il pattern dei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, il PT gestore del suo comfort.`
+      `<b>I ruoli.</b> Karpman (1968): Vittima, Salvatore, Persecutore. Il cliente parte quasi sempre da vittima. Non lo fa per cattiveria. È una difesa, ed è comoda.`,
+      `<b>La rotazione.</b> Se accetti un ruolo, il triangolo comincia a girare. Il salvatore si stanca e diventa persecutore. La vittima, a quel punto, accusa chi la salvava.`,
+      `<b>Il costo.</b> Se non lo riconosci subito, il conto arriva dopo. È lo schema dei ${nlink('tre-muri','5 Muri')}: il cliente vittima di segnali normali, tu gestore del suo comfort.`
     ],
     alert: [
       ['Ti classifica', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.']],
       ['Ti consegna la scelta', ['Decidi tu, io mi fido.', 'Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
       ['Si chiude', ['Io sono fatto così.', 'Oggi non ce la faccio, ma non è colpa mia.']]
     ],
-    alertNota: 'Ogni frase offre al PT due uscite: salvare o condannare. Entrambe confermano il ruolo di vittima.',
+    alertNota: 'Ogni frase ti lascia due uscite: salvarlo o condannarlo. Tutte e due gli confermano il ruolo di vittima.',
     fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico'],
     link: ['tre-muri','motivazione']
   }
@@ -5165,18 +5165,18 @@ function renderMemoria(){
   const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
   h+=sec('"gliel\'ho detto cento volte"');
   h+=`<div class="com-list">
-    ${p('Il cliente che non capisce.',`Il trainer ripete la stessa indicazione e conclude che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','interocezione')}) e un forte risparmio di energia bastano da soli a rendere l'esecuzione scadente. Ma la prestazione non è il nostro obiettivo.`)}
-    ${p('Cosa resta.','Il cliente non ricorda cosa gli è stato detto di fare. Ricorda come si è sentito mentre glielo spiegavano.')}
+    ${p('Il cliente che non capisce.',`Ripeti la stessa indicazione per la decima volta e pensi che non capisca. Può darsi. Una sensibilità corporea bassa (${nlink('interocezione','interocezione')}) e un forte risparmio di energia bastano a rendere scadente un'esecuzione. Ma qui non lavoriamo per la prestazione.`)}
+    ${p('Cosa resta.','Quello che gli hai detto non se lo ricorda. Si ricorda come si è sentito mentre glielo dicevi.')}
   </div>`;
   h+=sec('il giudice');
   h+=`<div class="com-list">
-    ${p('Il giudice è fuori.','Quando prova un esercizio, il sedentario non ascolta il corpo: guarda il trainer e aspetta il verdetto. L\'attenzione è lì, e l\'istruzione non entra.')}
-    ${p('Resta il verdetto.','Del momento gli resta "ho sbagliato, e lui l\'ha visto". Ogni correzione ripetuta conferma che il giudice è il trainer. Con il tempo il cliente si mette in gioco sempre meno.')}
+    ${p('Il giudice è fuori.','Mentre prova, il sedentario non ascolta il corpo. Guarda te e aspetta il verdetto. L\'attenzione è tutta lì, e l\'istruzione resta fuori.')}
+    ${p('Resta il verdetto.','Del momento gli rimane «ho sbagliato, e lui l\'ha visto». Ogni correzione ripetuta gli conferma che il giudice sei tu. Alla lunga si espone sempre meno.')}
   </div>`;
   h+=sec('costruire il giudice interno');
   h+=`<div class="com-list">
-    ${p('Prima lui, poi il trainer.','Dopo il tentativo, la prima valutazione è del cliente: "com\'è andata? cosa hai sentito?". Il parere del trainer arriva dopo. Chi stima da solo il proprio errore prima di ricevere il feedback impara di più; senza questa stima, il feedback frequente fa da guida e il cliente ci si appoggia.')}
-    ${p('Nel Sandbox.',`È già il funzionamento di ${plink('open-floor','Open')} e ${plink('self','Self')}: il cliente decide e il cliente valuta. Lo stesso vale per ${nlink('interocezione','"Fanne 10"')}.`)}
+    ${p('Prima lui, poi tu.','Dopo il tentativo la prima parola è sua: «com\'è andata? cosa hai sentito?». La tua arriva dopo. Non è cortesia. Chi stima da solo il proprio errore prima del feedback impara di più; senza quella stima, il tuo feedback diventa una stampella.')}
+    ${p('Nel Sandbox.',`${plink('open-floor','Open')} e ${plink('self','Self')} funzionano già così: decide lui, valuta lui. ${nlink('interocezione','"Fanne 10"')} pure.`)}
   </div>`;
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
