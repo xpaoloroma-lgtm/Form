@@ -1243,7 +1243,7 @@ const nodes=[
 {id:'detraining',name:'Monosettimanale',practicality:5,description:'',connections:[]},
 {id:'densita',name:'Densità',practicality:8,description:'La densità è il lavoro diviso per il tempo. La stessa sessione può essere leggera o molto pesante a seconda dei recuperi. Si usa alta per il lavoro metabolico e bassa per la forza: non esiste un valore valido sempre.',connections:[]},
 {id:'guadagni-neurali',name:'Guadagni Neurali',practicality:3,description:'Nelle prime 4-8 settimane i guadagni di forza sono quasi tutti di origine nervosa: il cliente recluta più fibre, coordina meglio i muscoli e riduce i freni che il sistema nervoso mette al movimento.',connections:[]},
-{id:'timing',name:'Timing Adattamenti',practicality:6,description:'Ogni sistema si adatta con tempi diversi e persiste per durate diverse. Capire questa gerarchia temporale è la chiave per programmare.',connections:[]},
+{id:'timing',name:'Timing Adattamenti',practicality:6,description:'Ogni sistema del corpo si adatta con tempi diversi e conserva l\'adattamento per durate diverse. Conoscere questi tempi è la base per programmare.',connections:[]},
 {id:'warmup-cooldown',name:'Warm-up / Cooldown',practicality:9,description:'Il warm-up prepara fisiologia e mente. Il cooldown è più rituale che fisiologico. Sapere cosa funziona davvero evita sprechi di tempo.',connections:[]},
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Modello Damas 2018: Fase 1 (≤4 sessioni) è edema da danno muscolare, non crescita reale. Fase 2 (~10 sessioni) ipertrofia modesta affianca l\'edema. Fase 3 (≥18 sessioni) sintesi proteica miofibrillare domina. Visibile strumentalmente a 3-4 settimane, visibile al soggetto a 8-12 settimane — il gap tra adattamento reale e percezione è critico per la gestione delle aspettative. Arriva DOPO i guadagni neurali: prime 4-6 settimane il SNC recluta le fibre esistenti, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
@@ -3146,11 +3146,11 @@ function renderBaseAerobica(){
 function renderTiming(){
   /* ── dati adattamenti (identici all'originale) ── */
   const adaptations=[
-    {name:'Neurale',subtitle:'Calibrazione → Reclutamento → Coordinazione',color:'rgba(120,180,220,0.65)',startWeek:0,developEnd:12,residualDays:'21-30',residualClass:'medium', phases:[{label:'Gov.',end:4,opacity:0.38},{label:'Reclut.',end:12,opacity:0.85}], note:'Nelle prime settimane di allenamento la forza espressa sale. Quello che è cambiato è come il sistema nervoso usa il muscolo che c\'era già. Prima usava il 60% delle fibre disponibili. Ora ne usa l\'80%.<br><br>È una logica economica: costruire nuovo tessuto muscolare costa caro in termini di risorse, tempo e segnale ormonale. Prima di investire in costruzione, il sistema nervoso estrae tutto il rendimento possibile da quello che ha.'},
-      {name:'Muscolare',subtitle:'Ipertrofia miofibrillare reale',color:'rgba(200,120,120,0.65)',startWeek:4,developEnd:18,residualDays:'60-90+',residualClass:'long', developWeeks:'6-14', note:'Il muscolo cresce dopo, non prima. Non perché sia meno importante — perché è costoso. Il sistema nervoso ha già ottenuto quello che poteva dall\'ottimizzazione: ha reclutato meglio, ha coordinato meglio, ha ridotto gli sprechi. Quel rendimento è esaurito. Adesso per migliorare ancora bisogna costruire materiale nuovo.<br><br>L\'ipertrofia è la risposta del corpo al segnale che l\'ottimizzazione non basta più.'},
-      {name:'Aerobico',subtitle:'Vol. plasmatico → Capillari → Mitocondri → VO₂max',color:'rgba(100,180,160,0.6)',startWeek:0,developEnd:12,residualDays:'25-30+',residualClass:'long', phases:[{label:'Vol.plasm.',end:2,opacity:0.42},{label:'Capillari+VO₂',end:12,opacity:0.85}], note:'La base del recupero, inizia prima di tutto gli altri sistemi e si adatta a qualsiasi approccio di programmazione per neofiti — dal più vario e coordinativo al più ripetitivo.<br><br>Può essere anche un LISS (Low Intensity Steady State — lavoro aerobico continuo a bassa intensità), che corrisponde al Circuito Posturale pensato per soggetti particolarmente de-allenati e anziani: gesti continui come la speed ladder alternati a pattern complessi per l\'alzata da terra, camminate con o senza disturbi, focus sullo schema crociato e coordinazione fine.<br><br>Le componenti fisiche — mitocondri, adattamenti cardiaci, capillarizzazione — non si sviluppano prima delle 8 settimane.'},
-      {name:'Connettivo',subtitle:'Tendini, legamenti, fascia, ossa',color:'rgba(200,160,100,0.6)',startWeek:4,developEnd:24,residualDays:'30-45+',residualClass:'long', developWeeks:'12-24+', note:'Il connettivo arriva dopo tutto. Non ha la stessa circolazione del muscolo — il metabolismo è lento, i tempi sono lunghi.<br><br>Il muscolo nel frattempo continua ad adattarsi. La forbice tra forza espressa e capacità strutturale si allarga. Gli infortuni da sovraccarico in quella fase non sono casuali.'},
-      {name:'Potenza',subtitle:'Funzione emergente di Neurale × Muscolare',color:'rgba(160,120,200,0.6)',startWeek:8,developEnd:20,residualDays:'21-30 (RFD: 7-14)',residualClass:'medium', developWeeks:'8-20+', note:'La potenza si ottiene come muscolare × neurale. Va da sé che massimizzare gli stimoli di movimento porta a una elevata richiesta delle strutture connettivali, tendinee e anche ossee.<br><br>Purtroppo è impossibile sapere quando un tendine è "pronto", quindi si ragiona in modo conservativo applicando quello che è la bibliografia e il buonsenso.<br><br>Sul sedentario cronico, sovrappeso, over 50: mai.'}
+    {name:'Neurale',subtitle:'Calibrazione → Reclutamento → Coordinazione',color:'rgba(120,180,220,0.65)',startWeek:0,developEnd:12,residualDays:'21-30',residualClass:'medium', phases:[{label:'Gov.',end:4,opacity:0.38},{label:'Reclut.',end:12,opacity:0.85}], note:'Nelle prime settimane di allenamento la forza aumenta. Quello che cambia è il modo in cui il sistema nervoso usa il muscolo che c\'era già: prima usava il 60% delle fibre disponibili, ora ne usa l\'80%.<br><br>È una questione di economia. Costruire nuovo tessuto muscolare costa molto in risorse, tempo e segnali ormonali, quindi il sistema nervoso prima ricava tutto il possibile da quello che ha.'},
+      {name:'Muscolare',subtitle:'Ipertrofia miofibrillare reale',color:'rgba(200,120,120,0.65)',startWeek:4,developEnd:18,residualDays:'60-90+',residualClass:'long', developWeeks:'6-14', note:'Il muscolo cresce dopo, perché costruirlo costa. Il sistema nervoso ha già ottenuto quello che poteva migliorando il reclutamento, la coordinazione e l\'economia del gesto, e quel margine si è esaurito. Per migliorare ancora bisogna costruire tessuto nuovo.<br><br>L\'ipertrofia è la risposta del corpo quando il miglioramento del sistema nervoso non basta più.'},
+      {name:'Aerobico',subtitle:'Vol. plasmatico → Capillari → Mitocondri → VO₂max',color:'rgba(100,180,160,0.6)',startWeek:0,developEnd:12,residualDays:'25-30+',residualClass:'long', phases:[{label:'Vol.plasm.',end:2,opacity:0.42},{label:'Capillari+VO₂',end:12,opacity:0.85}], note:'È la base del recupero. Comincia ad adattarsi prima degli altri sistemi e risponde a qualsiasi tipo di programmazione per principianti, da quella più varia e coordinativa a quella più ripetitiva.<br><br>Può essere anche un LISS (Low Intensity Steady State, lavoro aerobico continuo a bassa intensità), che corrisponde al Circuito Posturale pensato per persone molto deallenate e anziane: gesti continui come la speed ladder alternati a movimenti complessi per alzarsi da terra, camminate con o senza disturbi, attenzione allo schema crociato e alla coordinazione fine.<br><br>Le componenti fisiche, cioè mitocondri, adattamenti del cuore e capillari, non si sviluppano prima di 8 settimane.'},
+      {name:'Connettivo',subtitle:'Tendini, legamenti, fascia, ossa',color:'rgba(200,160,100,0.6)',startWeek:4,developEnd:24,residualDays:'30-45+',residualClass:'long', developWeeks:'12-24+', note:'Il connettivo è l\'ultimo ad adattarsi. Riceve meno sangue del muscolo, ha un metabolismo lento e tempi lunghi.<br><br>Nel frattempo il muscolo continua ad adattarsi, e la differenza tra la forza che il cliente esprime e quella che la struttura regge si allarga. Gli infortuni da sovraccarico in questa fase non sono casuali.'},
+      {name:'Potenza',subtitle:'Funzione emergente di Neurale × Muscolare',color:'rgba(160,120,200,0.6)',startWeek:8,developEnd:20,residualDays:'21-30 (RFD: 7-14)',residualClass:'medium', developWeeks:'8-20+', note:'La potenza dipende sia dalla componente muscolare sia da quella nervosa. Allenarla al massimo mette sotto forte carico connettivo, tendini e anche ossa.<br><br>Non esiste un modo per sapere quando un tendine è \"pronto\", quindi si procede con prudenza, seguendo la letteratura e il buon senso.<br><br>Con il sedentario cronico, in sovrappeso, sopra i 50 anni: mai.'}
 
   ];
 
@@ -3306,7 +3306,7 @@ function renderTiming(){
   const detrainSeq=[
     {name:'RFD / readiness neurale acuta',     days:'7-14 giorni',           color:'rgba(160,120,200,0.55)'},
       {name:'Aerobico (enzimi mitocondriali)',    days:'10-14 giorni',          color:'rgba(100,180,160,0.55)'},
-      {name:'Neurale (reclutamento, rate coding &mdash; frequenza degli impulsi nervosi al muscolo)',days:'2-4 settimane',         color:'rgba(120,180,220,0.65)'},
+      {name:'Nervoso (reclutamento e rate coding, cio&egrave; la frequenza degli impulsi nervosi al muscolo)',days:'2-4 settimane',         color:'rgba(120,180,220,0.65)'},
       {name:'Aerobico (VO₂max, capillari)',       days:'4-8 settimane',         color:'rgba(100,180,160,0.6)'},
       {name:'Potenza (picco)',                    days:'3-4 settimane',         color:'rgba(160,120,200,0.6)'},
       {name:'Connettivo (rigidezza tendinea)',    days:'4-8 sett. → riferimento',  color:'rgba(200,160,100,0.6)'},
@@ -3327,10 +3327,10 @@ function renderTiming(){
 
   /* implicazioni */
   const implPoints=[
-    {rule:'Costruisci prima ciò che dura di più',detail:'Aerobico, muscolare e connettivo hanno effetto residuo lungo. Costruiscili nelle prime fasi. Potenza si può "peakare" vicino all\'obiettivo.'},
-      {rule:'Il connettivo è il collo di bottiglia',detail:'Non importa quanto veloce cresce il muscolo — i tendini limitano. Primi 3-6 mesi = progressione conservativa obbligatoria.'},
-      {rule:'Effetto residuo corto = stimolo frequente',detail:'La RFD (Rate of Force Development &mdash; velocit&agrave; di produzione della forza) si perde in 1-2 sett., il reclutamento neurale in 2-4. Vanno mantenuti. I schemi motori persistono anni — la tecnica non si perde. I mionuclei sono permanenti (Cumming 2024).'},
-      {rule:'Una settimana di stop non è uguale per tutto',detail:'7-14 gg: enzimi mitocondriali e RFD. 2-4 sett.: reclutamento neurale e VO₂max. 4-8 sett.: muscolo e capillari. Il connettivo regredisce in parallelo — forbice M/C = rischio silenzioso al rientro.'}
+    {rule:'Costruisci prima quello che dura di più',detail:'Aerobico, muscolo e connettivo conservano a lungo l\'adattamento: costruiscili nelle prime fasi. La potenza si può portare al massimo vicino all\'obiettivo.'},
+      {rule:'Il connettivo è il collo di bottiglia',detail:'La velocità di crescita del muscolo non conta: il limite sono i tendini. Nei primi 3-6 mesi la progressione deve essere prudente.'},
+      {rule:'Effetto residuo corto = stimolo frequente',detail:'La RFD (Rate of Force Development, la velocit&agrave; con cui il muscolo produce forza) si perde in 1-2 settimane, il reclutamento nervoso in 2-4: vanno mantenuti. Gli schemi motori restano per anni, quindi la tecnica non si perde. I mionuclei sono permanenti (Cumming, 2024).'},
+      {rule:'Una settimana di stop non pesa allo stesso modo su tutto',detail:'7-14 giorni: enzimi mitocondriali e RFD. 2-4 settimane: reclutamento nervoso e VO₂max. 4-8 settimane: muscolo e capillari. Anche il connettivo regredisce, quindi al rientro la differenza tra muscolo e connettivo è un rischio che non si vede.'}
   ];
 
   const notesOrdered = orderedAdaptations.map(a=>`
@@ -3344,26 +3344,26 @@ function renderTiming(){
     {
       segnale:"Forza piatta o in calo per 2+ sessioni consecutive",
       fase:"Segnale precoce",col:"rgba(200,175,90,0.70)",
-      lettura:"Il sistema nervoso non riesce a reclutare come prima. Probabilmente non &egrave; un problema di carico &mdash; &egrave; recupero insufficiente tra le sessioni.",
-      azione:"Riduci il volume del 30% per una settimana. Non toccare l'intensit&agrave; &mdash; &egrave; la sola variabile che non va mai compressa. Se la forza torna, era overreaching. Se non torna, guarda il sonno e lo stress."
+      lettura:"Il sistema nervoso non riesce a reclutare come prima. Probabilmente il problema non &egrave; il carico, ma un recupero insufficiente tra le sessioni.",
+      azione:"Riduci il volume del 30% per una settimana senza toccare l'intensit&agrave;, che &egrave; l'unica variabile da non ridurre mai. Se la forza torna, era overreaching. Se non torna, guarda il sonno e lo stress."
     },
     {
-      segnale:"DOMS che non scompare entro 72h, o che compare a sessioni sempre pi&ugrave; leggere",
+      segnale:"DOMS che non passano entro 72 ore, o che compaiono dopo sessioni sempre pi&ugrave; leggere",
       fase:"Segnale intermedio",col:"rgba(200,160,80,0.75)",
-      lettura:"Il connettivo non ha tenuto il passo. Il muscolo si adatta in settimane, il connettivo in mesi. La forbice si sta aprendo &mdash; questo &egrave; il momento a pi&ugrave; alto rischio infortuni della progressione.",
-      azione:"Blocca qualsiasi aumento di carico. Mantieni il volume attuale per 2-3 settimane. Non interpretare il DOMS che torna come &laquo;mi sto allenando bene&raquo; &mdash; &egrave; l'opposto."
+      lettura:"Il connettivo non ha tenuto il passo: il muscolo si adatta in settimane, il connettivo in mesi, e la differenza tra i due si sta allargando. &Egrave; il momento della progressione con il rischio di infortunio pi&ugrave; alto.",
+      azione:"Blocca qualsiasi aumento di carico e mantieni il volume attuale per 2-3 settimane. Non interpretare il ritorno dei DOMS come un segno che l'allenamento funziona: &egrave; il contrario."
     },
     {
-      segnale:"Motivazione in calo, sessioni che &laquo;pesano&raquo; mentalmente pi&ugrave; del solito",
+      segnale:"Motivazione in calo, sessioni che &laquo;pesano&raquo; pi&ugrave; del solito a livello mentale",
       fase:"Segnale sistemico",col:"rgba(200,120,120,0.75)",
-      lettura:"Il SNA &egrave; in deficit parasimpatico prolungato. Il sistema dopaminergico &egrave; soppresso dal cortisolo cronico. Non &egrave; un problema psicologico &mdash; &egrave; un segnale biologico che il carico totale supera la capacit&agrave; di recupero.",
-      azione:"Settimana di scarico: volume dimezzato, stessi esercizi, stessa intensit&agrave;. Non saltare le sessioni &mdash; mantieni il ritmo con meno. Il ritmo &egrave; pi&ugrave; importante del volume in questa fase."
+      lettura:"Il sistema nervoso autonomo &egrave; da tempo sbilanciato verso il simpatico, e il cortisolo alto per lunghi periodi riduce l'attivit&agrave; del sistema dopaminergico. Non &egrave; un problema psicologico, ma un segnale biologico: il carico totale supera la capacit&agrave; di recupero.",
+      azione:"Fai una settimana di scarico: volume dimezzato, stessi esercizi, stessa intensit&agrave;. Non saltare le sessioni, mantieni la regolarit&agrave; con meno lavoro: in questa fase la regolarit&agrave; conta pi&ugrave; del volume."
     },
     {
-      segnale:"Infortuni da sovraccarico ripetuti (tendiniti, fastidi articolari)",
+      segnale:"Infortuni da sovraccarico che si ripetono (tendiniti, fastidi articolari)",
       fase:"Segnale strutturale",col:"rgba(200,100,100,0.85)",
-      lettura:"Il connettivo ha ceduto dove il muscolo aveva gi&agrave; superato il suo adattamento. La progressione era troppo rapida rispetto ai tempi biologici del connettivo (12-24 settimane). Questo non &egrave; recuperabile con un giorno di riposo.",
-      azione:"Stop al carico sul distretto coinvolto. Lavora sui distretti non coinvolti. Rientro graduale non prima di 2-3 settimane di assenza di sintomi &mdash; non di 2-3 giorni. Il tendine non ha recettori del dolore fino a quando il danno &egrave; gi&agrave; significativo."
+      lettura:"Il connettivo ha ceduto dove il muscolo era gi&agrave; andato oltre il suo adattamento. La progressione &egrave; stata troppo rapida rispetto ai tempi biologici del connettivo (12-24 settimane), e un giorno di riposo non basta a recuperare.",
+      azione:"Sospendi il carico sul distretto coinvolto e lavora sugli altri. Il rientro deve essere graduale e cominciare dopo almeno 2-3 settimane senza sintomi, non 2-3 giorni. Il tendine comincia a dare dolore solo quando il danno &egrave; gi&agrave; significativo."
     }
   ];
 
@@ -3398,9 +3398,9 @@ function renderTiming(){
 </div>
 
 <div class="dp-section">
-  <div style="font-family:'Exo 2',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(200,120,120,0.40);margin-bottom:10px;">OVERREACHING — IL ROVESCIO DELLA PROGRESSIONE</div>
+  <div style="font-family:'Exo 2',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(200,120,120,0.40);margin-bottom:10px;">OVERREACHING — QUANDO LA PROGRESSIONE VA TROPPO VELOCE</div>
   <div style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(195,210,225,0.85);line-height:1.70;margin-bottom:20px;">
-    Ogni sistema ha una finestra di adattamento. Spingerlo prima che si sia adattato non accelera il processo — lo danneggia. L'overreaching non si vede nel momento in cui avviene: si vede 48-72 ore dopo, o nella sessione successiva. Per questo il PT deve leggere i segnali in ritardo, non in tempo reale.
+    Ogni sistema ha i suoi tempi di adattamento. Caricarlo prima che si sia adattato non accelera il processo, lo danneggia. L'overreaching non si vede mentre succede, ma 48-72 ore dopo o alla sessione successiva. Per questo i segnali vanno letti a distanza di giorni, non durante la sessione.
   </div>
   ${overHtml}
 </div>
