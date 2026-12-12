@@ -821,7 +821,7 @@ body::before{
 .com-alert span{font-size:14px;font-weight:300;line-height:1.5;color:rgba(215,225,236,0.92);font-style:italic;}
 @media(max-width:700px){.com-alert{grid-template-columns:1fr;}}
 .nt{margin-bottom:22px;}
-.nt-h,.nt-r{display:grid;grid-template-columns:40px 1fr 230px;gap:18px;}
+.nt-h,.nt-r{display:grid;grid-template-columns:36px 1fr 270px;gap:18px;}
 .nt-h span{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding-bottom:8px;}
 .nt-h span:nth-child(2){color:rgba(225,150,125,0.85);}
 .nt-h span:nth-child(3){color:rgba(150,180,210,0.85);}
@@ -833,9 +833,17 @@ body::before{
 .nt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
 .nt-tags span{font-size:12px;padding:3px 9px;border:1px solid rgba(225,150,125,0.30);color:rgba(225,180,160,0.90);border-radius:2px;}
 .nt-pt{font-size:13px;font-weight:300;line-height:1.55;color:rgba(160,190,220,0.95);border-left:1px solid rgba(150,180,210,0.30);padding-left:14px;}
-.nt-line{display:flex;justify-content:space-between;border-top:1px dashed rgba(200,212,225,0.45);padding:6px 0 2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(200,212,225,0.6);}
+.nt-zone{position:relative;}
+.nt-hid{border-left:1px dashed rgba(200,212,225,0.45);padding-left:40px;margin-bottom:14px;}
+.nt-vis{border-right:1px dashed rgba(200,212,225,0.45);padding-right:40px;}
+.nt-zone>i{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,212,225,0.6);writing-mode:vertical-rl;width:28px;}
+.nt-hid>i{left:2px;transform:rotate(180deg);}
+.nt-vis>i{right:2px;}
+.nt-h{padding-left:41px;}
+.nt-pt p{margin:8px 0 0;}
+.nt-x p b{color:rgba(230,236,242,0.95);font-weight:600;}
 .nt-loop{border-top:1px solid rgba(255,255,255,0.06);padding-top:10px;font-size:12px;letter-spacing:1px;color:rgba(225,150,125,0.75);text-align:center;}
-@media(max-width:700px){.nt-h{display:none;}.nt-r{grid-template-columns:30px 1fr;}.nt-pt{grid-column:2;border-left:none;padding-left:0;}}
+@media(max-width:700px){.nt-hid{padding-left:30px;}.nt-vis{padding-right:30px;}.nt-h{display:none;}.nt-r{grid-template-columns:30px 1fr;}.nt-pt{grid-column:2;border-left:none;padding-left:0;}}
 .flusso{margin:0 0 28px;}
 .flusso-r{display:grid;grid-template-columns:280px 1fr 44px;gap:14px;align-items:center;padding:7px 0;}
 .flusso-r span{font-size:14px;font-weight:300;color:rgba(212,222,233,0.92);}
@@ -5296,29 +5304,40 @@ function renderComIntro(){
   });
   h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
   h+=`</div>`;
-  h+=`<div class="com-sec">la prima volta in sala</div>`;
-  h+=`<div class="com-list">
-    <p><b>L'approccio prestazionale.</b> Alla prima sessione il cliente sente di dover mostrare cosa è in grado di fare: a se stesso e a una persona che non conosce. È un approccio prestazionale, e lo mette in difficoltà.</p>
-    <p><b>È inevitabile.</b> Non si elimina. Va comunicato nel modo corretto e gestito sul piano emotivo.</p>
-    <p><b>Leggere il cliente.</b> Per gestirlo bisogna capire chi giudica e quanto giudica (${nlink('memoria','il giudice')}).</p>
-  </div>`;
   h+=`<div class="com-sec">nella testa del cliente</div>`;
+  const tags=a=>`<div class="nt-tags">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
   const liv=[
-    ['Il bisogno di valere','Sentire di valere qualcosa, per sé e per gli altri. È la radice di tutto quello che segue.',''],
-    ['La posta',`Gli ambiti su cui il cliente appoggia il proprio valore. Un successo in quell'ambito alza l'autostima, un fallimento la minaccia; per questo tende a evitare le situazioni in cui potrebbe fallire proprio lì.<div class="nt-tags"><span>aspetto fisico</span><span>approvazione degli altri</span><span>competizione con gli altri</span><span>competenza</span><span>sostegno della famiglia</span><span>virtù</span><span>fede</span></div>`,'Non li valuta: li conosce.'],
-    ['Il giudice','Chi tiene lo standard: il cliente stesso (interno), oppure qualcuno a cui lo ha affidato (esterno).','Può diventarlo lui, anche senza volerlo.'],
-    ['La lettura della richiesta','Spesso in automatico, il cliente confronta quello che gli viene chiesto con le risorse che sente di avere. Se bastano è una sfida, e lo avvicina. Se non bastano è una minaccia, e lo allontana.','Qui entra quello che chiede.'],
-    ['La strategia',`È in uscita, ed è protettiva: il cliente fa qualcosa finché può prevedere come si sentirà dopo averla fatta.<div class="nt-tags"><span>la prende come sfida</span><span>discute</span><span>la razionalizza</span><span>la prende sul personale</span><span>chiede aiuto</span><span>rifiuta l'aiuto</span><span>vorrebbe chiedere, ma si vergogna</span></div><p>Mettere le mani avanti ("oggi non ho dormito") è un autosabotaggio preventivo: se va male la colpa è fuori, se va bene il merito è doppio. Chi punta a dimostrare quanto vale tende anche a non chiedere aiuto, perché lo vive come una minaccia.</p>`,'Da qui comincia quello che vede.'],
-    ['La prestazione','I gesti con cui il cliente cerca di farsi giudicare bravo, da sé o da un altro.','Lo vede.'],
-    ['Il verdetto',`Interno o esterno. Diventa ${nlink('memoria','memoria emotiva')} e torna al bisogno di valere: lo conferma o lo ferisce, e decide se la volta dopo il cliente si rimette in gioco o evita.`,'Può darlo lui, o lasciarlo al cliente.']
+    ['Il bisogno di valere',
+     `Il cliente ha bisogno di sentire che vale. Per sé, e davanti agli altri. In sala questo bisogno arriva scoperto: il corpo è esposto, e chi lo guarda è uno sconosciuto.`,
+     `Non ne parlerà mai. Ti parlerà di peso, di schiena, di fiato. Sotto c'è sempre questo.`],
+    ['Su cosa appoggia il proprio valore',
+     `Nessuno appoggia il proprio valore su tutto. Ognuno lo lega ad alcuni ambiti precisi, ed è lì che si gioca la partita. Jennifer Crocker li chiama contingenze dell'autostima e ne ha individuati sette:${tags(['aspetto fisico','approvazione degli altri','competizione con gli altri','competenza','sostegno della famiglia','virtù','fede'])}<p>Dove il valore è appoggiato, un successo alza l'autostima e un fallimento la colpisce. E dove rischia di essere colpito, il cliente tende a non andare.</p><p>In sala tre ambiti entrano in gioco comunque, che il cliente lo voglia o no. L'aspetto, perché il corpo è in mostra. L'approvazione, perché c'è un trainer che guarda. Il confronto, perché in sala c'è altra gente.</p>`,
+     `Non tocca a te valutarli, e non devi indagarli. Conoscerli serve a capire perché la stessa richiesta scivola addosso a uno e ne schiaccia un altro.`],
+    ['Il giudice',
+     `Ogni tentativo viene giudicato. Resta da capire da chi.<p>Con un giudice interno il cliente si valuta da solo, e spesso è più severo di qualunque trainer. Con un giudice esterno il giudizio l'ha consegnato a qualcun altro: alla sala, a chi lo guarda. A te.</p>`,
+     `Il problema è che non lo sai. Il cliente non te lo dice, spesso non lo sa nemmeno lui. Se ti ha dato il ruolo di giudice, l'hai ricevuto senza accorgertene.<p>Va letto. Giudice esterno: a fine serie guarda te, chiede «va bene così?», si scusa quando sbaglia. Giudice interno: si corregge da solo, commenta se stesso («che schifo»), non chiede niente.</p><p>I due casi vogliono approcci opposti. Al giudice esterno restituisci la valutazione: prima chiedi a lui com'è andata (${nlink('memoria','il giudice interno')}). Al giudice interno severo non aggiungere il tuo giudizio: sposta il suo metro dal risultato a quello che ha sentito.</p>`],
+    ['La lettura della richiesta',
+     `Il trainer chiede un esercizio. Prima ancora di muoversi, il cliente lo pesa contro le risorse che sente di avere. Non ci ragiona sopra: succede in un attimo, quasi sempre senza che se ne accorga.<p>Se sente di farcela, la richiesta diventa una sfida e lui ci va incontro. Se no, diventa una minaccia e comincia a cercare l'uscita. Il modello è di Blascovich, e la differenza non resta nella testa: sfida e minaccia producono risposte fisiologiche diverse, e nella minaccia la prestazione peggiora.</p>`,
+     `Quello che chiedi non arriva com'è. Arriva pesato, e il peso lo decide lui.<p>Se vedi esitazione prima di cominciare, la richiesta è già stata letta come minaccia. Abbassala subito, prima che parta la strategia del livello 5.</p>`],
+    ['La strategia del cliente',
+     `È quello che esce fuori: il modo in cui il cliente risponde alla richiesta. Ha uno scopo solo, proteggersi. Si espone finché riesce a prevedere come si sentirà dopo; dove non riesce a prevederlo, si difende. Discute, razionalizza, la prende sul personale, rifiuta l'aiuto. Due forme meritano un nome, perché le incontri tutti i giorni.
+      <p><b>Self-handicapping.</b> Il termine è di Berglas e Jones (1978): ogni scelta che permette di scaricare fuori un fallimento e di prendersi il merito di un successo. Ha due forme. Dichiarato: «stanotte non ho dormito», «ho la schiena bloccata», detto prima di cominciare. Agito: si scalda poco, si ferma prima, non spinge. In tutti e due i casi l'alibi è pronto prima della prova. Se va male non è colpa sua, se va bene vale doppio.</p>
+      <p>Nel momento protegge. Nel tempo costa: chi lo usa molto si adatta peggio, e adattarsi peggio porta a usarlo di più (Zuckerman 1998). Aumenta quando il risultato è pubblico e quando il cliente non sa cosa aspettarsi da sé.</p>
+      <p><b>Evitare l'aiuto.</b> Chi ne ha più bisogno spesso è quello che chiede meno. Per chi deve dimostrare quanto vale, chiedere aiuto è un'ammissione. La versione più sottile: vorrebbe chiedere, e si vergogna.</p>`,
+     `Gestire il self-handicapping è il nostro lavoro, tutti i giorni.<p>L'alibi non si discute. Se lo smonti, il cliente ne costruisce un altro, oppure smette di venire. Si prende per buono e si lavora dentro.</p><p>Togli pubblico e dai prevedibilità. Più autonomia lasci, meno alibi servono: è uno dei motivi per cui in ${plink('open-floor','Open')} le ripetizioni le sceglie lui. Molte frasi del ${nlink('triangolo','Triangolo')} sono self-handicapping dichiarato.</p><p>Sull'aiuto: non aspettare che lo chieda.</p>`],
+    ['La prestazione',
+     `Qui arriva quello che di solito si guarda: l'esercizio. È la serie di gesti con cui il cliente prova a farsi giudicare bravo, da sé o da un altro. Come la esegue lo hanno già deciso i livelli sopra.`,
+     `Guardi la prestazione, ma stai leggendo tutto quello che c'è sopra. Un'esecuzione scadente può essere un limite tecnico oppure una protezione. Il limite tecnico si corregge. La protezione, se la correggi, la rinforzi.`],
+    ['Il verdetto',
+     `Alla fine qualcuno decide com'è andata. Con un giudice interno decide il cliente, con uno esterno aspetta te.<p>Il verdetto non si ferma lì. Diventa ${nlink('memoria','memoria emotiva')} e torna al primo livello, dove conferma il valore o lo incrina. Da questo dipende se la volta dopo il cliente si rimette in gioco.</p>`,
+     `Il tuo verdetto pesa più di quanto pensi, anche quando non apri bocca: basta uno sguardo. Quando puoi, lascia che il primo sia il suo. Il tuo viene dopo.`]
   ];
+  const row=(i)=>`<div class="nt-r"><b>${i+1}</b><div><div class="nt-t">${liv[i][0]}</div><div class="nt-x">${liv[i][1]}</div></div><div class="nt-pt">${liv[i][2]}</div></div>`;
   h+=`<div class="nt"><div class="nt-h"><span></span><span>cliente</span><span>trainer</span></div>`;
-  liv.forEach(([t,x,pt],i)=>{
-    if(i===4) h+=`<div class="nt-line"><span>sopra: non si vede</span><span>sotto: si vede</span></div>`;
-    h+=`<div class="nt-r"><b>${i+1}</b><div><div class="nt-t">${t}</div><div class="nt-x">${x}</div></div><div class="nt-pt">${pt}</div></div>`;
-  });
+  h+=`<div class="nt-zone nt-hid"><i>sotto coperta · non si vede</i>${[0,1,2,3].map(row).join('')}</div>`;
+  h+=`<div class="nt-zone nt-vis"><i>fuori · si vede</i>${[4,5,6].map(row).join('')}</div>`;
   h+=`<div class="nt-loop">7 → 1 · il verdetto torna al bisogno di valere</div></div>`;
-  h+=`<div class="com-fonti">Crocker J., Wolfe C.T. (2001) Psychol Rev — ambiti del valore personale · Rogers C.R. (1951) — luogo della valutazione · Blascovich J., Tomaka J. (1996) — sfida e minaccia · Berglas S., Jones E.E. (1978) J Pers Soc Psychol — autosabotaggio preventivo · Ryan A., Hicks L., Midgley C. (1997) J Early Adolesc — evitare di chiedere aiuto</div>`;
+  h+=`<div class="com-fonti">Crocker J., Wolfe C.T. (2001) Psychol Rev — contingenze dell'autostima · Rogers C.R. (1951) — luogo della valutazione · Blascovich J., Tomaka J. (1996) — sfida e minaccia · Berglas S., Jones E.E. (1978) J Pers Soc Psychol — self-handicapping · Kolditz T.A., Arkin R.M. (1982) J Pers Soc Psychol — self-handicapping in pubblico · Zuckerman M., Kieffer S.C., Knee C.R. (1998) J Pers Soc Psychol — conseguenze nel tempo · Shih S.-S. (2013) School Psychol Int — autonomia, self-handicapping, evitare l'aiuto · Ryan A., Hicks L., Midgley C. (1997) J Early Adolesc — evitare l'aiuto</div>`;
   h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
   h+=`</div></div>`;
   return h;
