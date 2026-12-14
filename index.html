@@ -5303,37 +5303,6 @@ function renderComIntro(){
   });
   h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
   h+=`</div>`;
-  h+=`<div class="com-sec">i sette livelli</div>`;
-  const tags=a=>`<div class="nt-tags">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
-  const liv=[
-    ['Il bisogno di valere',
-     `Ogni persona ha bisogno di sentire che vale. Secondo Leary l'autostima è un indicatore di quanto ci sentiamo accettati, e lavora in automatico. In sala il cliente mostra corpo e limiti a una persona che conosce poco.`,
-     `Il cliente decide se tornare in base a come si è sentito trattato, non in base alla qualità tecnica della sessione.`],
-    ['Su cosa appoggia il proprio valore',
-     `Ognuno appoggia il proprio valore su alcuni ambiti, che Crocker chiama contingenze dell'autostima: lì un fallimento pesa di più e la persona tende a evitarli. In sala ne sono sempre coinvolti tre: aspetto fisico, approvazione e confronto.`,
-     `Non serve indagarli con domande. Li riconosci da reazioni che altrimenti non sapresti spiegare, come il disagio davanti allo specchio o dopo un'occhiata al cliente di fianco.`],
-    ['Il giudice',
-     `Ogni prova ha un giudice: il cliente stesso (interno) o qualcun altro, spesso tu (esterno).`,
-     `Il cliente con un giudice esterno, a fine serie, guarda te e chiede «va bene così?»; quello con un giudice interno si corregge da solo e si critica. Al primo chiedi com'è andata prima di dare il tuo parere.`],
-    ['La lettura della richiesta',
-     `Prima di cominciare il cliente stima, senza accorgersene, se le sue risorse bastano. Se bastano vive la richiesta come una sfida, se no come una minaccia, e nella minaccia rende peggio (Blascovich).`,
-     `La stima si basa su ciò che gli è già riuscito: all'inizio chiedi solo esercizi che sai che porterà a termine.`],
-    ['La strategia del cliente',
-     `La strategia è il modo in cui il cliente si protegge dalla richiesta, ed è il primo livello che puoi vedere. La più comune è il <b>self-handicapping</b> (Berglas e Jones, 1978): il cliente prepara una giustificazione prima della prova, a parole («stanotte non ho dormito») o con i fatti (si scalda poco, non spinge). Nel breve protegge l'autostima, nel lungo peggiora l'adattamento (Zuckerman, 1998).`,
-     `Non contestare la giustificazione: costringi il cliente a difenderla e, con il tempo, smette di venire. Accettala e adatta la sessione. Il self-handicapping si riduce quando il cliente sa cosa lo aspetta e può scegliere, come in ${plink('open-floor','Open')}.`],
-    ['La prestazione',
-     `Ogni richiesta produce una misura, anche solo riuscire o no. La prestazione quindi c'è sempre e va gestita.`,
-     `È utile quando il cliente usa il risultato per decidere cosa fare dopo, confrontandolo con se stesso; diventa dannosa quando lo legge come un giudizio sul proprio valore. Se l'esecuzione peggiora perché il cliente si protegge, correggerla aumenta la sensazione di essere giudicato.`],
-    ['Il verdetto',
-     `Il verdetto si forma sull'esercizio, sulla sessione e su più sessioni. Su più sessioni diventa autoefficacia (Bandura) e torna al livello 1.`,
-     `Della sessione il cliente ricorda soprattutto il momento più intenso e la fine (${nlink('memoria','Memoria Emotiva')}). L'autoefficacia cresce se attribuisce il successo a se stesso e non a te: per questo, dopo un esercizio, chiedi prima a lui com'è andata.`]
-  ];
-  const row=(i)=>`<div class="nt-r"><b>${i+1}</b><div><div class="nt-t">${liv[i][0]}</div><div class="nt-x">${liv[i][1]}</div></div><div class="nt-pt">${liv[i][2]}</div></div>`;
-  h+=`<div class="nt"><div class="nt-h"><span></span><span>cliente</span><span>trainer</span></div>`;
-  h+=`<div class="nt-zone nt-hid"><i>sotto coperta · non si vede</i>${[0,1,2,3].map(row).join('')}</div>`;
-  h+=`<div class="nt-zone nt-vis"><i>fuori · si vede</i>${[4,5,6].map(row).join('')}</div>`;
-  h+=`<div class="nt-loop">Dal livello 7 si torna al livello 1.</div></div>`;
-  h+=`<div class="com-fonti">Leary M.R., Baumeister R.F. (2000) Adv Exp Soc Psychol — sociometro · Bandura A. (1977) Psychol Rev — autoefficacia · Baumeister R.F., Leary M.R. (1995) Psychol Bull — bisogno di appartenere · Crocker J., Wolfe C.T. (2001) Psychol Rev — contingenze dell'autostima · Rogers C.R. (1951) — luogo della valutazione · Blascovich J., Tomaka J. (1996) — sfida e minaccia · Berglas S., Jones E.E. (1978) J Pers Soc Psychol — self-handicapping · Kolditz T.A., Arkin R.M. (1982) J Pers Soc Psychol — self-handicapping in pubblico · Zuckerman M., Kieffer S.C., Knee C.R. (1998) J Pers Soc Psychol — conseguenze nel tempo · Shih S.-S. (2013) School Psychol Int — autonomia e self-handicapping</div>`;
   h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
   h+=`</div></div>`;
   return h;
