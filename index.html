@@ -5334,6 +5334,21 @@ function renderComIntro(){
   h+=`<div class="flx-p">A questo punto il cliente potrebbe migliorare e cominciare a fare da solo, e il trainer perderebbe le sue conferme. Per questo spesso rallenta e si sofferma su dettagli sempre più piccoli e sottili, a volte su cose che sa che non miglioreranno: una scapola fuori posto, una mobilità d'anca che non cambia. Finché c'è un difetto da correggere, il trainer serve.</div>`;
   h+=`<div class="rilievo">È lo stesso meccanismo che si osserva nel cliente: il self-handicapping (Berglas e Jones, 1978), cioè mettersi un ostacolo davanti prima della prova (${nlink('triangolo','Triangolo')}). Il trainer mette ostacoli al percorso del cliente, e così non deve mai verificare se il suo lavoro lo ha portato all'autonomia.</div>`;
   h+=`<div class="tappa">La fiducia dà responsabilità.<br>Se il cliente si fida, tu devi sapere dove state andando.</div>`;
+  h+=`<div class="com-sec">quando il cliente cresce</div>`;
+  h+=`<div class="flx-p">Se il percorso funziona, il cliente migliora e comincia a fare da solo quello che può fare. A questo punto il trainer deve cedergli il palco: resta un riferimento e un supporto, ma al centro adesso c'è il cliente. Kram (1983) ha descritto questo passaggio nelle relazioni tra mentore e allievo e lo chiama separazione. Per chi ha guidato è una fase con sentimenti misti: orgoglio per la crescita dell'altro e senso di perdita del proprio ruolo. Sentirsi un po' soddisfatto e un po' insoddisfatto è normale. Diventa un problema quando l'insoddisfazione decide come lavori, e succede in tre modi.</div>`;
+  const RD2='rgba(225,150,125,0.9)';
+  h+=`<div class="flx"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">`
+    +N(RD2,'si riprende il palco','Trova problemi nuovi e torna a correggere.','Complica il lavoro e sposta l\'attenzione su difetti sempre più piccoli. È il self-handicapping descritto sopra, che ritorna.','')
+    +N(RD2,'si prende il merito','Racconta i progressi del cliente come risultato suo.','Il cliente non attribuisce il successo a se stesso, e senza questo la fiducia nelle proprie capacità non cresce.','Bandura 1977')
+    +N(RD2,'si ritira','Pensa che, se non serve più, non serve impegnarsi.','Abbassa l\'attenzione, e il cliente si sente lasciato solo proprio mentre sta crescendo.','')
+    +`</div><div class="flx-k">Nel ${nlink('triangolo','Triangolo')} il passaggio più comune è il primo: quando la Vittima non ha più bisogno di essere salvata, il Salvatore diventa Persecutore, cioè critico, esigente e insoddisfatto del cliente (Karpman 1968).</div></div>`;
+  h+=`<div class="flx-p">Per non cadere in nessuno dei tre, devono succedere tre cose.</div>`;
+  h+=`<div class="flx">`
+    +N(G,'1','Il merito resta al cliente.','Quando una cosa riesce, nomina quello che ha fatto lui, non quello che hai fatto tu.','')
+    +AR+N(G,'2','Resti presente come riferimento.','Il cliente decide e tu ci sei: gli dai un\'informazione quando serve, confermi o correggi quando è in gioco la sicurezza, e per il resto lo lasci fare.','')
+    +AR+N(G,'3','Cambi la cosa che usi come conferma.','Ti conferma che stai lavorando bene il cliente che sceglie da solo, che descrive con parole sue quello che sente, che regge un disagio che prima evitava e che continua a venire. Erikson chiama generatività la soddisfazione che viene dal far crescere qualcun altro: è una conferma che non dipende dal sentirsi necessario.','Kram 1983 · Erikson 1950')
+    +`</div>`;
+  h+=`<div class="tappa">Il tuo lavoro ha funzionato quando al centro c'è il cliente<br>e tu sei il suo riferimento.</div>`;
   h+=`</div></div>`;
   return h;
 }
