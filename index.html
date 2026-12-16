@@ -823,6 +823,7 @@ body::before{
 @media (max-width:640px){.g2-top{grid-template-columns:1fr;margin-bottom:10px;}.g2-dn{display:none;}.g2-p i{transform:rotate(90deg);}}
 .ril-c{text-align:center;font-size:17.5px;font-weight:400;line-height:1.7;color:rgba(242,236,220,0.98);max-width:640px;margin:20px auto 4px;}
 .ril-c u{text-decoration-color:rgba(200,175,90,0.85);text-underline-offset:5px;text-decoration-thickness:1px;}
+.nota{font-size:12.5px;font-weight:300;line-height:1.6;color:rgba(195,205,215,0.6);max-width:640px;margin:-10px auto 40px;padding-left:12px;border-left:1px solid rgba(200,210,220,0.18);}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -5337,6 +5338,7 @@ function renderComIntro(){
   h+=`<div class="flx-p">Il problema nasce quando queste conferme diventano il metro con cui ti giudichi. Allora parli molto, intervieni su tutto e non ti accontenti mai. Non perché sei esigente con il cliente, ma perché sei esigente con te stesso.<br>Ogni intervento riuscito ti conferma che servi.</div>`;
   h+=`<div class="flx-p">Questo crea un paradosso, descritto da Schmidbauer (1977) in chi fa un mestiere di aiuto. Se la tua autostima dipende dal fatto di essere necessario, l'autonomia della persona che aiuti diventa una minaccia, anche quando a parole è l'obiettivo.<br>Un cliente che sa allenarsi da solo non ha più bisogno di te.</div>`;
   h+=`<div class="tappa">Il bisogno di conferme non si elimina.<br>Quello che puoi cambiare è che cosa usi come conferma.</div>`;
+  h+=`<div class="nota">↳ Open e Self tolgono al trainer molte conferme immediate per come sono costruiti: in ${plink('open-floor','Open')} il cliente sceglie l'ordine delle stazioni e le ripetizioni, in ${plink('self','Self')} sceglie dove mettere la fatica.</div>`;
   h+=`<div class="com-sec">il giudice del cliente</div>`;
   h+=`<div class="flx-p">Il cliente un giudice ce l'ha già: è il modo in cui valuta da solo come sta andando. Rogers lo chiama <i>locus di valutazione</i>, cioè il punto da cui una persona trae il giudizio su se stessa. È interno quando la persona si basa su quello che sente e osserva, esterno quando si basa su quello che le dicono gli altri. Anche il giudice interno può funzionare male: può essere troppo severo, e allora il cliente si critica a ogni errore, oppure poco affidabile, perché il cliente non sa leggere il proprio corpo e quindi non si fida di quello che sente.</div>`;
   h+=`<div class="flx-p">Quando viene ad allenarsi, il cliente cede a te una parte del suo giudizio. È normale ed è anche giusto: non conosce gli esercizi e ha bisogno di riferimenti. La cessione funziona quando il cliente usa il tuo giudizio come un'informazione e lo confronta con quello che sente.</div>`;
@@ -5346,11 +5348,13 @@ function renderComIntro(){
     +N('rgba(225,150,125,0.9)','cede tutto','Senza il tuo parere non sa com\'è andata.','Ti guarda dopo ogni ripetizione, ti chiede di decidere anche il carico e il numero di ripetizioni, e se non ci sei si blocca. Non sbaglia mai da solo, quindi non impara mai a valutarsi.','')
     +N('rgba(150,180,210,0.95)','non cede niente','Ogni tuo intervento lo vive come un giudizio.','Non accetta correzioni, fa a modo suo anche quando non è sicuro e si irrigidisce quando gli dai un riscontro. Non si fa mai valutare da altri, quindi non riceve informazioni che da solo non ha.','')
     +`</div><div class="flx-k">Entrambi gli estremi sono una difesa: chi cede tutto evita di sbagliare da solo, chi non cede niente evita di essere giudicato. Il cliente che cede tutto è anche quello che si incastra meglio con il tuo bisogno di conferme.</div></div>`;
+  h+=`<div class="nota">↳ Il cliente che non sa leggere il proprio corpo: ${nlink('interocezione','Interocezione')}. Come chiedere prima a lui com'è andata: ${nlink('memoria','Memoria Emotiva')}.</div>`;
   h+=`<div class="com-sec">quando il cliente si fida</div>`;
   h+=`<div class="flx-p">Quando il cliente comincia a usare il tuo giudizio per costruire il suo, si fida di te. È in questo momento che crollano le certezze tecniche e professionali del trainer. Con le sue correzioni ha creato una cosa che non cercava, la fiducia, e la fiducia porta responsabilità. Fidarsi significa rendersi vulnerabili verso qualcuno (Mayer, Davis e Schoorman, 1995): il cliente ti affida il corpo, la fatica e il giudizio su se stesso.</div>`;
   h+=`<div class="flx-p">A questo punto il cliente potrebbe migliorare e cominciare a fare da solo, e il trainer perderebbe le sue conferme. Per questo spesso rallenta e si sofferma su dettagli sempre più piccoli e sottili, a volte su cose che sa che non miglioreranno: una scapola fuori posto, una mobilità d'anca che non cambia. Finché c'è un difetto da correggere, il trainer serve.</div>`;
   h+=`<div class="rilievo">È lo stesso meccanismo che si osserva nel cliente: il self-handicapping (Berglas e Jones, 1978), cioè mettersi un ostacolo davanti prima della prova (${nlink('triangolo','Triangolo')}). Il trainer mette ostacoli al percorso del cliente, e così non deve mai verificare se il suo lavoro lo ha portato all'autonomia.</div>`;
   h+=`<div class="tappa">La fiducia dà responsabilità.<br>Se il cliente si fida, tu devi sapere dove state andando.</div>`;
+  h+=`<div class="nota">↳ La direzione è già scritta nei protocolli: in ${plink('open-floor','Open')} le stazioni salgono di livello in un ordine fisso e solo dopo il gate, e alla fine si valuta il passaggio a Load o Self.</div>`;
   h+=`<div class="com-sec">quando il cliente cresce</div>`;
   h+=`<div class="flx-p">Se il percorso funziona, il cliente migliora e comincia a fare da solo quello che può fare. A questo punto il trainer deve cedergli il palco: resta un riferimento e un supporto, ma al centro adesso c'è il cliente. Kram (1983) ha descritto questo passaggio nelle relazioni tra mentore e allievo e lo chiama separazione. Per chi ha guidato è una fase con sentimenti misti: orgoglio per la crescita dell'altro e senso di perdita del proprio ruolo. Sentirsi un po' soddisfatto e un po' insoddisfatto è normale. Diventa un problema quando l'insoddisfazione decide come lavori, e succede in tre modi.</div>`;
   const RD2='rgba(225,150,125,0.9)';
@@ -5366,6 +5370,7 @@ function renderComIntro(){
     +AR+N(G,'3','Cambi la cosa che usi come conferma.','Ti conferma che stai lavorando bene il cliente che sceglie da solo, che descrive con parole sue quello che sente, che regge un disagio che prima evitava e che continua a venire. Erikson chiama generatività la soddisfazione che viene dal far crescere qualcun altro: è una conferma che non dipende dal sentirsi necessario.','Kram 1983 · Erikson 1950')
     +`</div>`;
   h+=`<div class="tappa">Il tuo lavoro ha funzionato quando al centro c'è il cliente<br>e tu sei il suo riferimento.</div>`;
+  h+=`<div class="nota">↳ ${plink('self','Self')} nasce come evoluzione di Open: è il protocollo in cui al cliente passa la responsabilità di dove mettere la fatica. Sul trainer che prepara il momento in cui non servirà più: ${nlink('motivazione','Motivazione e Autonomia')}.</div>`;
   h+=`</div></div>`;
   return h;
 }
