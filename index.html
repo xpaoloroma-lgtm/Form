@@ -796,6 +796,14 @@ body::before{
 .flx-col .flx-n{flex:0 0 auto;}
 .flx-end{margin-top:auto;padding:10px 16px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:var(--c);border:1px solid var(--c);border-radius:2px;}
 .flx-p{font-size:15px;font-weight:300;line-height:1.7;color:rgba(215,224,232,0.9);margin:0 0 18px;}
+.rc-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 28px;}
+.rc{border:1px solid rgba(180,195,210,0.10);border-top:2px solid rgba(225,150,125,0.7);background:rgba(0,0,0,0.14);border-radius:2px;padding:12px 16px;}
+.rc-t{font-size:15px;font-weight:500;color:rgba(228,234,240,0.96);margin-bottom:5px;}
+.rc-x{font-size:14px;font-weight:300;line-height:1.6;color:rgba(205,215,225,0.82);}
+.rc-p{font-size:13.5px;font-weight:400;line-height:1.55;color:rgba(200,175,90,0.92);margin-top:8px;}
+.rc-s{font-size:11.5px;font-weight:300;color:rgba(190,200,212,0.5);margin-top:6px;}
+.com-lead{font-size:19px;font-weight:300;line-height:1.7;color:rgba(230,236,242,0.96);margin:0 0 14px;}
+@media (max-width:640px){.rc-g{grid-template-columns:1fr;}}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -1264,7 +1272,7 @@ const nodes=[
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Secondo il modello di Damas (2018) l\'ipertrofia passa per tre fasi. Nella fase 1 (fino a 4 sessioni) l\'aumento di volume del muscolo è edema dovuto al danno muscolare, non crescita. Nella fase 2 (circa 10 sessioni) a questo edema si aggiunge una crescita modesta. Nella fase 3 (dalla sessione 18) prevale la sintesi di nuove proteine muscolari. La crescita si vede con gli strumenti dopo 3-4 settimane, ma il cliente la nota solo dopo 8-12 settimane: questa distanza va gestita quando si parla di aspettative. L\'ipertrofia arriva dopo i guadagni neurali: nelle prime 4-6 settimane il sistema nervoso recluta meglio le fibre che ci sono già, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
-{id:'comunicazione',name:'Nella testa del cliente',practicality:9.7,description:'',connections:[]},
+{id:'comunicazione',name:'Il cliente e il suo corpo',practicality:9.7,description:'',connections:[]},
 {id:'memoria',name:'Memoria Emotiva',practicality:9.2,description:'',connections:[]},
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
@@ -5136,18 +5144,18 @@ const COM = {
   'triangolo': {
     idea: 'Davanti al self-handicapping il trainer può rispondere in due modi sbagliati, che corrispondono a due ruoli del triangolo drammatico di Karpman.',
     succede: [
-      `<b>Da dove nasce.</b> Un cliente con un giudice esterno (livello 3) arriva con una giustificazione già pronta (livello 5, self-handicapping). In questo modo si mette nel ruolo di Vittima e lascia al trainer la scelta tra salvarlo e condannarlo. Non lo fa con cattiveria: è una forma di difesa, che gli evita di esporsi.`,
+      `<b>Da dove nasce.</b> Un cliente che affida il giudizio agli altri arriva con una giustificazione già pronta: è il self-handicapping (Berglas e Jones, 1978). In questo modo si mette nel ruolo di Vittima e lascia al trainer la scelta tra salvarlo e condannarlo. Non lo fa con cattiveria: è una forma di difesa, che gli evita di esporsi.`,
       `<b>Il Salvatore.</b> Il trainer accetta la giustificazione e toglie lo stimolo: «allora oggi lasciamo perdere». Togliere lo stimolo davanti a una sensazione normale conferma al cliente che quella sensazione era un pericolo (${nlink('tre-muri','5 Muri')}).`,
       `<b>Il Persecutore.</b> Il trainer contesta la giustificazione: «ma dai, avrai dormito benissimo». Il cliente è costretto a difenderla e ne trova un'altra.`,
       `<b>Lo scambio dei ruoli.</b> In entrambi i ruoli il trainer si comporta da giudice. Inoltre i ruoli tendono a scambiarsi: il salvatore, dopo un po', si stanca e diventa persecutore, e la vittima accusa chi prima la salvava.`,
-      `<b>Come uscirne.</b> La risposta corretta è quella descritta al livello 5 della pagina ${nlink('comunicazione','Nella testa del cliente')}: accetti la giustificazione per quello che è, adatti la sessione e non togli lo stimolo. Non assumi il ruolo di giudice e chiedi al cliente com'è andata (${nlink('memoria','Memoria Emotiva')}).`
+      `<b>Come uscirne.</b> La risposta corretta è quella della pagina ${nlink('comunicazione','Il cliente e il suo corpo')}: accetti la giustificazione per quello che è, adatti la sessione e non togli lo stimolo. Non assumi il ruolo di giudice e chiedi al cliente com'è andata (${nlink('memoria','Memoria Emotiva')}).`
     ],
     alert: [
       ['Ti offre il Salvatore', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.', 'Decidi tu, io mi fido.']],
       ['Ti consegna la scelta', ['Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
       ['La giustificazione pronta', ['Stanotte non ho dormito.', 'Oggi non ce la faccio, ma non è colpa mia.', 'Io sono fatto così.']]
     ],
-    alertNota: `Ognuna di queste frasi lascia al trainer due possibilità: salvare il cliente o condannarlo. Entrambe confermano il cliente nel ruolo di vittima, e in entrambe il trainer assume il ruolo di giudice (${nlink('comunicazione','Nella testa del cliente')}).`,
+    alertNota: `Ognuna di queste frasi lascia al trainer due possibilità: salvare il cliente o condannarlo. Entrambe confermano il cliente nel ruolo di vittima, e in entrambe il trainer assume il ruolo di giudice (${nlink('comunicazione','Il cliente e il suo corpo')}).`,
     fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico', 'Berglas S., Jones E.E. (1978) — self-handicapping'],
     link: ['comunicazione','tre-muri','memoria']
   }
@@ -5158,7 +5166,7 @@ function renderMemoria(){
   const d=COM['memoria'];
   const sec=t=>`<div class="com-sec">${t}</div>`;
   const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
-  const NT=nlink('comunicazione','Nella testa del cliente');
+  const NT=nlink('comunicazione','Il cliente e il suo corpo');
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
 
@@ -5181,7 +5189,7 @@ function renderMemoria(){
   </div>`;
   h+=sec('il giudice');
   h+=`<div class="com-list">
-    ${p('Il giudice esterno.',`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda il trainer e aspetta il suo giudizio. La sua attenzione è rivolta lì, e per questo l'indicazione tecnica non viene recepita. Come riconoscere chi è il giudice è spiegato al livello 3 della pagina ${NT}.`)}
+    ${p('Il giudice esterno.',`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda il trainer e aspetta il suo giudizio. La sua attenzione è rivolta lì, e per questo l'indicazione tecnica non viene recepita. Chi dà sempre il giudizio al posto del cliente è descritto nella pagina ${NT}.`)}
     ${p('Cosa resta del giudizio.','Al cliente resta il pensiero «ho sbagliato e lui se n\'è accorto». Ogni correzione ripetuta gli conferma che il giudice sei tu, e con il tempo tende a mettersi in gioco sempre meno.')}
   </div>`;
   h+=sec('costruire il giudice interno');
@@ -5294,7 +5302,7 @@ function seekText(q){
 function comStrip(id){
   const items=AGGANCI.map((a,i)=>({...a,i})).filter(a=>a.n===id);
   if(!items.length) return '';
-  return `<div class="com-strip"><div class="com-strip-h">Nella testa del cliente</div>${
+  return `<div class="com-strip"><div class="com-strip-h">Il cliente e il suo corpo</div>${
     items.map(a=>`<div class="com-strip-r"><span class="com-strip-t">${a.t}</span><span class="com-strip-a">→ ${nlink(a.b,nodeMap[a.b].name)}</span></div>`).join('')
   }</div>`;
 }
@@ -5303,13 +5311,18 @@ function comStrip(id){
 function renderComIntro(){
   const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)';
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-sec">quando il trainer si giudica sull'esecuzione</div>`;
+  h+=`<div class="com-lead">Il trainer non lavora sul corpo del cliente: lavora sul rapporto che il cliente ha con il suo corpo.</div>`;
+  h+=`<div class="flx-p">Il corpo risponde allo stimolo in modo prevedibile, ed è quello che descrive il resto del file. Il rapporto con il corpo decide se il cliente quello stimolo lo accetta, lo evita o lo consegna a te. Nessun cliente arriva con un rapporto neutro.</div>`;
+  h+=`<div class="com-sec">come il cliente può vivere il suo corpo</div>`;
+  h+=`<div class="rc-g"><div class="rc"><div class="rc-t">Sconosciuto</div><div class="rc-x">Il cliente non sa leggere i segnali del proprio corpo, quindi non sa distinguere la fatica dal pericolo.</div><div class="rc-p">Dagli dei riferimenti, non dei giudizi (${nlink('interocezione','Interocezione')}).</div><div class="rc-s">Mehling et al. 2012</div></div><div class="rc"><div class="rc-t">Legato a un fallimento</div><div class="rc-x">Nell'indagine di Ladwig il ricordo peggiore dell'educazione fisica più frequente è l'imbarazzo (34%), e questi ricordi sono legati all'atteggiamento da adulti verso il movimento.</div><div class="rc-p">Costruisci ricordi nuovi (${nlink('memoria','Memoria Emotiva')}).</div><div class="rc-s">Ladwig, Vazou ed Ekkekakis 2018</div></div><div class="rc"><div class="rc-t">Che manda allarmi</div><div class="rc-x">Il cliente si preoccupa di ogni sensazione di disagio e non vive il corpo come un posto sicuro.</div><div class="rc-p">Non togliere il disagio: fallo attraversare (vedi sotto).</div><div class="rc-s">Mehling et al. 2012</div></div><div class="rc"><div class="rc-t">Guardato dagli altri</div><div class="rc-x">È l'ansia sociale per il fisico: l'ansia di essere osservati e giudicati per il proprio aspetto. Chi ce l'ha evita gli ambienti che mettono il corpo in evidenza.</div><div class="rc-p">Limita l'esposizione e il confronto (${nlink('tre-muri','5 Muri')}).</div><div class="rc-s">Hart, Leary e Rejeski 1989</div></div><div class="rc"><div class="rc-t">Ridotto al suo aspetto</div><div class="rc-x">Il cliente giudica il corpo per come appare, non per quello che sa fare. Spostare l'attenzione su ciò che il corpo sa fare migliora il modo in cui lo si vive.</div><div class="rc-p">Restituisci quello che il corpo ha fatto, non come appare.</div><div class="rc-s">Alleva et al. 2015</div></div><div class="rc"><div class="rc-t">Che fa male</div><div class="rc-x">Chi ha dolore evita il movimento per paura di farsi male, e l'evitamento mantiene sia la paura sia il dolore.</div><div class="rc-p">Esponi in modo graduale, non proteggere dal movimento.</div><div class="rc-s">Vlaeyen e Linton 2000</div></div></div>`;
+  h+=`<div class="com-sec">quando il trainer lavora sul corpo invece che sul rapporto</div>`;
+  h+=`<div class="flx-p">Il trainer che decide, corregge e protegge ogni ripetizione sta gestendo il corpo del cliente. L'esercizio riesce, ma il rapporto del cliente con il suo corpo resta quello con cui è arrivato.</div>`;
   const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
   const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)';
   h+=`<div class="flx">`;
   h+=N(T,'1 · trainer','Si giudica sulla riuscita dell\'esercizio.','Il suo valore professionale dipende da quanto bene il cliente esegue.','Deci et al. 1982');
   h+=AR+N(T,'2 · trainer','Per essere sicuro che riesca, controlla tutto.','Pensa, decide e giudica al posto del cliente: anticipa gli errori, corregge ogni ripetizione, toglie ogni disagio, che sia tanto o poco.','Bartholomew et al. 2010 — controllo personale eccessivo');
-  h+=AR+N(T,'3 · trainer','Ogni esercizio riuscito è una conferma, e ne ha bisogno di continuo.','È lo stesso meccanismo che Crocker descrive nel cliente: quando il valore dipende dalla competenza, serve una prova continua di essere competenti.','Crocker e Wolfe 2001');
+  h+=AR+N(T,'3 · trainer','Ogni esercizio riuscito è una conferma, e ne ha bisogno di continuo.','Crocker lo descrive così: quando il valore di una persona dipende dalla sua competenza, ha bisogno di continue prove di essere competente.','Crocker e Wolfe 2001');
   h+=AR+N(C,'4 · cliente','Esegue senza capire e affida il giudizio al trainer.',`<ul><li>Riceve la soluzione, non gli strumenti per trovarla.</li><li>Corretto a ogni ripetizione, non impara a sentire il gesto: senza il trainer rende peggio.</li><li>Capisce che il trainer non lo crede capace. Senza fiducia, una richiesta fuori dalla zona di comfort diventa una minaccia, e non la prova.</li></ul>`,'Nadler 1997 — aiuto orientato alla dipendenza · Salmoni, Schmidt e Walter 1984 — effetto guida · Blascovich e Tomaka 1996');
   h+=AR+N(G,'5 · '+nlink('triangolo','triangolo'),'Il trainer prende il ruolo del Salvatore, il cliente quello della Vittima.','Nessuno dei due lo sceglie. Il ruolo si alimenta da solo: più il trainer toglie ostacoli, più il cliente ha bisogno che qualcuno glieli tolga, e più il trainer si sente necessario.','Karpman 1968');
   h+=AR+`<div class="flx-2">`
@@ -5321,7 +5334,7 @@ function renderComIntro(){
   h+=AR+N(G,'8 · lettura','Il disagio del trainer è il sintomo del punto 1, non un difetto del protocollo.','In Open e Self il trainer si giudica su un\'altra cosa: quanto il cliente è in grado di giudicarsi da solo. Lo vedi quando sceglie senza guardarti, sa dire perché ha scelto e descrive cosa ha sentito.','');
   h+=`</div>`;
   h+=`<div class="com-sec">il momento del disagio</div>`;
-  h+=`<div class="flx-p">Sudore, fiato corto, cuore che batte forte, bruciore, DOMS: sono i ${nlink('tre-muri','5 Muri')}. Il cliente li ha sempre associati al pericolo, quindi il suo disagio è la risposta corretta di un sistema che fa il suo lavoro. Ed è anche lo stimolo: senza una situazione scomoda il corpo non ha motivo di adattarsi, e nemmeno la testa.</div>`;
+  h+=`<div class="flx-p">Sudore, fiato corto, cuore che batte forte, bruciore, DOMS: sono i ${nlink('tre-muri','5 Muri')}. Il cliente li ha sempre associati al pericolo, quindi il suo disagio è la risposta corretta di un sistema che fa il suo lavoro. Ed è anche lo stimolo: senza una situazione scomoda il corpo non ha motivo di adattarsi. È in questo momento che il rapporto con il corpo si conferma o cambia.</div>`;
   const RD='rgba(225,150,125,0.9)';
   h+=`<div class="flx">`;
   h+=N(V,'il muro','Il cliente incontra una di queste sensazioni, e il suo cervello si aspetta un pericolo.','','');
@@ -5336,7 +5349,7 @@ function renderComIntro(){
       +`<div class="flx-end" style="--c:${G}">il muro si abbassa</div></div>`
     +`</div>`;
   h+=AR+N(G,'perché','Si impara che una sensazione non è pericolosa solo vivendola fino in fondo e scoprendo che non succede niente.','Nella terapia dell\'esposizione questo meccanismo è studiato a fondo: l\'apprendimento avviene quando l\'aspettativa di pericolo viene smentita, e tutto ciò che interrompe l\'esposizione prima del tempo lo impedisce. Si chiamano comportamenti e segnali di sicurezza, e anche una persona può esserlo.','Craske et al. 2014 — apprendimento inibitorio');
-  h+=AR+N(G,'il punto','Il trainer che toglie il disagio diventa il segnale di sicurezza del cliente.','Finché c\'è lui a salvarlo, il cliente non scoprirà mai che poteva reggerlo. La sessione sembra riuscita, ma il corpo non ha ricevuto lo stimolo e la testa non ha imparato niente. Vale sia per il cliente che non sa di mostrare il disagio, sia per quello che lo mostra apposta per darti il ruolo di Salvatore ('+nlink('triangolo','Triangolo')+'): la risposta è la stessa.','');
+  h+=AR+N(G,'il punto','Il trainer che toglie il disagio diventa il segnale di sicurezza del cliente.','Finché c\'è lui a salvarlo, il cliente non scoprirà mai che poteva reggerlo. La sessione sembra riuscita, ma il corpo non ha ricevuto lo stimolo e il rapporto con il corpo è rimasto lo stesso. Vale sia per il cliente che non sa di mostrare il disagio, sia per quello che lo mostra apposta per darti il ruolo di Salvatore ('+nlink('triangolo','Triangolo')+'): la risposta è la stessa.','');
   h+=`</div>`;
   h+=`</div></div>`;
   return h;
@@ -5475,7 +5488,7 @@ function renderTreMuri(){
 
 
   h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
-    +"Nella testa del cliente: "+nlink('triangolo','Il Triangolo')
+    +"Il cliente e il suo corpo: "+nlink('triangolo','Il Triangolo')
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
