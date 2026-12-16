@@ -5171,13 +5171,13 @@ function renderMemoria(){
   h+=`<div class="com-idea">${d.idea}</div>`;
 
   h+=sec('il meccanismo');
-  h+=`<div class="com-list"><p>Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.</p><p>Questa pagina approfondisce un aspetto della pagina ${NT}: ognuno dei sette livelli descritti lì contribuisce a formare questa associazione.</p></div>`;
+  h+=`<div class="com-list"><p>Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.</p><p>Questa pagina approfondisce un aspetto della pagina ${NT}: tutto quello che il cliente vive in sala contribuisce a formare questa associazione.</p></div>`;
 
   h+=sec('dove si forma');
   const dv=[
-    ['Livello 1 · il bisogno di valere','Ogni segnale di accettazione o di rifiuto, anche piccolo. Il comportamento non verbale del trainer arriva al cliente prima delle parole.'],
-    ['Livelli 3 e 7 · il giudice e il verdetto','Il ricordo di come è stato giudicato: «ho sbagliato e lui se n\'è accorto», oppure «ce l\'ho fatta».'],
-    ['Livello 4 · la lettura della richiesta','Gli esercizi che gli sono già riusciti. Su questi si basa la stima che farà la volta successiva.'],
+    ['Accettazione o rifiuto','Ogni segnale di accettazione o di rifiuto, anche piccolo. Il comportamento non verbale del trainer arriva al cliente prima delle parole.'],
+    ['Il giudizio ricevuto','Il ricordo di come è stato giudicato: «ho sbagliato e lui se n\'è accorto», oppure «ce l\'ho fatta».'],
+    ['Gli esercizi riusciti','Gli esercizi che gli sono già riusciti. Su questi si basa la stima che farà la volta successiva.'],
     ['La chiusura della sessione',`Di una sessione si ricordano soprattutto il momento più faticoso e la parte finale, mentre la durata conta poco (Kahneman). A parità di lavoro, una sessione che termina con un'intensità in calo viene ricordata come più piacevole (Zenko, 2016). Il ${nlink('warmup-cooldown','cooldown')} è quindi l'ultima parte che il cliente vive e ricorda.`]
   ];
   h+=`<div class="mem-sys">${dv.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
@@ -5310,32 +5310,48 @@ function comStrip(id){
 // Pagina d'ingresso della sezione
 function renderComIntro(){
   const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)';
+  const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
+  const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)', RD='rgba(225,150,125,0.9)';
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-lead">Il trainer non lavora sul corpo del cliente, ma sul rapporto che il cliente ha con il proprio corpo.</div>`;
   h+=`<div class="flx-p">Le risposte del corpo all'allenamento sono descritte nelle altre pagine del file e sono in gran parte prevedibili. È invece diverso da persona a persona il modo in cui il cliente vive queste risposte: un sedentario può interpretare il fiato corto come un segnale di pericolo, vergognarsi di sudare davanti agli altri o ricordare l'educazione fisica come un'esperienza umiliante. Da questo rapporto dipende se il cliente accetta lo stimolo, se cerca di evitarlo o se lascia al trainer il compito di gestirlo. Per questo, oltre al programma, il trainer deve capire come il cliente vive il proprio corpo.</div>`;
+
   h+=`<div class="com-sec">come il cliente può vivere il suo corpo</div>`;
-  h+=`<div class="rc-g"><div class="rc"><div class="rc-t">Sconosciuto</div><div class="rc-x">Il cliente non sa leggere i segnali del proprio corpo, quindi non sa distinguere la fatica dal pericolo.</div><div class="rc-p">Dagli dei riferimenti, non dei giudizi (${nlink('interocezione','Interocezione')}).</div><div class="rc-s">Mehling et al. 2012</div></div><div class="rc"><div class="rc-t">Legato a un fallimento</div><div class="rc-x">Nell'indagine di Ladwig il ricordo peggiore dell'educazione fisica più frequente è l'imbarazzo (34%), e questi ricordi sono legati all'atteggiamento da adulti verso il movimento.</div><div class="rc-p">Costruisci ricordi nuovi (${nlink('memoria','Memoria Emotiva')}).</div><div class="rc-s">Ladwig, Vazou ed Ekkekakis 2018</div></div><div class="rc"><div class="rc-t">Che manda allarmi</div><div class="rc-x">Il cliente si preoccupa di ogni sensazione di disagio e non vive il corpo come un posto sicuro.</div><div class="rc-p">Non togliere il disagio: fallo attraversare (vedi sotto).</div><div class="rc-s">Mehling et al. 2012</div></div><div class="rc"><div class="rc-t">Guardato dagli altri</div><div class="rc-x">È l'ansia sociale per il fisico: l'ansia di essere osservati e giudicati per il proprio aspetto. Chi ce l'ha evita gli ambienti che mettono il corpo in evidenza.</div><div class="rc-p">Limita l'esposizione e il confronto (${nlink('tre-muri','5 Muri')}).</div><div class="rc-s">Hart, Leary e Rejeski 1989</div></div><div class="rc"><div class="rc-t">Ridotto al suo aspetto</div><div class="rc-x">Il cliente giudica il corpo per come appare, non per quello che sa fare. Spostare l'attenzione su ciò che il corpo sa fare migliora il modo in cui lo si vive.</div><div class="rc-p">Restituisci quello che il corpo ha fatto, non come appare.</div><div class="rc-s">Alleva et al. 2015</div></div><div class="rc"><div class="rc-t">Che fa male</div><div class="rc-x">Chi ha dolore evita il movimento per paura di farsi male, e l'evitamento mantiene sia la paura sia il dolore.</div><div class="rc-p">Esponi in modo graduale, non proteggere dal movimento.</div><div class="rc-s">Vlaeyen e Linton 2000</div></div></div>`;
+  const rc=[
+    ['Sconosciuto','Il cliente non sa leggere i segnali del proprio corpo, quindi non sa distinguere la fatica dal pericolo.',`Dagli dei riferimenti, non dei giudizi (${nlink('interocezione','Interocezione')}).`,'Mehling et al. 2012'],
+    ['Legato a un fallimento',"Nell'indagine di Ladwig il ricordo peggiore dell'educazione fisica più frequente è l'imbarazzo (34%), e questi ricordi sono legati all'atteggiamento da adulti verso il movimento.",`Costruisci ricordi nuovi (${nlink('memoria','Memoria Emotiva')}).`,'Ladwig, Vazou ed Ekkekakis 2018'],
+    ['Che manda allarmi','Il cliente si preoccupa di ogni sensazione di disagio e non vive il corpo come un posto sicuro.','Non togliere il disagio: fallo attraversare (vedi sotto).','Mehling et al. 2012'],
+    ['Guardato dagli altri',"È l'ansia sociale per il fisico: l'ansia di essere osservati e giudicati per il proprio aspetto. Chi ce l'ha evita gli ambienti che mettono il corpo in evidenza.",`Limita l'esposizione e il confronto (${nlink('tre-muri','5 Muri')}).`,'Hart, Leary e Rejeski 1989'],
+    ['Ridotto al suo aspetto',"Il cliente giudica il corpo per come appare, non per quello che sa fare. Spostare l'attenzione su ciò che il corpo sa fare migliora il modo in cui lo si vive.",'Restituisci quello che il corpo ha fatto, non come appare.','Alleva et al. 2015'],
+    ['Che fa male',"Chi ha dolore evita il movimento per paura di farsi male, e l'evitamento mantiene sia la paura sia il dolore.",'Esponi in modo graduale, non proteggere dal movimento.','Vlaeyen e Linton 2000']
+  ];
+  h+=`<div class="rc-g">${rc.map(([t,x,p,s])=>`<div class="rc"><div class="rc-t">${t}</div><div class="rc-x">${x}</div><div class="rc-p">${p}</div><div class="rc-s">${s}</div></div>`).join('')}</div>`;
+
+  h+=`<div class="com-sec">il giudice</div>`;
+  h+=`<div class="flx-p">In tutti questi casi il cliente ha bisogno di qualcuno che gli dica se sta andando bene. Rogers chiama questa fonte di giudizio <i>locus di valutazione</i>: è interno quando la persona si valuta da sola, esterno quando dipende dal giudizio degli altri. All'inizio il sedentario tende a metterlo fuori di sé, cioè nel trainer. Alcuni lo accettano, altri lo cercano, altri ancora lo pretendono e non riescono a valutarsi da soli. Anche il trainer, però, ha un giudice, ed è la parte che si vede meno.</div>`;
+  h+=`<div class="flx"><div class="flx-2">`
+    +N(C,'cliente','Il suo giudice è nel trainer.','Dopo ogni esercizio guarda il trainer e chiede, a parole o con lo sguardo, «va bene così?». Senza quella risposta non sa come è andata.','')
+    +N(T,'trainer','Il suo giudice è nel cliente.','Se si valuta su quanto bene il cliente esegue, è la riuscita del cliente a dirgli se ha lavorato bene.','')
+    +`</div><div class="flx-k">Ognuno fa da giudice esterno all'altro. Il sistema è stabile perché i due si confermano a vicenda, e nessuno dei due deve valutarsi da solo (Rogers 1951).</div></div>`;
+
   h+=`<div class="com-sec">quando il trainer lavora sul corpo invece che sul rapporto</div>`;
-  h+=`<div class="flx-p">Quando il trainer decide, corregge e protegge ogni ripetizione, gestisce il corpo del cliente al suo posto. L'esercizio riesce, ma il cliente non ha avuto l'occasione di cambiare il modo in cui vive il proprio corpo, e alla fine della sessione il rapporto è lo stesso di quando è entrato.</div>`;
-  const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
-  const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)';
+  h+=`<div class="flx-p">Il trainer che si giudica sull'esecuzione finisce per gestire il corpo del cliente al suo posto: decide, corregge e protegge ogni ripetizione. L'esercizio riesce, ma il cliente non ha avuto l'occasione di cambiare il modo in cui vive il proprio corpo, e alla fine della sessione il rapporto è lo stesso di quando è entrato. Lo schema mostra come si arriva fin qui.</div>`;
   h+=`<div class="flx">`;
-  h+=N(T,'1 · trainer','Si giudica sulla riuscita dell\'esercizio.','Il suo valore professionale dipende da quanto bene il cliente esegue.','Deci et al. 1982');
+  h+=N(T,'1 · trainer',"Si giudica sulla riuscita dell'esercizio.",'Il suo valore professionale dipende da quanto bene il cliente esegue.','Deci et al. 1982');
   h+=AR+N(T,'2 · trainer','Per essere sicuro che riesca, controlla tutto.','Pensa, decide e giudica al posto del cliente: anticipa gli errori, corregge ogni ripetizione, toglie ogni disagio, che sia tanto o poco.','Bartholomew et al. 2010 — controllo personale eccessivo');
   h+=AR+N(T,'3 · trainer','Ogni esercizio riuscito è una conferma, e ne ha bisogno di continuo.','Crocker lo descrive così: quando il valore di una persona dipende dalla sua competenza, ha bisogno di continue prove di essere competente.','Crocker e Wolfe 2001');
-  h+=AR+N(C,'4 · cliente','Esegue senza capire e affida il giudizio al trainer.',`<ul><li>Riceve la soluzione, non gli strumenti per trovarla.</li><li>Corretto a ogni ripetizione, non impara a sentire il gesto: senza il trainer rende peggio.</li><li>Capisce che il trainer non lo crede capace. Senza fiducia, una richiesta fuori dalla zona di comfort diventa una minaccia, e non la prova.</li></ul>`,'Nadler 1997 — aiuto orientato alla dipendenza · Salmoni, Schmidt e Walter 1984 — effetto guida · Blascovich e Tomaka 1996');
+  h+=AR+N(C,'4 · cliente','Esegue senza capire e affida il giudizio al trainer.',`<ul><li>Riceve la soluzione, non gli strumenti per trovarla.</li><li>Corretto a ogni ripetizione, non impara a sentire il gesto (${nlink('memoria','Memoria Emotiva')}).</li><li>Capisce che il trainer non lo crede capace. Senza fiducia, una richiesta fuori dalla zona di comfort diventa una minaccia, e non la prova.</li></ul>`,'Nadler 1997 — aiuto orientato alla dipendenza · Blascovich e Tomaka 1996');
   h+=AR+N(G,'5 · '+nlink('triangolo','triangolo'),'Il trainer prende il ruolo del Salvatore, il cliente quello della Vittima.','Nessuno dei due lo sceglie. Il ruolo si alimenta da solo: più il trainer toglie ostacoli, più il cliente ha bisogno che qualcuno glieli tolga, e più il trainer si sente necessario.','Karpman 1968');
   h+=AR+`<div class="flx-2">`
     +N(V,'6 · quello che si vede','Il servizio è erogato, il cliente è contento, il trainer si sente bravo.','Chi riceve direttive controllanti giudica più competente chi le dà, anche quando ottiene risultati peggiori.','Boggiano et al. 1993')
-    +N(C,'6 · quello che non si vede','Il cliente non ha un giudice interno, non conosce l\'esercizio e ha paura del carico.','Ha avuto solo successi facili, e chi ha solo successi facili si scoraggia al primo insuccesso.','Bandura 1994')
+    +N(C,'6 · quello che non si vede',"Il cliente non ha un giudice interno, non conosce l'esercizio e ha paura del carico.",'Ha avuto solo successi facili, e chi ha solo successi facili si scoraggia al primo insuccesso.','Bandura 1994')
     +`</div>`;
-  h+=`<div class="flx-k">Il trainer guarda solo il riquadro di sinistra, perché la prestazione dentro l\'ora si vede e l\'apprendimento no (Soderstrom e Bjork 2015).</div>`;
-  h+=AR+N(T,'7 · '+plink('open-floor','Open')+' e '+plink('self','Self'),'Il cliente sceglie, e il trainer perde la fonte delle sue conferme.','Non può dirigere, non può correggere tutto, e l\'esercizio può riuscire male per una scelta del cliente. Alla fine dell\'ora si sente inutile.','');
-  h+=AR+N(G,'8 · lettura','Il disagio del trainer è il sintomo del punto 1, non un difetto del protocollo.','In Open e Self il trainer si giudica su un\'altra cosa: quanto il cliente è in grado di giudicarsi da solo. Lo vedi quando sceglie senza guardarti, sa dire perché ha scelto e descrive cosa ha sentito.','');
+  h+=`<div class="flx-k">Il trainer guarda solo il riquadro di sinistra, perché la prestazione dentro l'ora si vede e l'apprendimento no (Soderstrom e Bjork 2015).</div>`;
+  h+=AR+N(T,'7 · '+plink('open-floor','Open')+' e '+plink('self','Self'),'Il cliente si riprende il giudice, e il trainer perde il suo.',"Il cliente sceglie e si valuta da solo, quindi il trainer non riceve più la conferma di ogni esercizio riuscito sotto la sua guida. Alla fine dell'ora si sente inutile: non perché il protocollo non funzioni, ma perché il suo giudice era nel cliente.",'');
   h+=`</div>`;
+
   h+=`<div class="com-sec">il momento del disagio</div>`;
   h+=`<div class="flx-p">I ${nlink('tre-muri','5 Muri')} (sudore, fiato corto, battito accelerato, bruciore muscolare e DOMS) sono sensazioni che il sedentario ha sempre associato al pericolo, quindi il suo disagio è una reazione comprensibile e non un errore. Questo disagio è però anche lo stimolo: senza una situazione scomoda il corpo non ha motivo di adattarsi. È in questi momenti che il rapporto del cliente con il proprio corpo può confermarsi o cambiare.</div>`;
-  const RD='rgba(225,150,125,0.9)';
   h+=`<div class="flx">`;
   h+=N(V,'il muro','Il cliente incontra una di queste sensazioni, e il suo cervello si aspetta un pericolo.','','');
   h+=AR+`<div class="flx-2">`
@@ -5348,8 +5364,16 @@ function renderComIntro(){
       +N(G,'','Il cervello registra: era fatica, non pericolo. La volta dopo la reazione è più debole.','','')+AR
       +`<div class="flx-end" style="--c:${G}">il muro si abbassa</div></div>`
     +`</div>`;
-  h+=AR+N(G,'perché','Si impara che una sensazione non è pericolosa solo vivendola fino in fondo e scoprendo che non succede niente.','Nella terapia dell\'esposizione questo meccanismo è studiato a fondo: l\'apprendimento avviene quando l\'aspettativa di pericolo viene smentita, e tutto ciò che interrompe l\'esposizione prima del tempo lo impedisce. Si chiamano comportamenti e segnali di sicurezza, e anche una persona può esserlo.','Craske et al. 2014 — apprendimento inibitorio');
-  h+=AR+N(G,'il punto','Il trainer che toglie il disagio diventa il segnale di sicurezza del cliente.','Finché il trainer interviene, il cliente non ha modo di scoprire che avrebbe potuto reggere quella sensazione. La sessione sembra riuscita, ma il corpo non ha ricevuto lo stimolo e il rapporto del cliente con il proprio corpo non è cambiato. Vale sia per il cliente che non sa di mostrare il disagio, sia per quello che lo mostra apposta per darti il ruolo di Salvatore ('+nlink('triangolo','Triangolo')+'): la risposta è la stessa.','');
+  h+=AR+N(G,'perché','Si impara che una sensazione non è pericolosa solo vivendola fino in fondo e scoprendo che non succede niente.',"Nella terapia dell'esposizione questo meccanismo è studiato a fondo: l'apprendimento avviene quando l'aspettativa di pericolo viene smentita, e tutto ciò che interrompe l'esposizione prima del tempo lo impedisce. Si chiamano comportamenti e segnali di sicurezza, e anche una persona può esserlo.",'Craske et al. 2014 — apprendimento inibitorio');
+  h+=AR+N(G,'il punto','Il trainer che toglie il disagio diventa il segnale di sicurezza del cliente.',`Finché il trainer interviene, il cliente non ha modo di scoprire che avrebbe potuto reggere quella sensazione. La sessione sembra riuscita, ma il corpo non ha ricevuto lo stimolo e il rapporto del cliente con il proprio corpo non è cambiato. Vale anche per il cliente che mostra il disagio apposta per darti il ruolo di Salvatore (${nlink('triangolo','Triangolo')}).`,'');
+  h+=`</div>`;
+
+  h+=`<div class="com-sec">il giudice del trainer</div>`;
+  h+=`<div class="flx-p">Lasciare il disagio al cliente significa restituirgli il giudice. Il trainer però può farlo solo se prima ne ha uno suo, che non dipende dalla riuscita del cliente. Questo cambia tre cose nel suo lavoro.</div>`;
+  h+=`<div class="flx">`;
+  h+=N(G,'1','«Va bene così» è una decisione tecnica.',"Prima della sessione decidi quanto errore è accettabile, e sotto quella soglia non intervieni: in apprendimento motorio si chiama feedback a banda. Se l'esercizio riesce solo con te accanto a correggerlo, il successo è tuo, e il cliente non ne ricava fiducia nelle proprie capacità.",'Sherwood 1988 · Bandura 1977');
+  h+=AR+N(G,'2','Il giudizio cambia scala.','Le conferme non arrivano più a ogni ripetizione, ma nell\'arco di settimane. I segni da guardare sono altri: il cliente sceglie senza guardarti, sa dire cosa ha sentito, regge un disagio che prima evitava e continua a venire.','');
+  h+=AR+N(G,'3','In mezzo c\'è un periodo senza conferme.',"Quando smetti di dirigere, le conferme immediate spariscono prima che arrivino quelle a lungo termine. Sentirti inutile in quel periodo non significa che stai lavorando male, ma che il tuo giudizio sta cambiando fonte. È anche il momento in cui è più facile tornare a dirigere tutto.",'');
   h+=`</div>`;
   h+=`</div></div>`;
   return h;
