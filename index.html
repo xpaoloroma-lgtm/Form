@@ -5302,24 +5302,7 @@ function comStrip(id){
 // Pagina d'ingresso della sezione
 function renderComIntro(){
   const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)';
-  const passi=[
-    ['Cosa dovrebbe sapere il trainer',100,T],
-    ['Cosa sa il trainer',80,T],
-    ['Cosa riesce a comunicare',65,T],
-    ['Cosa il cliente capisce e può usare',50,C],
-    ['Cosa mette in pratica',35,C],
-    ['Cosa capisce di quello che ha fatto',22,C],
-    ['Cosa ricorda nel tempo',12,C]
-  ];
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-sec">da quello che si vorrebbe a quello che resta</div>`;
-  h+=`<div class="flusso">`;
-  passi.forEach(([t,v,col])=>{
-    h+=`<div class="flusso-r"><span>${t}</span><div><i style="width:${v}%;background:${col.replace('0.95','0.35')};border-color:${col}"></i></div><b style="color:${col}">${v}</b></div>`;
-  });
-  h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
-  h+=`</div>`;
-  h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
   h+=`<div class="com-sec">quando il trainer si giudica sull'esecuzione</div>`;
   const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
   const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)';
