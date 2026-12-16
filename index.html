@@ -713,6 +713,8 @@ body::before{
 .sbx-map-ytitle,.sbx-map-xtitle{font-family:'Exo 2',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.55);}
 .sbx-map-ytitle{position:absolute;top:0;left:150px;}
 .sbx-map-xtitle{text-align:right;margin-top:4px;}
+.sbx-map-hint{display:none;}
+@media(max-width:700px){.sbx-map-hint{display:block;}}
 .sbx-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(200,185,140,0.06);border:1px solid rgba(200,185,140,0.06);}
 .sbx-card{background:#0a0908;padding:18px 22px;cursor:pointer;border-left:2px solid var(--c);transition:background .15s;}
 .sbx-card:hover{background:#12100d;}
@@ -758,15 +760,19 @@ body::before{
 .sbx-mix-r>span:not(:first-child){height:6px;background:rgba(180,195,210,0.08);border-radius:2px;overflow:hidden;}
 .sbx-mix-r i{display:block;height:100%;opacity:.8;}
 @media(max-width:700px){
-  .sbx-map-wrap{padding-left:84px;}
-  .sbx-ey{width:78px;font-size:9px;}
-  .sbx-map-ytitle{left:84px;}
-  .sbx-mp{font-size:9px;padding:1px 4px;letter-spacing:.5px;}
-  .sbx-map-x div{font-size:8.5px;}
+  .sbx-map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;}
+  #detail-panel .sbx-map-inner{min-width:600px;max-width:none;}
+  .sbx-map-wrap{padding-left:120px;}
+  .sbx-ey{width:110px;font-size:11px;}
+  .sbx-map-ytitle{left:120px;font-size:11px;}
+  .sbx-map-xtitle{font-size:11px;}
+  .sbx-mp{font-size:11px;padding:2px 6px;letter-spacing:1px;}
+  .sbx-map-x{height:64px;}
+  .sbx-map-x div{font-size:11px;}
   .sbx-cards,.sbx-two{grid-template-columns:1fr;}
   .sbx-frow{grid-template-columns:1fr;}
   .sbx-pname{font-size:34px;}
-  .sbx-st span{min-width:110px;font-size:16px;}
+  .sbx-st span{min-width:78px;flex-shrink:0;font-size:16px;}
   .sbx-mix-h,.sbx-mix-r{grid-template-columns:90px 1fr 1fr 1fr;}
 }
 
@@ -824,6 +830,20 @@ body::before{
 .ril-c{text-align:center;font-size:17.5px;font-weight:400;line-height:1.7;color:rgba(242,236,220,0.98);max-width:640px;margin:20px auto 4px;}
 .ril-c u{text-decoration-color:rgba(200,175,90,0.85);text-underline-offset:5px;text-decoration-thickness:1px;}
 .nota{font-size:12.5px;font-weight:300;line-height:1.6;color:rgba(195,205,215,0.6);max-width:640px;margin:-10px auto 40px;padding-left:12px;border-left:1px solid rgba(200,210,220,0.18);}
+.mscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 6px;}
+.mscroll>svg{max-width:none !important;display:block;}
+.mscroll-h{font-family:'Exo 2',sans-serif;font-size:11px;letter-spacing:1.5px;color:rgba(200,210,220,0.45);text-align:right;margin:0 0 4px;}
+.mlab{display:none;}
+@media(max-width:700px){
+  .mlab{display:block;font-family:'Exo 2',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(200,185,140,0.7);margin:2px 0 2px;}
+  .mhide{display:none !important;}
+  #detail-content .rg-masthead{flex-wrap:wrap;gap:6px 12px;}
+  #detail-content .rg-masthead-title{letter-spacing:3px;font-size:11px;}
+  #detail-content .rg-masthead-count{font-size:11px;}
+  .ril-c{font-size:16px;}
+  .tappa{font-size:17px;}
+  .nota{margin-left:0;margin-right:0;}
+}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -4100,11 +4120,11 @@ function renderIpertrofia(){
       ].map(r=>`
       <div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;padding:12px 16px;background:rgba(0,0,0,0.12);border-left:3px solid ${r.color};border-radius:0 2px 2px 0;">
         <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:600;color:${r.color};">${r.param}</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(205,218,230,0.82);line-height:1.55;">${r.sandbox}</div>
-        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;color:rgba(218,228,238,0.96);line-height:1.55;">${r.iper}</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:300;color:rgba(205,218,230,0.82);line-height:1.55;"><span class="mlab">Sandbox</span>${r.sandbox}</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:13px;font-weight:400;color:rgba(218,228,238,0.96);line-height:1.55;"><span class="mlab">Ipertrofia</span>${r.iper}</div>
       </div>`).join('')}
     </div>
-    <div style="margin-top:8px;display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;padding:6px 16px;">
+    <div class="mhide" style="margin-top:8px;display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;padding:6px 16px;">
       <div></div>
       <div style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(200,215,228,0.68);text-transform:uppercase;">Sandbox</div>
       <div style="font-family:'Exo 2',sans-serif;font-size:13px;letter-spacing:2px;color:rgba(120,180,220,0.45);text-transform:uppercase;">Ipertrofia</div>
@@ -5883,7 +5903,7 @@ function renderSandbox(){
   <div style="margin-top:48px;">
     ${sec('la mappa dei protocolli')}
     <div class="sbx-txt" style="margin-bottom:18px;">Ogni protocollo occupa una zona della mappa, definita da quanto è difficile e da quanta autonomia chiede al cliente. Clicca un nome per aprirlo.</div>
-    ${mappa}
+    <div class="mscroll-h sbx-map-hint">scorri la mappa →</div><div class="sbx-map-scroll"><div class="sbx-map-inner">${mappa}</div></div>
   </div>
 
   <div style="margin-top:40px;">
@@ -6354,5 +6374,70 @@ makeChart('ocB', D.b);
     <div class="bib-heading">Bibliografia</div>
 <div class="bib-cat">BUFFER / ACIDO-BASE</div><div class="bib-row"><div class="bib-author">Jubrias et al. (2003)</div><div class="bib-note">pH &lt;6.88 inibisce la fosforilazione ossidativa — base del modello biesponen­ziale di recupero.<div class="bib-cells">&rarr; Buffer Capacity, PCr/ATP</div></div></div><div class="bib-row"><div class="bib-author">Sahlin K. (2014)</div><div class="bib-note">PCr resynthesis dipende dalla densit&agrave; mitocondriale — fondamento del rapporto &tau;/ossidazione.<div class="bib-cells">&rarr; Buffer Capacity, PCr/ATP</div></div></div><div class="bib-cat">SUBSTRATI / CROSSOVER</div><div class="bib-row"><div class="bib-author">San-Mill&agrave;n &amp; Brooks (2018)</div><div class="bib-note">Lactate threshold al 69&ndash;85% VO&#8322;max negli allenati vs 50&ndash;62% nei sedentari.<div class="bib-cells">&rarr; Crossover, Buffer</div></div></div><div class="bib-row"><div class="bib-author">Emhoff et al. (2013)</div><div class="bib-note">Metabolic clearance rate del lattato: +34&ndash;97% negli allenati a parit&agrave; di intensit&agrave;.<div class="bib-cells">&rarr; Lactate Shuttle</div></div></div><div class="bib-row"><div class="bib-author">Venables, Achten &amp; Jeukendrup (2005)</div><div class="bib-note">Peak fat oxidation: 0.30&ndash;0.36 g/min sedentario vs 0.46&ndash;1.0+ g/min allenato.<div class="bib-cells">&rarr; Substrati</div></div></div><div class="bib-row"><div class="bib-author">Maunder et al. (2018)</div><div class="bib-note">Shift del crossover rilevabile dopo 4&ndash;6 settimane di allenamento aerobico.<div class="bib-cells">&rarr; Crossover</div></div></div><div class="bib-cat">CAPILLARIZZAZIONE</div><div class="bib-row"><div class="bib-author">Hellsten Y. (2024)</div><div class="bib-note">Densit&agrave; capillare: ~300/mm&sup2; sedentario vs 450&ndash;600+/mm&sup2; allenato.<div class="bib-cells">&rarr; Capillarizzazione</div></div></div><div class="bib-row"><div class="bib-author">Granata et al. (2024)</div><div class="bib-note">Biogenesi mitocondriale e capillarizzazione: 5.973 soggetti, adattamenti rilevabili da 2&ndash;6 settimane.<div class="bib-cells">&rarr; Capillarizzazione, Base Aerobica</div></div></div><div class="bib-cat">STEADY STATE / CINETICA O&#8322;</div><div class="bib-row"><div class="bib-author">Phillips et al. (1995) &mdash; J Appl Physiol</div><div class="bib-note">&tau; di risposta aerobica: migliora da 38.1s a 28.3s in 30 giorni &mdash; prima del VO&#8322;max.<div class="bib-cells">&rarr; Steady State</div></div></div><div class="bib-row"><div class="bib-author">Koppo, Bouckaert &amp; Jones (2004)</div><div class="bib-note">Phase II &tau;: 17.8&plusmn;3.8s allenati vs ~40&ndash;60s molto decondizionati.<div class="bib-cells">&rarr; Steady State</div></div></div><div class="bib-row"><div class="bib-author">Messonnier et al. (2013) &mdash; J Appl Physiol</div><div class="bib-note">Metabolic clearance del lattato +46% a LT-10% rispetto a LT nei ciclisti allenati.<div class="bib-cells">&rarr; Steady State, Lactate Shuttle</div></div></div><div class="bib-cat">GOVERNOR / INTEROCEZIONE</div><div class="bib-row"><div class="bib-author">Tucker R. (2009)</div><div class="bib-note">Modello anticipatorio del Central Governor: RPE come mediatore feed-forward basato sull'esperienza.<div class="bib-cells">&rarr; Governor, Interocezione, Crossover</div></div></div><div class="bib-row"><div class="bib-author">Noakes T.D. et al. (2004&ndash;2005) &mdash; Br J Sports Med</div><div class="bib-note">Central Governor Model: il cervello limita il reclutamento per prevenire catastrofi omeostatiche.<div class="bib-cells">&rarr; Governor</div></div></div><div class="bib-row"><div class="bib-author">Hodges &amp; Gandevia (2001)</div><div class="bib-note">Diaframma: competizione tra stabilizzazione IAP e ventilazione sotto carico.<div class="bib-cells">&rarr; Respirazione, Buffer</div></div></div><div class="bib-row"><div class="bib-author">Butterworth et al. (2025)</div><div class="bib-note">Bassa accuratezza interocettiva &rarr; peggiore calibrazione sforzo nell'esercizio auto-regolato.<div class="bib-cells">&rarr; Interocezione</div></div></div><div class="bib-cat">GUADAGNI NEURALI / IPERTROFIA</div><div class="bib-row"><div class="bib-author">Del Vecchio et al. (2019) &mdash; J Physiol</div><div class="bib-note">4 settimane isometrico: &uarr; frequenza scarica MU, &darr; soglia di reclutamento.<div class="bib-cells">&rarr; Guadagni Neurali</div></div></div><div class="bib-row"><div class="bib-author">Seynnes et al. (2007)</div><div class="bib-note">+38.9% MVC e +34.8% EMG in 35 giorni; ipertrofia CSA solo +3.5&ndash;5.2%.<div class="bib-cells">&rarr; Guadagni Neurali, Ipertrofia</div></div></div><div class="bib-row"><div class="bib-author">Damas et al. (2018) &mdash; Eur J Appl Physiol</div><div class="bib-note">Modello trifasico: edema (&le;4 sess.) &rarr; ipertrofia modesta (~10 sess.) &rarr; MPS costruttiva (&ge;18 sess.).<div class="bib-cells">&rarr; Ipertrofia</div></div></div><div class="bib-row"><div class="bib-author">Balshaw et al. (2019) &mdash; Scand J Med Sci Sports</div><div class="bib-note">Co-attivazione antagonista continua a diminuire per anni &mdash; coordinazione non si satura.<div class="bib-cells">&rarr; Guadagni Neurali</div></div></div><div class="bib-cat">CONNETTIVO / TIMING</div><div class="bib-row"><div class="bib-author">Kubo et al. (2010) &mdash; J Strength Cond Res</div><div class="bib-note">Rigidezza tendinea invariata fino al 3&deg; mese; forza +29.6% a 2 mesi. Finestra vulnerabilit&agrave; sett. 3&ndash;12.<div class="bib-cells">&rarr; Connettivo, Timing</div></div></div><div class="bib-row"><div class="bib-author">Kubo et al. (2012)</div><div class="bib-note">Tendine d'Achille: +50.3% rigidezza a 12 sett., ritorno al basale in 1 mese di stop.<div class="bib-cells">&rarr; Connettivo, Detraining</div></div></div><div class="bib-row"><div class="bib-author">Bohm, Mersmann &amp; Arampatzis (2015) &mdash; Sports Med Open</div><div class="bib-note">Meta-analisi 27 studi: &gt;12 settimane necessarie per adattamento tendineo solido.<div class="bib-cells">&rarr; Connettivo</div></div></div><div class="bib-row"><div class="bib-author">Mersmann et al. (2016, 2017)</div><div class="bib-note">Asimmetria forza/rigidezza tendinea &rarr; strain tendineo pericoloso sett. 3&ndash;12.<div class="bib-cells">&rarr; Connettivo, Timing</div></div></div><div class="bib-row"><div class="bib-author">Heinemeier et al. (2013)</div><div class="bib-note">Emivita del collagene tendineo: 68&ndash;100+ anni &mdash; tra i tessuti pi&ugrave; lenti a rinnovarsi.<div class="bib-cells">&rarr; Connettivo</div></div></div><div class="bib-cat">RECUPERO / EPOC / SONNO</div><div class="bib-row"><div class="bib-author">LaForgia et al. (2006)</div><div class="bib-note">EPOC = 6&ndash;15% del costo energetico netto; non un meccanismo brucia-grassi.<div class="bib-cells">&rarr; Recupero-EPOC</div></div></div><div class="bib-row"><div class="bib-author">Nedeltcheva et al. (2010)</div><div class="bib-note">5.5h vs 8.5h sonno a parit&agrave; di restrizione calorica: -55% grasso perso in 14 giorni.<div class="bib-cells">&rarr; Recupero-EPOC</div></div></div><div class="bib-row"><div class="bib-author">Lamon et al. (2021)</div><div class="bib-note">Una notte di privazione del sonno: -18% sintesi proteica; cortisolo +21%, testosterone -24%.<div class="bib-cells">&rarr; Recupero-EPOC, SNA</div></div></div><div class="bib-row"><div class="bib-author">Leproult &amp; Van Cauter (2011)</div><div class="bib-note">7 giorni a 5h sonno: -10&ndash;15% testosterone &mdash; equivalente a 10&ndash;15 anni di invecchiamento.<div class="bib-cells">&rarr; Recupero-EPOC</div></div></div><div class="bib-row"><div class="bib-author">Covassin et al. (2022)</div><div class="bib-note">21 giorni a 4h sonno: +11% grasso viscerale, non reversibile con sonno di recupero.<div class="bib-cells">&rarr; Recupero-EPOC</div></div></div><div class="bib-cat">SNA / CORTISOLO</div><div class="bib-row"><div class="bib-author">Reimers et al. (2018) &mdash; meta-analisi, 191 studi</div><div class="bib-note">FC riposo: cala ~1 bpm/settimana con allenamento aerobico.<div class="bib-cells">&rarr; SNA</div></div></div><div class="bib-row"><div class="bib-author">Convertino V.A. (2007)</div><div class="bib-note">Espansione volume plasmatico: 9&ndash;25% in 2&ndash;4 settimane.<div class="bib-cells">&rarr; SNA, Base Aerobica</div></div></div><div class="bib-row"><div class="bib-author">Buchheit M. (2014)</div><div class="bib-note">HRV (RMSSD): miglioramenti significativi dopo 4&ndash;8 sett. di allenamento aerobico.<div class="bib-cells">&rarr; SNA</div></div></div><div class="bib-cat">MOTIVAZIONE / PSICOLOGIA</div><div class="bib-row"><div class="bib-author">Ekkekakis P. (2003) &mdash; Dual-Mode Theory</div><div class="bib-note">Sotto VT1: affetto positivo omogeneo. Tra VT1&ndash;VT2: variabile. Sopra VT2: universalmente negativo.<div class="bib-cells">&rarr; Motivazione, Sandbox</div></div></div><div class="bib-row"><div class="bib-author">Williams et al. (2008)</div><div class="bib-note">+1 punto Feeling Scale durante esercizio &rarr; +38 min/settimana a 6 mesi.<div class="bib-cells">&rarr; Motivazione</div></div></div><div class="bib-row"><div class="bib-author">Teixeira et al. (2012)</div><div class="bib-note">SDT: motivazione identificata predice adozione; intrinseca predice aderenza a lungo termine.<div class="bib-cells">&rarr; Motivazione</div></div></div><div class="bib-row"><div class="bib-author">Sperandei et al. (2016) &mdash; N=5.240</div><div class="bib-note">63% dei nuovi iscritti palestra abbandona prima del 3&deg; mese; &lt;4% resta per 12 mesi.<div class="bib-cells">&rarr; Motivazione</div></div></div><div class="bib-row"><div class="bib-author">Lally et al. (2010)</div><div class="bib-note">Formazione dell'abitudine: media 66 giorni (range 18&ndash;254). Esercizio: ~1.5&times; pi&ugrave; del cibo.<div class="bib-cells">&rarr; Motivazione</div></div></div><div class="bib-row"><div class="bib-author">Smits et al. (2008)</div><div class="bib-note">Esercizio aerobico come esposizione interocettiva: riduce la sensibilit&agrave; all'ansia.<div class="bib-cells">&rarr; Motivazione, Interocezione, I 5 Muri</div></div></div><div class="bib-row"><div class="bib-author">Sullivan et al. (2002) &mdash; Pain Catastrophizing Scale</div><div class="bib-note">Helplessness predice deficit di forza indipendentemente da dolore e umore.<div class="bib-cells">&rarr; Catastrofismo</div></div></div><div class="bib-row"><div class="bib-author">Marcora, Staiano &amp; Manning (2009)</div><div class="bib-note">Fatica cognitiva senza sforzo fisico deteriora la performance di esercizio successiva.<div class="bib-cells">&rarr; Governor, Interocezione</div></div></div><div class="bib-cat">BASE AEROBICA / DETRAINING</div><div class="bib-row"><div class="bib-author">Bouchard et al. (1999) &mdash; HERITAGE Family Study</div><div class="bib-note">VO&#8322;max: +15&ndash;20% con 8&ndash;20 sett. di allenamento; genetica spiega 47&ndash;51% del basale.<div class="bib-cells">&rarr; Base Aerobica</div></div></div><div class="bib-row"><div class="bib-author">Hickson R.C. (1981&ndash;1985)</div><div class="bib-note">Frequenza e volume comprimibili fino a -67%; l'intensit&agrave; &egrave; la sola variabile irriducibile.<div class="bib-cells">&rarr; Base Aerobica, Timing</div></div></div><div class="bib-row"><div class="bib-author">Bickel et al. (2011)</div><div class="bib-note">1 serie/sett. preserva la forza per 32 sett.; 2 sessioni/sett. preservano VO&#8322;max per 15+ sett.<div class="bib-cells">&rarr; Detraining, Timing</div></div></div><div class="bib-row"><div class="bib-author">Mujika &amp; Padilla (2001)</div><div class="bib-note">Detraining forza: -7&ndash;12% in 8&ndash;12 sett.; VO&#8322;max: -7% in 12 giorni negli allenati.<div class="bib-cells">&rarr; Detraining</div></div></div><div class="bib-row"><div class="bib-author">Cumming S.A. (2024)</div><div class="bib-note">Mionuclei permanenti &mdash; floor strutturale che non regredisce con l'inattivit&agrave;.<div class="bib-cells">&rarr; Timing, Detraining</div></div></div>  </div>
 </div>
+<script>
+/* Lettura su mobile: grafici scorrevoli con testo leggibile, testi troppo piccoli portati a una misura minima. */
+(function(){
+  const mq=window.matchMedia('(max-width:700px)');
+  const MINFS=9.5;
+  function tune(){
+    if(!mq.matches) return;
+    const root=document.getElementById('detail-content'); if(!root) return;
+    root.querySelectorAll('svg').forEach(svg=>{
+      if(svg.dataset.mt) return; svg.dataset.mt='1';
+      if(svg.closest('.mscroll')) return;
+      const vb=svg.viewBox&&svg.viewBox.baseVal?svg.viewBox.baseVal.width:0;
+      if(vb<420) return;
+      let minfs=99;
+      svg.querySelectorAll('text').forEach(t=>{const f=parseFloat(getComputedStyle(t).fontSize);if(f&&f<minfs)minfs=f;});
+      if(minfs===99) return;
+      const host=svg.parentElement; const avail=host.getBoundingClientRect().width||340;
+      const need=Math.min(vb, Math.ceil(vb*MINFS/minfs));
+      if(need<=avail+8) return;
+      const wrap=document.createElement('div'); wrap.className='mscroll';
+      const hint=document.createElement('div'); hint.className='mscroll-h'; hint.textContent='scorri il grafico →';
+      host.insertBefore(hint,svg); host.insertBefore(wrap,svg); wrap.appendChild(svg);
+      svg.style.width=need+'px'; svg.style.minWidth=need+'px'; svg.style.height='auto';
+      svg.removeAttribute('height');
+    });
+    root.querySelectorAll('*').forEach(e=>{
+      if(e.closest('svg')||e.dataset.mf) return;
+      if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) return;
+      const fs=parseFloat(getComputedStyle(e).fontSize);
+      if(fs&&fs<11){e.style.fontSize='11px';e.dataset.mf='1';}
+    });
+    root.querySelectorAll('*').forEach(e=>{
+      if(e.closest('svg')||e.dataset.mh||e.id==='dp-name'||e.classList.contains('dp-name')) return;
+      if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) return;
+      const cs=getComputedStyle(e); const fs=parseFloat(cs.fontSize);
+      if(fs>=30){e.style.fontSize=(fs>=40?28:24)+'px'; if(parseFloat(cs.letterSpacing)>2) e.style.letterSpacing='2px'; e.style.lineHeight='1.15'; e.dataset.mh='1';}
+    });
+    const seen=new Set();
+    root.querySelectorAll('[style*="grid-template-columns"]').forEach(row=>{
+      const par=row.parentElement; if(!par||seen.has(par)) return; seen.add(par);
+      const tpl=row.getAttribute('style').match(/grid-template-columns:\s*([^;]+)/); if(!tpl) return;
+      const t=tpl[1].trim(); if(t.split(/\s+/).length<3) return;
+      const rows=[...par.children].filter(c=>(c.getAttribute('style')||'').replace(/\s/g,'').includes('grid-template-columns:'+t.replace(/\s/g,'')));
+      if(rows.length<2||rows[0]!==par.firstElementChild) return;
+      const head=rows[0]; const hc=[...head.children];
+      if(!hc.length||!hc.every(c=>getComputedStyle(c).textTransform==='uppercase')) return;
+      const labs=hc.map(c=>c.innerText.trim());
+      head.classList.add('mhide');
+      rows.slice(1).forEach(r=>{[...r.children].forEach((c,i)=>{if(i===0||!labs[i]||c.querySelector(':scope > .mlab'))return;const l=document.createElement('span');l.className='mlab';l.textContent=labs[i];c.insertBefore(l,c.firstChild);});});
+    });
+    const rr=root.getBoundingClientRect().right;
+    root.querySelectorAll('*').forEach(e=>{
+      if(e.closest('svg')||e.closest('.mscroll')) return;
+      const fs=parseFloat(getComputedStyle(e).fontSize); if(!fs||fs<20) return;
+      const r=e.getBoundingClientRect(); const over=Math.max(r.right,r.left+e.scrollWidth)-rr;
+      if(over>1){const w=r.width+0.0001; const nf=Math.max(18,Math.floor(fs*(w-over)/w)); e.style.fontSize=nf+'px'; e.style.letterSpacing='1px';}
+    });
+  }
+  let t=null;
+  const obs=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(tune,60);});
+  function start(){const r=document.getElementById('detail-content');if(r){obs.observe(r,{childList:true,subtree:true});tune();}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  mq.addEventListener&&mq.addEventListener('change',tune);
+})();
+</script>
 </body>
 </html>
