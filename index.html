@@ -807,6 +807,20 @@ body::before{
 .tappa{text-align:center;font-size:19px;font-weight:400;line-height:1.55;color:rgba(242,236,220,0.98);margin:26px auto 44px;padding:18px 10px;border-top:1px solid rgba(200,175,90,0.35);border-bottom:1px solid rgba(200,175,90,0.35);max-width:640px;}
 .rilievo{font-size:16px;font-weight:300;line-height:1.75;color:rgba(232,234,236,0.94);border-left:2px solid rgba(200,175,90,0.85);background:rgba(200,175,90,0.04);padding:18px 24px;margin:10px 0 28px;}
 .ril-t{display:block;font-size:18px;font-weight:400;color:rgba(222,196,120,0.98);margin-bottom:8px;}
+.g2{margin:4px 0 18px;}
+.g2-top{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;align-items:center;}
+.g2-j{border:1px solid var(--c);border-radius:2px;padding:10px 12px;text-align:center;font-size:12.5px;color:rgba(200,210,220,0.7);background:rgba(0,0,0,0.18);}
+.g2-j b{display:block;font-size:14px;font-weight:500;color:var(--c) !important;margin-bottom:2px;}
+.g2-p{text-align:center;font-size:12px;line-height:1.3;color:rgba(222,196,120,0.95);}
+.g2-p span,.g2-p em{display:block;}.g2-p i{display:block;font-style:normal;font-size:18px;color:rgba(222,196,120,0.9);}.g2-p em{font-style:italic;color:rgba(235,230,215,0.9);}
+.g2-dn{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;text-align:center;color:rgba(200,210,220,0.4);margin:4px 0;}
+.g2-dn i:nth-child(2){grid-column:3;}.g2-dn i{font-style:normal;}
+.g2-c,.g2-f{text-align:center;padding:10px 14px;border-radius:2px;font-size:14px;color:rgba(230,234,238,0.95);}
+.g2-c{border:1px dashed rgba(200,210,220,0.3);}
+.g2-f{border:1px solid rgba(200,175,90,0.6);background:rgba(200,175,90,0.06);color:rgba(242,236,220,0.98);}
+.g2-c small,.g2-f small{display:block;font-size:12px;color:rgba(200,210,220,0.6);margin-top:3px;}
+.g2-ar{text-align:center;color:rgba(200,210,220,0.4);margin:4px 0;}
+@media (max-width:640px){.g2-top{grid-template-columns:1fr;margin-bottom:10px;}.g2-dn{display:none;}.g2-p i{transform:rotate(90deg);}}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -5324,7 +5338,7 @@ function renderComIntro(){
   h+=`<div class="com-sec">il giudice del cliente</div>`;
   h+=`<div class="flx-p">Il cliente un giudice ce l'ha già: è il modo in cui valuta da solo come sta andando. Rogers lo chiama <i>locus di valutazione</i>, cioè il punto da cui una persona trae il giudizio su se stessa. È interno quando la persona si basa su quello che sente e osserva, esterno quando si basa su quello che le dicono gli altri. Anche il giudice interno può funzionare male: può essere troppo severo, e allora il cliente si critica a ogni errore, oppure poco affidabile, perché il cliente non sa leggere il proprio corpo e quindi non si fida di quello che sente.</div>`;
   h+=`<div class="flx-p">Quando viene ad allenarsi, il cliente cede a te una parte del suo giudizio. È normale ed è anche giusto: non conosce gli esercizi e ha bisogno di riferimenti. La cessione funziona quando il cliente usa il tuo giudizio come un'informazione e lo confronta con quello che sente.</div>`;
-  h+=`<div class="rilievo"><span class="ril-t">È in questo confronto che si decide il percorso.</span>Per la prima volta il cliente ha accanto un giudice esterno qualificato, e da lui capisce se ha il permesso di sentirsi bravo: se quello che sente corrisponde a un lavoro fatto bene, e se un giorno potrà riconoscerlo da solo. Quello che impara qui determina tutto il percorso che farete insieme.</div>`;
+  h+=`<div class="rilievo"><span class="ril-t">È in questo confronto che si decide il percorso.</span><div class="g2"><div class="g2-top"><div class="g2-j" style="--c:rgba(150,180,210,0.95)"><b>il tuo giudice</b>esterno, qualificato</div><div class="g2-p"><span>dà il permesso</span><i>→</i><em>«puoi sentirti bravo»</em></div><div class="g2-j" style="--c:rgba(225,150,125,0.95)"><b>il suo giudice</b>interno, ancora incerto</div></div><div class="g2-dn"><i>↓</i><i>↓</i></div><div class="g2-c">quello che il cliente ha fatto e sentito<small>i due giudici guardano la stessa cosa e si confrontano</small></div><div class="g2-ar">↓</div><div class="g2-f">il suo giudice impara a dire «ho lavorato bene»<small>e un giorno lo dirà senza di te</small></div></div>Per la prima volta il cliente ha accanto un giudice esterno qualificato, e da lui capisce se ha il permesso di sentirsi bravo: se quello che sente corrisponde a un lavoro fatto bene, e se un giorno potrà riconoscerlo da solo. Quello che impara qui determina tutto il percorso che farete insieme.</div>`;
   h+=`<div class="flx-p">La cessione smette di funzionare ai due estremi.</div>`;
   h+=`<div class="flx"><div class="flx-2">`
     +N('rgba(225,150,125,0.9)','cede tutto','Senza il tuo parere non sa com\'è andata.','Ti guarda dopo ogni ripetizione, ti chiede di decidere anche il carico e il numero di ripetizioni, e se non ci sei si blocca. Non sbaglia mai da solo, quindi non impara mai a valutarsi.','')
