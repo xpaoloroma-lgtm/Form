@@ -844,6 +844,20 @@ body::before{
   .tappa{font-size:17px;}
   .nota{margin-left:0;margin-right:0;}
 }
+.pg-intro{text-align:center;font-size:17px;font-weight:300;font-style:italic;color:rgba(205,215,226,0.62);line-height:1.7;max-width:640px;margin:4px auto 44px;}
+.pg-block{padding-top:44px;margin:0 0 52px;border-top:1px solid rgba(180,195,210,0.07);}
+.pg-block.first{border-top:none;padding-top:6px;}
+.pg-head{text-align:center;margin-bottom:32px;}
+.pg-eye{display:block;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(205,190,170,0.5);margin-bottom:8px;}
+.pg-title{display:block;font-size:38px;font-weight:700;letter-spacing:4px;text-transform:uppercase;line-height:1.05;}
+.pg-subt{display:block;font-size:15px;font-weight:300;font-style:italic;color:rgba(200,210,222,0.5);margin-top:10px;}
+.pg-div{width:32px;height:1px;opacity:.35;margin:18px auto 0;}
+.pg-p{font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);margin:0 0 22px;}
+.pg-sub{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(200,215,228,0.68);margin:36px 0 16px;}
+.pg-sub span{display:inline-block;width:4px;height:4px;background:rgba(215,145,125,0.55);border-radius:1px;flex-shrink:0;}
+.flx-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.nota-end{margin-top:6px;}
+@media(max-width:700px){.pg-title{font-size:26px;letter-spacing:2px;}.flx-3{grid-template-columns:1fr;}.pg-block{padding-top:34px;margin-bottom:40px;}}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -5204,16 +5218,16 @@ const COM = {
 
 function renderMemoria(){
   const d=COM['memoria'];
-  const sec=t=>`<div class="com-sec">${t}</div>`;
   const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
   const NT=nlink('comunicazione','Servire e non servire');
+  const B='rgba(150,185,220,0.9)';
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-idea">${d.idea}</div>`;
+  h+=PG.intro(d.idea);
 
-  h+=sec('il meccanismo');
-  h+=`<div class="com-list"><p>Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.</p><p>Tutto quello che il cliente vive in sala contribuisce a formare questa associazione, compreso il modo in cui il trainer lo giudica e lo corregge (${NT}).</p></div>`;
-
-  h+=sec('dove si forma');
+  h+=PG.open(true)+PG.head('il meccanismo','Come si forma','ogni sessione lascia un\'associazione con l\'allenamento',B);
+  h+=PG.p(`Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.`);
+  h+=PG.p(`Tutto quello che il cliente vive in sala contribuisce a formare questa associazione, compreso il modo in cui il trainer lo giudica e lo corregge (${NT}).`);
+  h+=PG.sub('dove si forma');
   const dv=[
     ['Accettazione o rifiuto','Ogni segnale di accettazione o di rifiuto, anche piccolo. Il comportamento non verbale del trainer arriva al cliente prima delle parole.'],
     ['Il giudizio ricevuto','Il ricordo di come è stato giudicato: «ho sbagliato e lui se n\'è accorto», oppure «ce l\'ho fatta».'],
@@ -5221,22 +5235,23 @@ function renderMemoria(){
     ['La chiusura della sessione',`Di una sessione si ricordano soprattutto il momento più faticoso e la parte finale, mentre la durata conta poco (Kahneman). A parità di lavoro, una sessione che termina con un'intensità in calo viene ricordata come più piacevole (Zenko, 2016). Il ${nlink('warmup-cooldown','cooldown')} è quindi l'ultima parte che il cliente vive e ricorda.`]
   ];
   h+=`<div class="mem-sys">${dv.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
+  h+=`</div>`;
 
-  h+=sec('"gliel\'ho detto cento volte"');
+  h+=PG.open()+PG.head('in sala','Il giudice','cosa resta al cliente delle tue correzioni',B);
+  h+=PG.sub('"gliel\'ho detto cento volte"');
+  h+=`<div class="com-list">${p('Il cliente che non capisce.',`Capita di ripetere la stessa indicazione molte volte e di concludere che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','Interocezione')}) e una forte tendenza a risparmiare energia bastano a rendere l'esecuzione scadente. Il nostro obiettivo, però, non è la prestazione.`)}</div>`;
+  h+=`<div class="tappa">Il cliente non ricorda le indicazioni che gli hai dato.<br>Ricorda come si è sentito mentre gliele davi.</div>`;
+  h+=PG.sub('il giudice esterno');
   h+=`<div class="com-list">
-    ${p('Il cliente che non capisce.',`Capita di ripetere la stessa indicazione molte volte e di concludere che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','Interocezione')}) e una forte tendenza a risparmiare energia bastano a rendere l'esecuzione scadente. Il nostro obiettivo, però, non è la prestazione.`)}
-    ${p('Cosa ricorda.','Il cliente non ricorda le indicazioni che gli hai dato. Ricorda come si è sentito mentre gliele davi.')}
-  </div>`;
-  h+=sec('il giudice');
-  h+=`<div class="com-list">
-    ${p('Il giudice esterno.',`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda il trainer e aspetta il suo giudizio. La sua attenzione è rivolta lì, e per questo l'indicazione tecnica non viene recepita. Chi dà sempre il giudizio al posto del cliente è descritto nella pagina ${NT}.`)}
+    ${p('Dove guarda.',`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda il trainer e aspetta il suo giudizio. La sua attenzione è rivolta lì, e per questo l'indicazione tecnica non viene recepita. Chi dà sempre il giudizio al posto del cliente è descritto nella pagina ${NT}.`)}
     ${p('Cosa resta del giudizio.','Al cliente resta il pensiero «ho sbagliato e lui se n\'è accorto». Ogni correzione ripetuta gli conferma che il giudice sei tu, e con il tempo tende a mettersi in gioco sempre meno.')}
   </div>`;
-  h+=sec('costruire il giudice interno');
+  h+=PG.sub('costruire il giudice interno');
   h+=`<div class="com-list">
     ${p('Prima il cliente, poi il trainer.','Dopo il tentativo, la prima valutazione spetta al cliente: «com\'è andata? cosa hai sentito?». Il tuo parere viene dopo. C\'è una ragione precisa: chi stima da solo il proprio errore prima di ricevere un feedback impara di più, mentre chi riceve il feedback senza aver fatto questa stima tende a dipendere da chi glielo dà (Guadagnoli e Kohl, 2001).')}
     ${p('Nel Sandbox.',`${plink('open-floor','Open')} e ${plink('self','Self')} funzionano già in questo modo, perché è il cliente a decidere e a valutare. Lo stesso vale per l'indicazione «fanne 10» descritta in ${nlink('interocezione','Interocezione')}.`)}
   </div>`;
+  h+=`</div>`;
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
   h+=`</div></div>`;
@@ -5245,46 +5260,36 @@ function renderMemoria(){
 
 function renderCom(id){
   const d=COM[id];
-  const sec=t=>`<div class="com-sec">${t}</div>`;
+  const R='rgba(225,125,110,0.9)';
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-idea">${d.idea}</div>`;
-  h+=sec('cosa succede');
-  h+=`<div class="com-list">${d.succede.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  h+=PG.intro(d.idea);
+  const uscita=d.succede.filter(x=>x.startsWith('<b>Come uscirne.</b>'));
+  const resto=d.succede.filter(x=>!x.startsWith('<b>Come uscirne.</b>'));
+  h+=PG.open(true)+PG.head('la dinamica','Tre ruoli','vittima, salvatore, persecutore',R);
+  h+=`<div class="com-list">${resto.map(x=>`<p>${x}</p>`).join('')}</div>`;
   if(d.alert){
     const col='rgba(225,120,105,0.90)';
     const pt=(x,y,l,ty)=>`<circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${ty}" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="14" font-weight="600" fill="${col}">${l}</text>`;
-    h+=sec('schema');
-    h+=`<div style="margin-bottom:32px;"><svg viewBox="0 0 400 256" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">
+    h+=`<div style="margin:8px 0 8px;"><svg viewBox="0 0 400 256" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">
       <polygon points="200,40 70,200 330,200" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.2"/>
       ${pt(200,40,'Vittima',24)}${pt(70,200,'Salvatore',226)}${pt(330,200,'Persecutore',226)}
       <text x="200" y="244" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.6)">toglie lo stimolo · contesta la giustificazione</text>
-      <text x="200" y="150" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">uscita: non assumere il ruolo di giudice</text>
+      <text x="200" y="186" text-anchor="middle" font-family="Exo 2,sans-serif" font-size="11" fill="rgba(200,212,225,0.55)">uscita: non assumere il ruolo di giudice</text>
     </svg></div>`;
-    h+=sec('frasi di alert');
+  }
+  if(uscita.length){
+    h+=`<div class="tappa">Accetta la giustificazione, adatta la sessione e non togliere lo stimolo.<br>Non assumere il ruolo di giudice.</div>`;
+    h+=`<div class="nota">↳ Dopo l'esercizio, la prima valutazione spetta al cliente: chiedigli com'è andata (${nlink('memoria','Memoria Emotiva')}).</div>`;
+  }
+  h+=`</div>`;
+  if(d.alert){
+    h+=PG.open()+PG.head('in sala','Frasi di alert','quando il cliente ti offre un ruolo',R);
     h+=`<div class="com-alert">${d.alert.map(([t,fr])=>`<div><b>${t}</b>${fr.map(f=>`<span>"${f}"</span>`).join('')}</div>`).join('')}</div>`;
-    h+=`<div class="com-list"><p>${d.alertNota}</p></div>`;
+    h+=PG.p(d.alertNota);
+    h+=PG.sub('collegamenti');
+    h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
+    h+=`</div>`;
   }
-  if(d.fasi){
-    h+=sec('le fasi');
-    h+=`<div class="com-fasi">${d.fasi.map(([r,t],i)=>`<div><i>${i+1}</i><b>${r}</b><span>${t}</span></div>`).join('')}</div>`;
-  }
-  if(d.sala&&d.sala.length){
-    h+=sec('in sala');
-    h+=`<ul class="com-sala">${d.sala.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  }
-  if(d.dato){
-    h+=`<div class="com-dato"><span>il dato</span>${d.dato}</div>`;
-  }
-  if(d.si||d.no){
-    const f=arr=>(arr||[]).map(([t,src])=>`<span>${t}<em>${src}</em></span>`).join('');
-    h+=sec('frasi dal file');
-    h+=`<div class="com-frasi">
-      <div class="si"><b>sì</b>${f(d.si)}</div>
-      <div class="no"><b>no</b>${f(d.no)}</div>
-    </div>`;
-  }
-  h+=sec('collegamenti');
-  h+=`<div class="com-links">${d.link.filter(x=>nodeMap[x]).map(x=>nlink(x,nodeMap[x].name)).join('')}</div>`;
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
   h+=`</div></div>`;
   return h;
@@ -5348,43 +5353,63 @@ function comStrip(id){
 }
 
 // Pagina d'ingresso della sezione
+const PG={
+  head:(eye,title,sub,col)=>`<div class="pg-head"><span class="pg-eye">${eye}</span><span class="pg-title" style="color:${col}">${title}</span>${sub?`<span class="pg-subt">${sub}</span>`:''}<div class="pg-div" style="background:${col}"></div></div>`,
+  sub:t=>`<div class="pg-sub"><span></span>${t}</div>`,
+  p:t=>`<div class="pg-p">${t}</div>`,
+  intro:t=>`<div class="pg-intro">${t}</div>`,
+  open:first=>`<div class="pg-block${first?' first':''}">`
+};
 function renderComIntro(){
-  const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)';
+  const T='rgba(150,180,210,0.95)', C='rgba(225,150,125,0.95)', K='rgba(215,145,125,0.9)';
   const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
-  const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)', RD='rgba(225,150,125,0.9)';
+  const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', RD2='rgba(225,150,125,0.9)';
   let h=`<div class="substrati-section"><div class="com">`;
-  h+=`<div class="com-sec">il trainer ha bisogno di sentirsi bravo</div>`;
-  h+=`<div class="flx-p">Il risultato del tuo lavoro arriva tardi: il cliente dimagrisce in mesi, il mal di schiena migliora in settimane, l'autonomia si costruisce nel corso del percorso. Dentro l'ora, quindi, non hai niente che ti dica se stai lavorando bene. Per questo è normale cercare conferme immediate: correggere una postura, risolvere un piccolo problema, sentire il cliente dire che sta meglio. Tra una ricompensa piccola subito e una più grande in futuro, le persone tendono a scegliere la prima (Ainslie, 1975).</div>`;
-  h+=`<div class="flx-p">Il problema nasce quando queste conferme diventano il metro con cui ti giudichi. Allora parli molto, intervieni su tutto e non ti accontenti mai. Non perché sei esigente con il cliente, ma perché sei esigente con te stesso.<br>Ogni intervento riuscito ti conferma che servi.</div>`;
-  h+=`<div class="flx-p">Questo crea un paradosso, descritto da Schmidbauer (1977) in chi fa un mestiere di aiuto. Se la tua autostima dipende dal fatto di essere necessario, l'autonomia della persona che aiuti diventa una minaccia, anche quando a parole è l'obiettivo.<br>Un cliente che sa allenarsi da solo non ha più bisogno di te.</div>`;
+
+  // ── 1 · SENTIRSI BRAVO ──
+  h+=PG.open(true)+PG.head('il punto di partenza','Sentirsi bravo','il risultato del tuo lavoro arriva tardi',K);
+  h+=PG.p(`Il cliente dimagrisce in mesi, il mal di schiena migliora in settimane, l'autonomia si costruisce nel corso del percorso. Dentro l'ora, quindi, non hai niente che ti dica se stai lavorando bene. Per questo è normale cercare conferme immediate: correggere una postura, risolvere un piccolo problema, sentire il cliente dire che sta meglio. Tra una ricompensa piccola subito e una più grande in futuro, le persone tendono a scegliere la prima (Ainslie, 1975).`);
+  h+=PG.p(`Il problema nasce quando queste conferme diventano il metro con cui ti giudichi. Allora parli molto, intervieni su tutto e non ti accontenti mai. Non perché sei esigente con il cliente, ma perché sei esigente con te stesso.<br>Ogni intervento riuscito ti conferma che servi.`);
+  h+=PG.sub('il paradosso');
+  h+=PG.p(`Schmidbauer (1977) lo ha descritto in chi fa un mestiere di aiuto. Se la tua autostima dipende dal fatto di essere necessario, l'autonomia della persona che aiuti diventa una minaccia, anche quando a parole è l'obiettivo.<br>Un cliente che sa allenarsi da solo non ha più bisogno di te.`);
   h+=`<div class="tappa">Il bisogno di conferme non si elimina.<br>Quello che puoi cambiare è che cosa usi come conferma.</div>`;
   h+=`<div class="nota">↳ Open e Self tolgono al trainer molte conferme immediate per come sono costruiti: in ${plink('open-floor','Open')} il cliente sceglie l'ordine delle stazioni e le ripetizioni, in ${plink('self','Self')} sceglie dove mettere la fatica.</div>`;
-  h+=`<div class="com-sec">il giudice del cliente</div>`;
-  h+=`<div class="flx-p">Il cliente un giudice ce l'ha già: è il modo in cui valuta da solo come sta andando. Rogers lo chiama <i>locus di valutazione</i>, cioè il punto da cui una persona trae il giudizio su se stessa. È interno quando la persona si basa su quello che sente e osserva, esterno quando si basa su quello che le dicono gli altri. Anche il giudice interno può funzionare male: può essere troppo severo, e allora il cliente si critica a ogni errore, oppure poco affidabile, perché il cliente non sa leggere il proprio corpo e quindi non si fida di quello che sente.</div>`;
-  h+=`<div class="flx-p">Quando viene ad allenarsi, il cliente cede a te una parte del suo giudizio. È normale ed è anche giusto: non conosce gli esercizi e ha bisogno di riferimenti. La cessione funziona quando il cliente usa il tuo giudizio come un'informazione e lo confronta con quello che sente.</div>`;
+  h+=`</div>`;
+
+  // ── 2 · I DUE GIUDICI ──
+  h+=PG.open()+PG.head('la dinamica','I due giudici','il cliente cede a te una parte del suo giudizio',K);
+  h+=PG.p(`Il cliente un giudice ce l'ha già: è il modo in cui valuta da solo come sta andando. Rogers lo chiama <i>locus di valutazione</i>, cioè il punto da cui una persona trae il giudizio su se stessa. È interno quando la persona si basa su quello che sente e osserva, esterno quando si basa su quello che le dicono gli altri. Anche il giudice interno può funzionare male: può essere troppo severo, e allora il cliente si critica a ogni errore, oppure poco affidabile, perché il cliente non sa leggere il proprio corpo e quindi non si fida di quello che sente.`);
+  h+=PG.p(`Quando viene ad allenarsi, il cliente cede a te una parte del suo giudizio. È normale ed è anche giusto: non conosce gli esercizi e ha bisogno di riferimenti. La cessione funziona quando il cliente usa il tuo giudizio come un'informazione e lo confronta con quello che sente.`);
   h+=`<div class="rilievo"><span class="ril-t">È in questo confronto che si decide il percorso.</span><div class="g2"><div class="g2-top"><div class="g2-j" style="--c:rgba(150,180,210,0.95)"><b>il tuo giudice</b>esterno, qualificato</div><div class="g2-p"><span>dà il permesso</span><i>→</i><em>«puoi sentirti bravo»</em></div><div class="g2-j" style="--c:rgba(225,150,125,0.95)"><b>il suo giudice</b>interno, ancora incerto</div></div><div class="g2-dn"><i>↓</i><i>↓</i></div><div class="g2-c">quello che il cliente ha fatto e sentito<small>i due giudici guardano la stessa cosa e si confrontano</small></div><div class="g2-ar">↓</div><div class="g2-f">il suo giudice impara a dire «ho lavorato bene»<small>e un giorno lo dirà senza di te</small></div></div><div class="ril-c">Per la prima volta il cliente ha accanto un giudice esterno qualificato, e da lui capisce se ha il permesso di sentirsi bravo: se quello che sente corrisponde a un lavoro fatto bene, e se un giorno potrà riconoscerlo da solo.<br><u>Quello che impara qui determina tutto il percorso che farete insieme.</u></div></div>`;
-  h+=`<div class="flx-p">La cessione smette di funzionare ai due estremi.</div>`;
+  h+=PG.sub('quando la cessione non funziona');
   h+=`<div class="flx"><div class="flx-2">`
     +N('rgba(225,150,125,0.9)','cede tutto','Senza il tuo parere non sa com\'è andata.','Ti guarda dopo ogni ripetizione, ti chiede di decidere anche il carico e il numero di ripetizioni, e se non ci sei si blocca. Non sbaglia mai da solo, quindi non impara mai a valutarsi.','')
     +N('rgba(150,180,210,0.95)','non cede niente','Ogni tuo intervento lo vive come un giudizio.','Non accetta correzioni, fa a modo suo anche quando non è sicuro e si irrigidisce quando gli dai un riscontro. Non si fa mai valutare da altri, quindi non riceve informazioni che da solo non ha.','')
     +`</div><div class="flx-k">Entrambi gli estremi sono una difesa: chi cede tutto evita di sbagliare da solo, chi non cede niente evita di essere giudicato. Il cliente che cede tutto è anche quello che si incastra meglio con il tuo bisogno di conferme.</div></div>`;
   h+=`<div class="nota">↳ Il cliente che non sa leggere il proprio corpo: ${nlink('interocezione','Interocezione')}. Come chiedere prima a lui com'è andata: ${nlink('memoria','Memoria Emotiva')}.</div>`;
-  h+=`<div class="com-sec">quando il cliente si fida</div>`;
-  h+=`<div class="flx-p">Quando il cliente comincia a usare il tuo giudizio per costruire il suo, si fida di te. È in questo momento che crollano le certezze tecniche e professionali del trainer. Con le sue correzioni ha creato una cosa che non cercava, la fiducia, e la fiducia porta responsabilità. Fidarsi significa rendersi vulnerabili verso qualcuno (Mayer, Davis e Schoorman, 1995): il cliente ti affida il corpo, la fatica e il giudizio su se stesso.</div>`;
-  h+=`<div class="flx-p">A questo punto il cliente potrebbe migliorare e cominciare a fare da solo, e il trainer perderebbe le sue conferme. Per questo spesso rallenta e si sofferma su dettagli sempre più piccoli e sottili, a volte su cose che sa che non miglioreranno: una scapola fuori posto, una mobilità d'anca che non cambia. Finché c'è un difetto da correggere, il trainer serve.</div>`;
-  h+=`<div class="rilievo">È lo stesso meccanismo che si osserva nel cliente: il self-handicapping (Berglas e Jones, 1978), cioè mettersi un ostacolo davanti prima della prova (${nlink('triangolo','Triangolo')}). Il trainer mette ostacoli al percorso del cliente, e così non deve mai verificare se il suo lavoro lo ha portato all'autonomia.</div>`;
+  h+=`</div>`;
+
+  // ── 3 · LA FIDUCIA ──
+  h+=PG.open()+PG.head('la svolta','La fiducia','e la responsabilità che porta con sé',K);
+  h+=PG.p(`Quando il cliente comincia a usare il tuo giudizio per costruire il suo, si fida di te. È in questo momento che crollano le certezze tecniche e professionali del trainer. Con le sue correzioni ha creato una cosa che non cercava, la fiducia, e la fiducia porta responsabilità. Fidarsi significa rendersi vulnerabili verso qualcuno (Mayer, Davis e Schoorman, 1995): il cliente ti affida il corpo, la fatica e il giudizio su se stesso.`);
+  h+=PG.p(`A questo punto il cliente potrebbe migliorare e cominciare a fare da solo, e il trainer perderebbe le sue conferme. Per questo spesso rallenta e si sofferma su dettagli sempre più piccoli e sottili, a volte su cose che sa che non miglioreranno: una scapola fuori posto, una mobilità d'anca che non cambia. Finché c'è un difetto da correggere, il trainer serve.`);
+  h+=PG.sub('il self-handicapping del trainer');
+  h+=PG.p(`È lo stesso meccanismo che si osserva nel cliente: mettersi un ostacolo davanti prima della prova (Berglas e Jones, 1978; ${nlink('triangolo','Triangolo')}). Il trainer mette ostacoli al percorso del cliente, e così non deve mai verificare se il suo lavoro lo ha portato all'autonomia.`);
   h+=`<div class="tappa">La fiducia dà responsabilità.<br>Se il cliente si fida, tu devi sapere dove state andando.</div>`;
-  h+=`<div class="nota">↳ La direzione è già scritta nei protocolli: in ${plink('open-floor','Open')} le stazioni salgono di livello in un ordine fisso e solo dopo il gate, e alla fine si valuta il passaggio a Load o Self.</div>`;
-  h+=`<div class="flx-p">Quando c'è fiducia, il percorso lo fate insieme, dall'inizio alla fine. Può essere anche molto piacevole, ma tutti e due dovete sapere se lo state portando verso un obiettivo o se il suo valore sta nel percorso stesso. Nessuna delle due scelte è migliore dell'altra. Le basi però sono le stesse: la fiducia, un giudizio che torna al cliente e una direzione chiara. Servono per raggiungere qualsiasi obiettivo, e servono allo stesso modo quando un obiettivo non c'è.</div>`;
-  h+=`<div class="com-sec">quando il cliente cresce</div>`;
-  h+=`<div class="flx-p">Se il percorso funziona, il cliente migliora e comincia a fare da solo quello che può fare. A questo punto il trainer deve cedergli il palco: resta un riferimento e un supporto, ma al centro adesso c'è il cliente. Kram (1983) ha descritto questo passaggio nelle relazioni tra mentore e allievo e lo chiama separazione. Per chi ha guidato è una fase con sentimenti misti: orgoglio per la crescita dell'altro e senso di perdita del proprio ruolo. Sentirsi un po' soddisfatto e un po' insoddisfatto è normale. Diventa un problema quando l'insoddisfazione decide come lavori, e succede in tre modi.</div>`;
-  const RD2='rgba(225,150,125,0.9)';
-  h+=`<div class="flx"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">`
+  h+=PG.p(`Quando c'è fiducia, il percorso lo fate insieme, dall'inizio alla fine. Può essere anche molto piacevole, ma tutti e due dovete sapere se lo state portando verso un obiettivo o se il suo valore sta nel percorso stesso. Nessuna delle due scelte è migliore dell'altra. Le basi però sono le stesse: la fiducia, un giudizio che torna al cliente e una direzione chiara. Servono per raggiungere qualsiasi obiettivo, e servono allo stesso modo quando un obiettivo non c'è.`);
+  h+=`<div class="nota nota-end">↳ La direzione è già scritta nei protocolli: in ${plink('open-floor','Open')} le stazioni salgono di livello in un ordine fisso e solo dopo il gate, e alla fine si valuta il passaggio a Load o Self.</div>`;
+  h+=`</div>`;
+
+  // ── 4 · CEDERE IL PALCO ──
+  h+=PG.open()+PG.head("l'arrivo",'Cedere il palco','quando il cliente cresce',K);
+  h+=PG.p(`Se il percorso funziona, il cliente migliora e comincia a fare da solo quello che può fare. A questo punto il trainer deve cedergli il palco: resta un riferimento e un supporto, ma al centro adesso c'è il cliente. Kram (1983) ha descritto questo passaggio nelle relazioni tra mentore e allievo e lo chiama separazione. Per chi ha guidato è una fase con sentimenti misti: orgoglio per la crescita dell'altro e senso di perdita del proprio ruolo. Sentirsi un po' soddisfatto e un po' insoddisfatto è normale. Diventa un problema quando l'insoddisfazione decide come lavori.`);
+  h+=PG.sub('tre modi di restare insoddisfatti');
+  h+=`<div class="flx"><div class="flx-3">`
     +N(RD2,'si riprende il palco','Trova problemi nuovi e torna a correggere.','Complica il lavoro e sposta l\'attenzione su difetti sempre più piccoli. È il self-handicapping descritto sopra, che ritorna.','')
     +N(RD2,'si prende il merito','Racconta i progressi del cliente come risultato suo.','Il cliente non attribuisce il successo a se stesso, e senza questo la fiducia nelle proprie capacità non cresce.','Bandura 1977')
     +N(RD2,'si ritira','Pensa che, se non serve più, non serve impegnarsi.','Abbassa l\'attenzione, e il cliente si sente lasciato solo proprio mentre sta crescendo.','')
     +`</div><div class="flx-k">Nel ${nlink('triangolo','Triangolo')} il passaggio più comune è il primo: quando la Vittima non ha più bisogno di essere salvata, il Salvatore diventa Persecutore, cioè critico, esigente e insoddisfatto del cliente (Karpman 1968).</div></div>`;
-  h+=`<div class="flx-p">Per non cadere in nessuno dei tre, devono succedere tre cose.</div>`;
+  h+=PG.sub('cosa deve succedere');
   h+=`<div class="flx">`
     +N(G,'1','Il merito resta al cliente.','Quando una cosa riesce, nomina quello che ha fatto lui, non quello che hai fatto tu.','')
     +AR+N(G,'2','Resti presente come riferimento.','Il cliente decide e tu ci sei: gli dai un\'informazione quando serve, confermi o correggi quando è in gioco la sicurezza, e per il resto lo lasci fare.','')
@@ -5392,6 +5417,9 @@ function renderComIntro(){
     +`</div>`;
   h+=`<div class="tappa">Il tuo lavoro ha funzionato quando al centro c'è il cliente<br>e tu sei il suo riferimento.</div>`;
   h+=`<div class="nota">↳ ${plink('self','Self')} nasce come evoluzione di Open: è il protocollo in cui al cliente passa la responsabilità di dove mettere la fatica. Sul trainer che prepara il momento in cui non servirà più: ${nlink('motivazione','Motivazione e Autonomia')}.</div>`;
+  h+=`</div>`;
+
+  h+=`<div class="com-fonti">Ainslie G. (1975) Psychol Bull — ricompense immediate e differite · Schmidbauer W. (1977) Hilflose Helfer · Rogers C. (1951) — locus di valutazione · Mayer R.C., Davis J.H., Schoorman F.D. (1995) Acad Manage Rev — fiducia · Berglas S., Jones E.E. (1978) — self-handicapping · Kram K.E. (1983) Acad Manage J — fasi del mentoring · Karpman S. (1968) — triangolo drammatico · Bandura A. (1977) Psychol Rev · Erikson E.H. (1950) — generatività</div>`;
   h+=`</div></div>`;
   return h;
 }
