@@ -1274,7 +1274,7 @@ const nodes=[
 {id:'ipertrofia',name:'Ipertrofia',practicality:5,description:'Secondo il modello di Damas (2018) l\'ipertrofia passa per tre fasi. Nella fase 1 (fino a 4 sessioni) l\'aumento di volume del muscolo è edema dovuto al danno muscolare, non crescita. Nella fase 2 (circa 10 sessioni) a questo edema si aggiunge una crescita modesta. Nella fase 3 (dalla sessione 18) prevale la sintesi di nuove proteine muscolari. La crescita si vede con gli strumenti dopo 3-4 settimane, ma il cliente la nota solo dopo 8-12 settimane: questa distanza va gestita quando si parla di aspettative. L\'ipertrofia arriva dopo i guadagni neurali: nelle prime 4-6 settimane il sistema nervoso recluta meglio le fibre che ci sono già, poi le fibre crescono.',connections:[]},
 {id:'interocezione',name:'Interocezione',practicality:7,description:'',connections:[]},
 {id:'tre-muri',name:'I 5 Muri',practicality:8,description:'',connections:[]},
-{id:'comunicazione',name:'Il cliente e il suo corpo',practicality:9.7,description:'',connections:[]},
+{id:'comunicazione',name:'Servire e non servire',practicality:9.7,description:'',connections:[]},
 {id:'memoria',name:'Memoria Emotiva',practicality:9.2,description:'',connections:[]},
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
@@ -5150,14 +5150,14 @@ const COM = {
       `<b>Il Salvatore.</b> Il trainer accetta la giustificazione e toglie lo stimolo: «allora oggi lasciamo perdere». Togliere lo stimolo davanti a una sensazione normale conferma al cliente che quella sensazione era un pericolo (${nlink('tre-muri','5 Muri')}).`,
       `<b>Il Persecutore.</b> Il trainer contesta la giustificazione: «ma dai, avrai dormito benissimo». Il cliente è costretto a difenderla e ne trova un'altra.`,
       `<b>Lo scambio dei ruoli.</b> In entrambi i ruoli il trainer si comporta da giudice. Inoltre i ruoli tendono a scambiarsi: il salvatore, dopo un po', si stanca e diventa persecutore, e la vittima accusa chi prima la salvava.`,
-      `<b>Come uscirne.</b> La risposta corretta è quella della pagina ${nlink('comunicazione','Il cliente e il suo corpo')}: accetti la giustificazione per quello che è, adatti la sessione e non togli lo stimolo. Non assumi il ruolo di giudice e chiedi al cliente com'è andata (${nlink('memoria','Memoria Emotiva')}).`
+      `<b>Come uscirne.</b> La risposta corretta è un'altra: accetti la giustificazione per quello che è, adatti la sessione e non togli lo stimolo. Non assumi il ruolo di giudice e chiedi al cliente com'è andata (${nlink('memoria','Memoria Emotiva')}).`
     ],
     alert: [
       ['Ti offre il Salvatore', ['Tu sei l\'unico che mi capisce.', 'Con gli altri trainer non ha mai funzionato.', 'Decidi tu, io mi fido.']],
       ['Ti consegna la scelta', ['Se mi dici di farlo lo faccio, ma poi mi fa male.', 'Lo so che ti sto deludendo.']],
       ['La giustificazione pronta', ['Stanotte non ho dormito.', 'Oggi non ce la faccio, ma non è colpa mia.', 'Io sono fatto così.']]
     ],
-    alertNota: `Ognuna di queste frasi lascia al trainer due possibilità: salvare il cliente o condannarlo. Entrambe confermano il cliente nel ruolo di vittima, e in entrambe il trainer assume il ruolo di giudice (${nlink('comunicazione','Il cliente e il suo corpo')}).`,
+    alertNota: `Ognuna di queste frasi lascia al trainer due possibilità: salvare il cliente o condannarlo. Entrambe confermano il cliente nel ruolo di vittima, e in entrambe il trainer assume il ruolo di giudice (${nlink('comunicazione','Servire e non servire')}).`,
     fonti: ['Karpman S. (1968) Transactional Analysis Bulletin — triangolo drammatico', 'Berglas S., Jones E.E. (1978) — self-handicapping'],
     link: ['comunicazione','tre-muri','memoria']
   }
@@ -5168,12 +5168,12 @@ function renderMemoria(){
   const d=COM['memoria'];
   const sec=t=>`<div class="com-sec">${t}</div>`;
   const p=(t,x)=>`<p><b>${t}</b> ${x}</p>`;
-  const NT=nlink('comunicazione','Il cliente e il suo corpo');
+  const NT=nlink('comunicazione','Servire e non servire');
   let h=`<div class="substrati-section"><div class="com">`;
   h+=`<div class="com-idea">${d.idea}</div>`;
 
   h+=sec('il meccanismo');
-  h+=`<div class="com-list"><p>Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.</p><p>Questa pagina approfondisce un aspetto della pagina ${NT}: tutto quello che il cliente vive in sala contribuisce a formare questa associazione.</p></div>`;
+  h+=`<div class="com-list"><p>Ogni sessione lascia nel cliente un'associazione automatica con l'allenamento, che può essere piacevole o spiacevole. Quando il cliente decide se venire ad allenarsi entrano in gioco due processi: il ragionamento («so che mi fa bene») e questa associazione («come mi sento all'idea di andare»). Secondo la teoria di Brand ed Ekkekakis, nei giorni in cui il cliente è stanco, stressato o ha poco tempo il ragionamento perde peso, e la decisione dipende soprattutto dall'associazione.</p><p>Tutto quello che il cliente vive in sala contribuisce a formare questa associazione, compreso il modo in cui il trainer lo giudica e lo corregge (${NT}).</p></div>`;
 
   h+=sec('dove si forma');
   const dv=[
@@ -5304,7 +5304,7 @@ function seekText(q){
 function comStrip(id){
   const items=AGGANCI.map((a,i)=>({...a,i})).filter(a=>a.n===id);
   if(!items.length) return '';
-  return `<div class="com-strip"><div class="com-strip-h">Il cliente e il suo corpo</div>${
+  return `<div class="com-strip"><div class="com-strip-h">Servire e non servire</div>${
     items.map(a=>`<div class="com-strip-r"><span class="com-strip-t">${a.t}</span><span class="com-strip-a">→ ${nlink(a.b,nodeMap[a.b].name)}</span></div>`).join('')
   }</div>`;
 }
@@ -5486,7 +5486,7 @@ function renderTreMuri(){
 
 
   h+="<div style='max-width:884px;margin:-18px auto 36px;font-family:Exo 2,sans-serif;font-size:14px;font-weight:300;color:rgba(200,212,225,0.75);'>"
-    +"Il cliente e il suo corpo: "+nlink('triangolo','Il Triangolo')
+    +"Servire e non servire: "+nlink('triangolo','Il Triangolo')
     +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto;padding-top:40px;border-top:1px solid rgba(180,195,210,0.07);'>"
