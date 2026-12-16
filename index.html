@@ -780,6 +780,18 @@ body::before{
 @media(max-width:700px){.sbx-conti{grid-template-columns:1fr;}.sbx-attese div{grid-template-columns:70px 1fr;}}
 
 /* ── COMUNICAZIONE ── */
+.flx{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 22px;}
+.flx-n{border:1px solid rgba(180,195,210,0.10);border-left:3px solid var(--c);background:rgba(0,0,0,0.14);border-radius:2px;padding:12px 16px;}
+.flx-a{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--c);margin-bottom:5px;}
+.flx-t{font-size:16px;font-weight:500;line-height:1.45;color:rgba(228,234,240,0.96);}
+.flx-x{font-size:14px;font-weight:300;line-height:1.6;color:rgba(205,215,225,0.82);margin-top:6px;}
+.flx-x ul{margin:6px 0 0;padding-left:18px;}.flx-x li{margin:3px 0;}
+.flx-s{font-size:11.5px;font-weight:300;color:rgba(190,200,212,0.5);margin-top:6px;}
+.flx-ar{align-self:center;width:1px;height:22px;background:rgba(200,210,220,0.22);position:relative;margin:2px 0 6px;}
+.flx-ar::after{content:'';position:absolute;bottom:-5px;left:-4px;border:4px solid transparent;border-top:5px solid rgba(200,210,220,0.35);}
+.flx-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.flx-k{font-size:12.5px;font-weight:300;font-style:italic;line-height:1.6;color:rgba(205,215,225,0.7);text-align:center;margin:8px 20px 2px;}
+@media (max-width:640px){.flx-2{grid-template-columns:1fr;}}
 .com{max-width:884px;margin:0 auto 48px;font-family:'Exo 2',sans-serif;}
 .com b{font-weight:500;color:rgba(238,226,214,0.98);}
 .com-idea{font-size:22px;font-weight:300;line-height:1.6;color:rgba(235,222,208,0.95);text-align:center;padding:28px 24px 32px;margin-bottom:36px;border-top:1px solid rgba(205,130,110,0.22);border-bottom:1px solid rgba(205,130,110,0.12);background:linear-gradient(180deg,rgba(205,130,110,0.05),transparent);}
@@ -5304,6 +5316,22 @@ function renderComIntro(){
   h+=`<div class="flusso-leg"><span style="color:${T}">trainer</span><span style="color:${C}">cliente</span></div>`;
   h+=`</div>`;
   h+=`<div class="com-fonti">I numeri delle barre non sono misurati: sono una scelta per rendere visibile la perdita.</div>`;
+  h+=`<div class="com-sec">quando il trainer si giudica sull'esecuzione</div>`;
+  const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}"><div class="flx-a">${a}</div><div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
+  const AR=`<div class="flx-ar"></div>`, G='rgba(200,175,90,0.9)', V='rgba(200,210,220,0.75)';
+  h+=`<div class="flx">`;
+  h+=N(T,'1 · trainer','Si giudica sulla riuscita dell\'esercizio.','Il suo valore professionale dipende da quanto bene il cliente esegue.','Deci et al. 1982');
+  h+=AR+N(T,'2 · trainer','Per essere sicuro che riesca, controlla tutto.','Pensa, decide e giudica al posto del cliente: anticipa gli errori, corregge ogni ripetizione, toglie ogni disagio, che sia tanto o poco.','Bartholomew et al. 2010 — controllo personale eccessivo');
+  h+=AR+N(T,'3 · trainer','Ogni esercizio riuscito è una conferma, e ne ha bisogno di continuo.','È lo stesso meccanismo che Crocker descrive nel cliente: quando il valore dipende dalla competenza, serve una prova continua di essere competenti.','Crocker e Wolfe 2001');
+  h+=AR+N(C,'4 · cliente','Esegue senza capire e affida il giudizio al trainer.',`<ul><li>Riceve la soluzione, non gli strumenti per trovarla.</li><li>Corretto a ogni ripetizione, non impara a sentire il gesto: senza il trainer rende peggio.</li><li>Capisce che il trainer non lo crede capace. Senza fiducia, una richiesta fuori dalla zona di comfort diventa una minaccia, e non la prova.</li></ul>`,'Nadler 1997 — aiuto orientato alla dipendenza · Salmoni, Schmidt e Walter 1984 — effetto guida · Blascovich e Tomaka 1996');
+  h+=AR+`<div class="flx-2">`
+    +N(V,'5 · quello che si vede','Il servizio è erogato, il cliente è contento, il trainer si sente bravo.','Chi riceve direttive controllanti giudica più competente chi le dà, anche quando ottiene risultati peggiori.','Boggiano et al. 1993')
+    +N(C,'5 · quello che non si vede','Il cliente non ha un giudice interno, non conosce l\'esercizio e ha paura del carico.','Ha avuto solo successi facili, e chi ha solo successi facili si scoraggia al primo insuccesso.','Bandura 1994')
+    +`</div>`;
+  h+=`<div class="flx-k">Il trainer guarda solo il riquadro di sinistra, perché la prestazione dentro l\'ora si vede e l\'apprendimento no (Soderstrom e Bjork 2015).</div>`;
+  h+=AR+N(T,'6 · '+plink('open-floor','Open')+' e '+plink('self','Self'),'Il cliente sceglie, e il trainer perde la fonte delle sue conferme.','Non può dirigere, non può correggere tutto, e l\'esercizio può riuscire male per una scelta del cliente. Alla fine dell\'ora si sente inutile.','');
+  h+=AR+N(G,'7 · lettura','Il disagio del trainer è il sintomo del punto 1, non un difetto del protocollo.','In Open e Self il trainer si giudica su un\'altra cosa: quanto il cliente è in grado di giudicarsi da solo. Lo vedi quando sceglie senza guardarti, sa dire perché ha scelto e descrive cosa ha sentito.','');
+  h+=`</div>`;
   h+=`</div></div>`;
   return h;
 }
