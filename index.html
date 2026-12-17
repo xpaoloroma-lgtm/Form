@@ -1330,7 +1330,6 @@ const nodes=[
 {id:'memoria',name:'Memoria Emotiva',practicality:9.2,description:'',connections:[]},
 {id:'triangolo',name:'Il Triangolo',practicality:9.3,description:'',connections:[]},
 {id:'sandbox',name:'Sandbox',practicality:10,description:'',connections:[]},
-{id:'resoconto',name:'Resoconto',practicality:9.5,description:'',connections:[]},
 {id:'controindicazioni',name:'Red Flags',practicality:7,description:'Sono 7 condizioni che il certificato medico non agonistico non intercetta e che cambiano in modo radicale quello che puoi programmare. Non sei un medico, ma devi sapere quando un farmaco, una diagnosi o una malattia recente rendono pericoloso quello che stai proponendo.',connections:[]},
 {id:'emodinamica',name:'Pressione',practicality:7,description:'Ogni contrazione contro una resistenza produce un picco di pressione arteriosa. Capire come questi picchi si sommano, come scendono e che effetto hanno sul sedentario cambia il modo in cui si leggono la fatica, il cedimento e la risposta al carico.',connections:[]},
 {id:'respirazione',name:'Competizione Respiratoria',practicality:7,description:'Il diaframma ha due compiti: stabilizzare la colonna e ventilare i polmoni, e non può fare entrambe le cose al massimo. Nel push up, nello squat con carico e nel plank sceglie di stabilizzare, e i muscoli respiratori accessori compensano male. Se un carico preme sull\'addome il problema peggiora, perché alla scelta si aggiunge una compressione meccanica. Il debito di ossigeno si paga nella stazione successiva, non in quella in corso.',connections:[]},
@@ -1431,7 +1430,6 @@ const nodeCatMap = {
   'controindicazioni': {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
   // ── NEUTRI ─────────────────────────────────────────────────
   'sandbox':           {border:'rgba(210,218,225,0.18)', led:'rgba(215,222,228,0.38)'},
-  'resoconto':         {border:'rgba(210,218,225,0.18)', led:'rgba(215,222,228,0.38)'},
 };
 function ledOff(led, catLed){
   if(!led) return;
@@ -1767,7 +1765,6 @@ function openNode(id,cellEl){
     'memoria':        ()=>renderMemoria(),
     'triangolo':      ()=>renderCom('triangolo'),
     'sandbox':        ()=>renderSandbox(),
-    'resoconto':      ()=>renderResoconto(),
     'controindicazioni':()=>renderControindicazioni(),
   };
   // Nodes that should not have their own name autolinked (self-reference)
@@ -3601,7 +3598,7 @@ function renderGovernor(){
       id:'dolore', label:'Dolore cronico', color:'rgba(200,120,120,0.75)', scaleDelta:'−1 → −1.5 punti', body:'Il dolore cronico è il fattore che amplifica di più il freno, perché agisce su tre livelli insieme. Primo: i segnali di dolore continui mandano al cervello segnali di minaccia anche a riposo, per cui il governor è già attivato prima che il movimento cominci. Secondo: la sensibilizzazione centrale, presente in circa il 35% delle persone con dolore cronico, abbassa la soglia di attivazione dei neuroni del dolore, allarga le zone da cui ricevono segnali e produce attività spontanea, per cui il sistema è in allerta permanente. Terzo: l\'inibizione diretta dei muscoli può essere molto forte, e la letteratura riporta riduzioni della forza massima volontaria fino al 38% rispetto a chi non ha dolore.', data:'Meta-analisi di Barhorst (2020, 37 studi, 1.016 pazienti): a parità di carico la fatica percepita è molto più alta, con un effetto grande (d = 0,85), mentre la frequenza cardiaca è addirittura più bassa che nei controlli. Il problema non è lo sforzo reale, ma il modo in cui il cervello lo legge.', pt:'Il cliente con dolore cronico non esagera e non è ipocondriaco: la fatica che sente con carichi minimi è reale dal punto di vista fisiologico. L\'errore è regolare il carico sull\'intensità oggettiva invece che sulla fatica percepita, perché conta quello che arriva al cervello, non quello che succede nel muscolo.'
     },
       {
-      id:'vittimismo', label:'Catastrofismo e helplessness', color:'rgba(180,140,220,0.75)', scaleDelta:'−0.5 → −1 punto', body:'Il catastrofismo, cioè la tendenza ad amplificare il significato negativo dei sintomi fisici, non è solo un tratto psicologico: predice la perdita di forza in modo indipendente, e più del dolore stesso. Sullivan e colleghi (2002) hanno mostrato che la sottoscala dell\'impotenza (helplessness) della Pain Catastrophizing Scale prevedeva la perdita di forza anche tenendo conto dell\'intensità del dolore e dell\'umore negativo.<br><br>Un cliente che si sente impotente (\"tanto non miglioro\", \"il mio corpo non funziona\", \"non dipende da me\") ha quella soglia sempre abbassata. Non perché voglia fermarsi, ma perché il suo sistema nervoso ha imparato, da esperienze ripetute in cui non aveva controllo, che lo sforzo non produce risultati. Questa convinzione riduce la motivazione disponibile prima ancora che il movimento cominci, e il governor, non trovando resistenza, frena prima e con meno stimolo di quanto servirebbe a un\'altra persona con lo stesso corpo.\n\nNon va confusa con pigrizia o mancanza di volontà: non è una scelta.', data:'', pt:'Il cliente che si sente vittima non va né sfidato né lusingato, perché entrambi gli approcci confermano la sua convinzione, uno per opposizione e l\'altro per conferma. Va esposto a piccole esperienze di riuscita che le sue convinzioni non riescono a ignorare. Il Sandbox è costruito proprio per questo: le prove si accumulano senza che nessuno le debba sottolineare.'
+      id:'vittimismo', label:'Catastrofismo e helplessness', color:'rgba(180,140,220,0.75)', scaleDelta:'−0.5 → −1 punto', body:'Il catastrofismo, cioè la tendenza ad amplificare il significato negativo dei sintomi fisici, non è solo un tratto psicologico: predice la perdita di forza in modo indipendente, e più del dolore stesso. Sullivan e colleghi (2002) hanno mostrato che la sottoscala dell\'impotenza (helplessness) della Pain Catastrophizing Scale prevedeva la perdita di forza anche tenendo conto dell\'intensità del dolore e dell\'umore negativo.<br><br>Un cliente che si sente impotente (\"tanto non miglioro\", \"il mio corpo non funziona\", \"non dipende da me\") ha quella soglia sempre abbassata. Non perché voglia fermarsi, ma perché il suo sistema nervoso ha imparato, da esperienze ripetute in cui non aveva controllo, che lo sforzo non produce risultati. Questa convinzione riduce la motivazione disponibile prima ancora che il movimento cominci, e il governor, non trovando resistenza, frena prima e con meno stimolo di quanto servirebbe a un\'altra persona con lo stesso corpo.\n\nNon va confusa con pigrizia o mancanza di volontà: non è una scelta.', data:'', pt:'Il cliente che si sente vittima non va né sfidato né lusingato, perché entrambi gli approcci confermano la sua convinzione, uno per opposizione e l\'altro per conferma. Va esposto a piccole esperienze di riuscita che le sue convinzioni non riescono a ignorare. Il Sandbox è costruito proprio per questo: le prove si accumulano senza che nessuno le debba sottolineare. Se il trainer risolve tutto al posto suo, invece, conferma che da solo non ce la fa ('+nlink('comunicazione','Servire e non servire')+').'
     },
       {
       id:'nocebo', label:'Comunicazione nocebo del PT', color:'rgba(200,160,80,0.75)', scaleDelta:'−0.5 → −1.5 punti (immediato)', body:'Il nocebo (dal latino "nuocerò") è il contrario del placebo: un\'aspettativa negativa che produce sul corpo un danno reale e misurabile. Non è psicologico nel senso di immaginario, ma fisiologico: il cervello risponde a quello che si aspetta che succeda, indipendentemente da quello che succede davvero.<br><br><span style="display:block;text-align:center;font-style:italic;font-size:16px;color:rgba(220,228,235,0.60);letter-spacing:1px;padding:8px 0;">Il cervello risponde all\'ambiente, non alle istruzioni.</span><br>La comunicazione ha un effetto enorme. Frasi come "attento alla schiena" o "altrimenti potrebbe darti problemi" creano intorno al cliente un clima di pericolo, che il governor legge come una minaccia reale.<br><br>Lo schema disfunzionale si costruisce così, un passaggio dopo l\'altro:<br><br><div style="display:flex;flex-direction:column;gap:0;margin:4px 0 4px 0;border-left:2px solid rgba(200,160,80,0.20);padding-left:16px;">' +
@@ -3619,7 +3616,7 @@ function renderGovernor(){
           <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(200,160,80,0.35);">${String(i+1).padStart(2,'0')}</span>
           <span style="font-family:'Exo 2',sans-serif;font-size:15px;font-weight:300;color:rgba(200,212,222,${i<4?'0.70':'0.88'});line-height:1.55;${i>=4?'font-style:italic;':''}">${step}</span>
         </div>`).join('') +
-        '</div>', data:'', pt:''
+        '</div><div style="margin-top:14px;font-size:13px;font-weight:300;line-height:1.6;color:rgba(195,205,215,0.65);">↳ È lo stesso schema del trainer che si giudica sulla riuscita dell\'esercizio e diventa il giudice del cliente: '+nlink('comunicazione','Servire e non servire')+'.</div>', data:'', pt:''
     },
       {
       id:'sedentarieta', label:'Sedentarietà', color:'rgba(120,180,220,0.75)', scaleDelta:'−2 → −4 punti (cumulativo nel tempo)', body:'A parità di attività, come salire le scale o camminare veloce, il sedentario lavora a una percentuale del proprio massimo che una persona allenata non raggiungerebbe nemmeno correndo. Non perché sia più debole, ma perché il suo massimo è molto più basso. Il cervello riceve segnali reali di sofferenza e frena: non sa che la causa è un VO₂max basso, sa solo che i segnali indicano pericolo.', data:'Atleta d\'élite (VO₂max circa 75): salire le scale vale il 21% del VO₂max, con una percezione molto leggera. Sedentario di 75 anni (VO₂max circa 22): la stessa attività vale il 72% del VO₂max, con una fatica quasi massimale. Stevens e colleghi (2003): l\'attivazione volontaria del quadricipite è del 97,8% nei giovani sani e dell\'86,8% negli anziani, con un deficit dell\'11% già a riposo.', pt:'Non è una questione di volontà, e non è che \"si è rammollito\". Il suo cervello riceve segnali reali di sofferenza da attività che per chiunque altro sarebbero neutre. La progressione deve partire da intensità che non producano quei segnali, e costruire l\'esperienza di sicurezza che il governor non ha mai avuto.'
@@ -4832,14 +4829,9 @@ function renderSteadyState(){
 
   var h="<div class='substrati-section'>";
 
-  // ── INTRO ──
-  h+="<div style='text-align:center;margin-bottom:48px;'>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(180,195,210,0.58);margin-bottom:16px;text-transform:uppercase;'>steady state</div>"
-    +"<div style='font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;color:rgba(200,210,222,0.60);line-height:1.75;max-width:640px;margin:0 auto;'>Frequenza cardiaca, VO&#8322; e lattato smettono di salire quando la produzione di H&#x207A; e di lattato &egrave; pari allo smaltimento. Questo succede solo sotto la prima soglia ventilatoria (VT1) e richiede 2&ndash;3 minuti di lavoro costante.</div>"
-    +"</div>";
 
   h+="<div style='max-width:884px;margin:0 auto 36px;font-family:Exo 2,sans-serif;font-size:16px;font-weight:300;line-height:1.85;color:rgba(218,228,238,0.96);'>"
-    +"Lo steady state &egrave; la condizione in cui VO&#8322;, frequenza cardiaca e lattato nel sangue smettono di salire e si stabilizzano. Non si raggiunge subito: il VO&#8322; sale seguendo una curva. Il parametro che descrive questa curva &egrave; il tempo di risposta aerobica (TRA), cio&egrave; il tempo che il sistema aerobico impiega per arrivare al 63% della sua capacit&agrave; a quell&#8217;intensit&agrave;. Dopo 4 TRA si &egrave; al 98%, e quello &egrave; il vero stato stazionario.<br><br>"
+    +"Lo steady state non si raggiunge subito: il VO&#8322; sale seguendo una curva. Il parametro che descrive questa curva &egrave; il tempo di risposta aerobica (TRA), cio&egrave; il tempo che il sistema aerobico impiega per arrivare al 63% della sua capacit&agrave; a quell&#8217;intensit&agrave;. Dopo 4 TRA si &egrave; al 98%, e quello &egrave; il vero stato stazionario.<br><br>"
     +"TRA nel sedentario: <span style='color:rgba(200,120,120,0.85);font-weight:500;'>40&ndash;55 secondi</span> &rarr; 4 TRA = <span style='color:rgba(200,120,120,0.85);font-weight:500;'>160&ndash;220 secondi</span>.<br>"
     +"TRA nell'allenato: <span style='color:rgba(120,200,150,0.85);font-weight:500;'>18&ndash;25 secondi</span> &rarr; 4 TRA = <span style='color:rgba(120,200,150,0.85);font-weight:500;'>70&ndash;100 secondi</span>.<br><br>"
     +"Nel sedentario, quindi, i primi 2&ndash;3 minuti di cardio a intensit&agrave; costante non smaltiscono quasi nulla, perch&eacute; il sistema sta ancora salendo verso l&#8217;equilibrio."
@@ -5237,20 +5229,14 @@ function renderMemoria(){
   h+=`<div class="mem-sys">${dv.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
   h+=`</div>`;
 
-  h+=PG.open()+PG.head('in sala','Il giudice','cosa resta al cliente delle tue correzioni',B);
+  h+=PG.open()+PG.head('in sala','Cosa ricorda','delle tue indicazioni resta come si è sentito',B);
   h+=PG.sub('"gliel\'ho detto cento volte"');
-  h+=`<div class="com-list">${p('Il cliente che non capisce.',`Capita di ripetere la stessa indicazione molte volte e di concludere che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','Interocezione')}) e una forte tendenza a risparmiare energia bastano a rendere l'esecuzione scadente. Il nostro obiettivo, però, non è la prestazione.`)}</div>`;
+  h+=PG.p(`Capita di ripetere la stessa indicazione molte volte e di concludere che il cliente non capisce. Può essere vero: una sensibilità corporea bassa (${nlink('interocezione','Interocezione')}) e una forte tendenza a risparmiare energia bastano a rendere l'esecuzione scadente. Il nostro obiettivo, però, non è la prestazione.`);
   h+=`<div class="tappa">Il cliente non ricorda le indicazioni che gli hai dato.<br>Ricorda come si è sentito mentre gliele davi.</div>`;
-  h+=PG.sub('il giudice esterno');
-  h+=`<div class="com-list">
-    ${p('Dove guarda.',`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda il trainer e aspetta il suo giudizio. La sua attenzione è rivolta lì, e per questo l'indicazione tecnica non viene recepita. Chi dà sempre il giudizio al posto del cliente è descritto nella pagina ${NT}.`)}
-    ${p('Cosa resta del giudizio.','Al cliente resta il pensiero «ho sbagliato e lui se n\'è accorto». Ogni correzione ripetuta gli conferma che il giudice sei tu, e con il tempo tende a mettersi in gioco sempre meno.')}
-  </div>`;
-  h+=PG.sub('costruire il giudice interno');
-  h+=`<div class="com-list">
-    ${p('Prima il cliente, poi il trainer.','Dopo il tentativo, la prima valutazione spetta al cliente: «com\'è andata? cosa hai sentito?». Il tuo parere viene dopo. C\'è una ragione precisa: chi stima da solo il proprio errore prima di ricevere un feedback impara di più, mentre chi riceve il feedback senza aver fatto questa stima tende a dipendere da chi glielo dà (Guadagnoli e Kohl, 2001).')}
-    ${p('Nel Sandbox.',`${plink('open-floor','Open')} e ${plink('self','Self')} funzionano già in questo modo, perché è il cliente a decidere e a valutare. Lo stesso vale per l'indicazione «fanne 10» descritta in ${nlink('interocezione','Interocezione')}.`)}
-  </div>`;
+  h+=PG.sub('dove guarda');
+  h+=PG.p(`Mentre prova un esercizio, il sedentario non ascolta il proprio corpo: guarda te e aspetta il tuo parere, e per questo l'indicazione tecnica non arriva. Ogni correzione ripetuta gli conferma che a valutarlo sei tu, e con il tempo si mette in gioco sempre meno (${NT}).`);
+  h+=PG.sub('prima lui, poi tu');
+  h+=PG.p(`Dopo il tentativo, chiedi al cliente com'è andata e cosa ha sentito, e solo dopo dai il tuo parere. Chi stima da solo il proprio errore prima di ricevere un feedback impara di più, mentre chi riceve il feedback senza averlo stimato tende a dipendere da chi glielo dà (Guadagnoli e Kohl, 2001). ${plink('open-floor','Open')} e ${plink('self','Self')} funzionano già così, e lo stesso vale per l'indicazione «fanne 10» descritta in ${nlink('interocezione','Interocezione')}.`);
   h+=`</div>`;
 
   h+=`<div class="com-fonti">${d.fonti.join(' · ')}</div>`;
@@ -5304,7 +5290,6 @@ const AGGANCI=[
 
 
   {b:'triangolo', n:'tre-muri', t:'Il cliente vittima, il PT gestore del comfort', q:'gestore del suo comfort'},
-  {b:'triangolo', n:'resoconto', t:'Richiede un supporto, non un soccorritore', q:'non un soccorritore'},
   {b:'triangolo', n:'governor', t:'Trainer apprensivo, trainer distaccato', q:'trainer apprensivo'},
   {b:'triangolo', p:'open-floor', n:'sandbox', t:'Open · la strategia del cliente non si discute', q:'La strategia del cliente non si discute'},
 
@@ -5572,216 +5557,6 @@ function renderTreMuri(){
   h+="</div>";
   return h;
 }
-
-function renderResoconto(){
-  const groups=[
-    {
-      label:'Profilo target',
-      color:'rgba(120,180,220,0.55)',
-      colorSolid:'rgba(120,180,220,0.90)',
-      items:[
-        '01 — Adatto a un sedentario di 55 anni che si allena una volta a settimana; funziona anche con due.',
-        '19 — Si adatta alla condizione del giorno, per esempio poco sonno o sistema simpatico sovraccarico.',
-        '05 — Rispetta i tempi degli adattamenti: niente potenza, carico muscolare prudente per proteggere il connettivo.',
-        '03 — Sviluppa la capacità del cliente di monitorarsi da solo.',
-        '02 — Il cliente può eseguirlo in autonomia, sia nell\'organizzazione sia nella coordinazione.',
-      ]
-    },
-    {
-      label:'Fisiologia di struttura',
-      color:'rgba(200,140,80,0.60)',
-      colorSolid:'rgba(200,140,80,0.95)',
-      items:[
-        '06 — La base aerobica è il fondo di tutto il lavoro.',
-        '07 — Contiene picchi ad alta intensità, che migliorano buffer e recupero e preparano ipertrofia e densità future.',
-        '04 — Espone ripetutamente il cliente ai 3 (5) muri, cioè ai segnali del corpo.',
-        '17 — Permette al governor di allentare il freno.',
-        '08 — Rende il cliente più sensibile alla dopamina.',
-        '26 — Valorizza quello che il cliente fa bene invece di sottolineare i difetti dei movimenti.',
-      ]
-    },
-    {
-      label:'Ruolo del PT',
-      color:'rgba(200,180,100,0.55)',
-      colorSolid:'rgba(200,180,100,0.95)',
-      items:[
-        '09 — Richiede un supporto, non un soccorritore.',
-        '10 — Non medicalizza.',
-        '14 — Richiede al trainer poco tempo per gli aggiornamenti.',
-        '15 — Dà al trainer obiettivi chiari.',
-        '20 — Si può adattare a livelli diversi senza perdere i concetti di base: autonomia e interocezione.',
-        '24 — Forma il trainer in modo continuo, attraverso l\'uso stesso del sistema.',
-      ]
-    },
-    {
-      label:'Contesto palestra',
-      color:'rgba(180,140,220,0.55)',
-      colorSolid:'rgba(180,140,220,0.90)',
-      items:[
-        '11 — Permette l\'interazione con gli altri clienti.',
-        '12 — Possibilità di lavorare in gruppo.',
-        '13 — Non noioso.',
-        '16 — Richiede poca attrezzatura specifica.',
-      ]
-    },
-    {
-      label:'Rigore',
-      color:'rgba(100,200,180,0.55)',
-      colorSolid:'rgba(100,200,180,0.90)',
-      items:[
-        '18 — Dipende da pochi test.',
-        '21 — Scientificamente solido.',
-        '22 — Non usa misurazioni dirette, come la frequenza cardiaca o altro.',
-        '23 — Non usa la scala RPE.',
-        '25 — Sostituisce per intero la proposta di allenamento.',
-      ]
-    },
-  ];
-
-  let html=`<style>
-@keyframes rg-in{
-  from{opacity:0;transform:translateY(16px);}
-  to{opacity:1;transform:translateY(0);}
-}
-@keyframes rg-head-in{
-  from{opacity:0;transform:translateY(-6px);}
-  to{opacity:1;transform:translateY(0);}
-}
-.rg-wrap{max-width:980px;margin:0 auto 72px;}
-.rg-masthead{
-  margin-bottom:40px;
-  opacity:0;animation:rg-head-in 0.50s ease forwards;
-  display:flex;align-items:flex-end;justify-content:space-between;
-  border-bottom:1px solid rgba(180,195,210,0.07);
-  padding-bottom:20px;
-}
-.rg-masthead-title{
-  font-family:'Exo 2',sans-serif;font-size:10.8px;font-weight:300;
-  letter-spacing:5px;text-transform:uppercase;
-  color:rgba(180,195,210,0.22);
-}
-.rg-masthead-count{
-  font-family:'Exo 2',sans-serif;font-size:10.8px;font-weight:300;
-  letter-spacing:3px;color:rgba(180,195,210,0.18);
-}
-.rg-masthead-count span{
-  font-size:33.6px;font-weight:200;letter-spacing:0;
-  color:rgba(200,185,140,0.35);margin-right:6px;
-  vertical-align:middle;line-height:1;
-}
-.rg-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:2px;
-}
-.rg-grid .rg-card{grid-column:span 2;}
-.rg-grid .rg-card:nth-child(4){grid-column:2 / span 2;}
-.rg-grid .rg-card:nth-child(5){grid-column:4 / span 2;}
-@media(max-width:800px){
-  .rg-grid{grid-template-columns:repeat(2,1fr);}
-  .rg-grid .rg-card{grid-column:span 1;}
-  .rg-grid .rg-card:nth-child(4){grid-column:span 1;}
-  .rg-grid .rg-card:nth-child(5){grid-column:span 1;}
-}
-@media(max-width:500px){
-  .rg-grid{grid-template-columns:1fr;}
-  .rg-grid .rg-card{grid-column:span 1;}
-  .rg-grid .rg-card:nth-child(4){grid-column:span 1;}
-  .rg-grid .rg-card:nth-child(5){grid-column:span 1;}
-}
-.rg-card{
-  background:rgba(14,12,10,0.70);
-  position:relative;overflow:hidden;
-  opacity:0;
-  animation:rg-in 0.45s cubic-bezier(0.22,0.61,0.36,1) forwards;
-  transition:background 0.22s;
-  cursor:default;
-}
-.rg-card::before{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:2px;
-  opacity:1;
-  transition:opacity 0.22s;
-}
-.rg-card:hover{background:rgba(22,20,16,0.88);}
-.rg-card:hover .rg-label-bg{opacity:1;}
-.rg-card:hover .rg-item{color:rgba(210,222,232,0.75);}
-.rg-label-bg{
-  position:absolute;top:0;left:0;right:0;bottom:0;
-  opacity:0;
-  transition:opacity 0.22s;
-  pointer-events:none;
-}
-.rg-card-head{
-  padding:20px 22px 16px;
-  position:relative;
-  display:flex;align-items:flex-start;justify-content:space-between;
-}
-.rg-label{
-  font-family:'Exo 2',sans-serif;font-size:10.8px;font-weight:500;
-  letter-spacing:3.5px;text-transform:uppercase;
-  color:rgba(225,232,240,0.55);
-  line-height:1.4;
-}
-.rg-count-badge{
-  font-family:'Exo 2',sans-serif;font-size:21.6px;font-weight:200;
-  letter-spacing:0;line-height:1;
-  opacity:0.30;
-  margin-top:-2px;
-}
-.rg-divider{
-  height:1px;margin:0 22px;
-  background:linear-gradient(90deg,rgba(180,195,210,0.10),transparent);
-}
-.rg-items{padding:14px 0 18px;}
-.rg-item{
-  display:flex;align-items:baseline;gap:12px;
-  padding:7px 22px;
-  font-family:'Exo 2',sans-serif;font-size:13.8px;font-weight:300;
-  line-height:1.6;color:rgba(195,208,220,0.50);
-  transition:color 0.18s,background 0.18s;
-  position:relative;
-}
-.rg-item:hover{
-  background:rgba(180,195,210,0.04);
-  color:rgba(215,225,235,0.80)!important;
-}
-.rg-num{
-  font-family:'Exo 2',sans-serif;font-size:9.0px;font-weight:300;
-  letter-spacing:2px;flex-shrink:0;
-  opacity:0.35;min-width:16px;
-}
-</style>
-<div class="rg-wrap">
-  <div class="rg-masthead">
-    <div class="rg-masthead-title">vincoli progettuali — Sandbox</div>
-    <div class="rg-masthead-count"><span>26</span>criteri</div>
-  </div>
-  <div class="rg-grid">`;
-
-  groups.forEach(function(g,gi){
-    const delay=(gi*0.07+0.06).toFixed(2);
-    const colorDim=g.color.replace(/[\d.]+\)$/,'0.04)');
-    const colorLine=g.color.replace(/[\d.]+\)$/,'0.90)');
-    html+=`<div class="rg-card" style="animation-delay:${delay}s">`;
-    html+=`<div class="rg-label-bg" style="background:linear-gradient(160deg,${colorDim},transparent 60%);"></div>`;
-    html+=`<div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,${colorLine},transparent);"></div>`;
-    html+=`<div class="rg-card-head"><span class="rg-label">${g.label}</span><span class="rg-count-badge" style="color:${g.colorSolid}">${g.items.length}</span></div>`;
-    html+=`<div class="rg-divider"></div>`;
-    html+=`<div class="rg-items">`;
-    g.items.forEach(function(item){
-      const dash=item.indexOf(' — ');
-      const num=item.substring(0,dash);
-      const text=item.substring(dash+3);
-      html+=`<div class="rg-item"><span class="rg-num">${num}</span><span>${text}</span></div>`;
-    });
-    html+=`</div></div>`;
-  });
-
-  html+=`</div></div>`;
-  return html;
-}
-
 
 let sandboxSubsOpen=false;
 
