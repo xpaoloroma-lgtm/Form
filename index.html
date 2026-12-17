@@ -5209,32 +5209,36 @@ const COM = {
 
 
 function renderMemoria(){
-  const B='rgba(150,185,220,0.9)', G='rgba(200,175,90,0.9)';
+  const B='rgba(150,185,220,0.9)';
   const NT=nlink('comunicazione','Servire e non servire');
   const N=(c,a,t,x,src)=>`<div class="flx-n" style="--c:${c}">${a?`<div class="flx-a">${a}</div>`:''}<div class="flx-t">${t}</div>${x?`<div class="flx-x">${x}</div>`:''}${src?`<div class="flx-s">${src}</div>`:''}</div>`;
   let h=`<div class="substrati-section"><div class="com">`;
 
-  // ── 1 · PERCHÉ TORNA ──
-  h+=PG.open(true)+PG.head('il punto di partenza','Perché torna','la decisione non la prende la testa',B);
-  h+=PG.p(`Il cliente ti dirà che viene per la salute, per la schiena, per dimagrire. Ma la decisione vera la prende il martedì sera, stanco, davanti alla scelta tra venire e restare a casa. In quel momento il ragionamento («so che mi fa bene») pesa poco. Pesa l'associazione automatica che le sessioni precedenti gli hanno lasciato: come si sente all'idea di venire (Brand ed Ekkekakis, 2018).`);
-  h+=PG.p(`Williams e colleghi (2008) hanno misurato quanto piacere provavano dei sedentari durante una sola sessione di intensità moderata. Quel dato prediceva quanta attività fisica avrebbero fatto 6 e 12 mesi dopo.`);
-  h+=PG.p(`Ne viene una posizione precisa: un cliente che esce stremato e contento di «aver dato tutto» ha fatto una buona sessione oggi, e ha messo a rischio quella della settimana prossima.`);
-  h+=`<div class="tappa">Il cliente torna se si ricorda di essere stato bene.</div>`;
+  // ── 1 · COS'È ──
+  h+=PG.open(true)+PG.head('il concetto','Due memorie','cosa è successo e come ci si è sentiti',B);
+  h+=PG.p(`Di ogni esperienza conserviamo due ricordi diversi. La memoria dichiarativa, o razionale, conserva i fatti: cosa è successo, quanto è durato, cosa ci è stato detto. Si richiama volontariamente e si può raccontare. La memoria emotiva conserva un'altra cosa: l'associazione tra una situazione e la sensazione che ha prodotto. Non si richiama, si attiva da sola, e arriva prima del ragionamento (LeDoux, 1996). Per questo si può dimenticare quasi tutto di un'esperienza e ricordare benissimo come ci ha fatto sentire.`);
+  h+=PG.sub('chi decide');
+  h+=PG.p(`Kahneman distingue l'«io che vive» un'esperienza dall'«io che ricorda». Il primo la attraversa momento per momento; il secondo ne conserva un riassunto. Le decisioni future, compresa quella di rifare o no un'esperienza, le prende il secondo. E il riassunto che conserva non è fedele: come si vedrà più avanti, tiene soprattutto il momento più intenso e la fine.`);
+  h+=PG.sub('quando vince');
+  h+=PG.p(`Il ragionamento («so che mi fa bene») richiede energia e controllo. Quando le risorse sono poche, cioè quando la persona è stanca, stressata o ha poco tempo, il ragionamento perde peso e decide l'associazione automatica (Brand ed Ekkekakis, 2018). Sono esattamente le condizioni in cui il cliente decide se venire ad allenarsi.`);
+  h+=`<div class="tappa">Le decisioni le prende l'io che ricorda,<br>non l'io che ha vissuto l'esperienza.</div>`;
   h+=`</div>`;
 
-  // ── 2 · L'INTENSITÀ ──
-  h+=PG.open()+PG.head('la fisiologia','L\'intensità','il piacere dipende dalla soglia, non dal carattere',B);
-  h+=PG.p(`Ekkekakis ha studiato come cambia il piacere al crescere dell'intensità. Sotto la prima soglia la risposta varia da persona a persona: qualcuno si diverte, qualcuno si annoia. Sopra la soglia il piacere cala in quasi tutti, e più si sale più il calo diventa uguale per tutti, perché a quel punto i segnali del corpo (fiato, battito, bruciore) prendono il sopravvento su tutto il resto.`);
-  h+=PG.p(`Nel sedentario la prima soglia arriva presto, spesso già a una camminata veloce (${nlink('steady-state','Aeros')}). Quindi «fargli fare un po' di fatica» lo porta sopra la soglia molto prima di quanto il trainer immagini. Quando un cliente dice che non gli piace allenarsi, spesso non è il carattere: è dove lo stai facendo lavorare.`);
-  h+=`<div class="tappa">L'intensità che scegli è anche il ricordo che lasci.</div>`;
-  h+=`<div class="nota">↳ Non significa non andare mai sopra la soglia: il lavoro sopra soglia serve (${nlink('buffer','Buffer')}). Significa scegliere quando e quanto, sapendo che ha un costo sul ricordo e che quel costo si gestisce con il punto successivo.</div>`;
+  // ── 2 · LA TESI DA SMONTARE ──
+  h+=PG.open()+PG.head('la tesi da smontare','Migliorare non basta','il risultato non fa tornare il cliente',B);
+  h+=PG.p(`Nel lavoro del trainer c'è una convinzione diffusa: se il cliente migliora tornerà, se non migliora se ne andrà. Ma il miglioramento è un dato razionale. Il cliente lo sa, lo vede nei test e lo racconta agli amici, però non è quello che decide il martedì sera, stanco, davanti alla scelta tra venire e restare a casa.`);
+  h+=PG.p(`I dati vanno nella stessa direzione. Nella meta-analisi di Rhodes, Fiala e Conner (2009) l'atteggiamento affettivo verso l'attività fisica («mi piace, mi fa stare bene») è legato al comportamento più di quello strumentale («mi fa bene, mi serve»). Williams e colleghi (2008) hanno misurato il piacere provato da sedentari durante una sola sessione moderata: quel dato prediceva quanta attività avrebbero fatto 6 e 12 mesi dopo.`);
+  h+=PG.p(`Vale anche al contrario. Un cliente che non vede grandi risultati può continuare a venire per anni se in sala sta bene, e uno che migliora può smettere se ogni sessione gli lascia un ricordo pesante.`);
+  h+=`<div class="tappa">Il miglioramento non fa tornare il cliente.<br>Il peggioramento non lo fa andare via.<br><u>Lo fa tornare il ricordo di come si è sentito.</u></div>`;
   h+=`</div>`;
 
-  // ── 3 · PICCO E FINE ──
-  h+=PG.open()+PG.head('la memoria','Picco e fine','la Peak-End Rule',B);
-  h+=PG.p(`Il ricordo di un'esperienza non è la media di quello che si è provato. Kahneman lo ha chiamato <b>Peak-End Rule</b>: si ricordano soprattutto il momento più intenso (il picco) e il modo in cui l'esperienza finisce (la fine), mentre la durata conta pochissimo.`);
-  h+=PG.p(`L'esperimento è del 1993: i partecipanti tenevano una mano in acqua fredda per 60 secondi, e in un'altra prova per 90 secondi, dove gli ultimi 30 erano un po' meno freddi. Quando hanno dovuto scegliere quale prova ripetere, la maggior parte ha scelto quella più lunga: ha sofferto di più, ma è finita meglio. Zenko, Ekkekakis e Ariely (2016) hanno trovato lo stesso nell'esercizio: a parità di lavoro, una sessione con intensità in calo viene ricordata come più piacevole di una con intensità in salita, e il cliente prevede di trovarla più piacevole anche la volta dopo.`);
-  h+=PG.sub('cosa fai in sala');
+  // ── 3 · COME SI SCRIVE IL RICORDO ──
+  h+=PG.open()+PG.head('in sala','Come si scrive il ricordo','intensità, picco e fine',B);
+  h+=PG.sub("l'intensità");
+  h+=PG.p(`Ekkekakis ha studiato come cambia il piacere al crescere dell'intensità. Sotto la prima soglia la risposta varia da persona a persona: qualcuno si diverte, qualcuno si annoia. Sopra la soglia il piacere cala in quasi tutti, perché i segnali del corpo (fiato, battito, bruciore) prendono il sopravvento su tutto il resto. Nel sedentario la prima soglia arriva presto, spesso già a una camminata veloce (${nlink('steady-state','Aeros')}). Quando un cliente dice che non gli piace allenarsi, spesso non è il carattere: è dove lo stai facendo lavorare. E il cliente che esce stremato e contento di «aver dato tutto» ha fatto una buona sessione oggi, ma ha messo a rischio la prossima.`);
+  h+=`<div class="nota">↳ Non significa non andare mai sopra la soglia: il lavoro sopra soglia serve (${nlink('buffer','Buffer')}). Significa scegliere quando e quanto, sapendo che ha un costo sul ricordo e che quel costo si gestisce con la Peak-End Rule.</div>`;
+  h+=PG.sub('la Peak-End Rule');
+  h+=PG.p(`L'io che ricorda non fa la media. Kahneman ha chiamato questo meccanismo <b>Peak-End Rule</b>: di un'esperienza si ricordano soprattutto il momento più intenso (il picco) e il modo in cui finisce (la fine), mentre la durata conta pochissimo. Nel suo esperimento del 1993 i partecipanti tenevano una mano in acqua fredda per 60 secondi e, in un'altra prova, per 90 secondi, con gli ultimi 30 un po' meno freddi. Quando hanno dovuto scegliere quale ripetere, la maggior parte ha scelto la prova più lunga: avevano sofferto di più, ma era finita meglio. Zenko, Ekkekakis e Ariely (2016) hanno trovato lo stesso nell'esercizio: a parità di lavoro, una sessione con intensità in calo viene ricordata come più piacevole di una con intensità in salita.`);
   h+=`<div class="flx"><div class="flx-3">`
     +N(B,'il picco','Mettilo in mezzo, non alla fine.','Il blocco più duro va nella parte centrale della sessione, quando c\'è ancora tempo per scendere.','')
     +N(B,'la fine','Chiudi in discesa.',`L\'ultima parte deve essere più facile e deve riuscire. Il ${nlink('warmup-cooldown','cooldown')} non è un recupero facoltativo: è la parte che il cliente si porta a casa.`,'')
@@ -5244,13 +5248,13 @@ function renderMemoria(){
   h+=`</div>`;
 
   // ── 4 · CHI SCEGLIE ──
-  h+=PG.open()+PG.head("l'arrivo",'Chi sceglie','l\'intensità scelta dal cliente pesa meno',B);
-  h+=PG.p(`Ekkekakis e Lind (2006) hanno fatto camminare donne sedentarie in sovrappeso prima a un'intensità scelta da loro, poi a un'intensità imposta di appena il 10% più alta. Con l'intensità imposta il piacere calava e la fatica percepita saliva, anche se la differenza di lavoro era minima. Lo stesso sforzo pesa meno quando è il cliente a sceglierlo.`);
-  h+=PG.p(`È la base fisiologica di ${plink('open-floor','Open')} e ${plink('self','Self')}: il cliente sceglie ripetizioni e fatica, e il ricordo che si porta via è suo. Vale anche per tutto il resto della sessione, compreso il modo in cui viene corretto. Il cliente non ricorda le indicazioni che gli hai dato: ricorda come si è sentito mentre gliele davi (${NT}).`);
+  h+=PG.open()+PG.head("l'arrivo",'Chi sceglie','lo sforzo scelto pesa meno di quello imposto',B);
+  h+=PG.p(`Ekkekakis e Lind (2006) hanno fatto camminare donne sedentarie in sovrappeso prima a un'intensità scelta da loro, poi a un'intensità imposta di appena il 10% più alta. Con l'intensità imposta il piacere calava e la fatica percepita saliva, anche se la differenza di lavoro era minima.`);
+  h+=PG.p(`È la base fisiologica di ${plink('open-floor','Open')} e ${plink('self','Self')}: il cliente sceglie ripetizioni e fatica, e il ricordo che si porta via è suo. Vale per tutta la sessione, compreso il modo in cui viene corretto: il cliente non ricorda le indicazioni che gli hai dato, ricorda come si è sentito mentre gliele davi (${NT}).`);
   h+=`<div class="tappa">Ogni sessione ha due risultati: l'adattamento e il ricordo.<br>Il primo lo costruisci in mesi, il secondo decide se ci sarà la prossima volta.</div>`;
   h+=`</div>`;
 
-  h+=`<div class="com-fonti">Brand R., Ekkekakis P. (2018) Ger J Exerc Sport Res — teoria affettivo-riflessiva · Williams D.M. et al. (2008) Psychol Sport Exerc — risposta affettiva e attività a 6 e 12 mesi · Ekkekakis P. (2003) Cogn Emot — teoria dual-mode · Kahneman D. et al. (1993) Psychol Sci — Peak-End Rule · Zenko Z., Ekkekakis P., Ariely D. (2016) J Sport Exerc Psychol · Ekkekakis P., Lind E. (2006) Int J Obes — intensità scelta e imposta</div>`;
+  h+=`<div class="com-fonti">LeDoux J. (1996) The Emotional Brain — memoria emotiva e dichiarativa · Kahneman D., Riis J. (2005) — io che vive e io che ricorda · Brand R., Ekkekakis P. (2018) Ger J Exerc Sport Res — teoria affettivo-riflessiva · Rhodes R.E., Fiala B., Conner M. (2009) Ann Behav Med — atteggiamento affettivo e strumentale · Williams D.M. et al. (2008) Psychol Sport Exerc · Ekkekakis P. (2003) Cogn Emot — teoria dual-mode · Kahneman D. et al. (1993) Psychol Sci — Peak-End Rule · Zenko Z., Ekkekakis P., Ariely D. (2016) J Sport Exerc Psychol · Ekkekakis P., Lind E. (2006) Int J Obes</div>`;
   h+=`</div></div>`;
   return h;
 }
