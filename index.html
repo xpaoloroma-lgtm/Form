@@ -930,6 +930,71 @@ body::before{
 .flusso-r b{font-size:14px;font-weight:600;text-align:right;}
 .flusso-leg{display:flex;gap:18px;justify-content:flex-end;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
 @media(max-width:700px){.flusso-r{grid-template-columns:1fr 36px;}.flusso-r span{grid-column:1/3;}}
+
+/* ── MONDI: Fisiologia / Meccanica ── */
+body.w-mec .w-fis{display:none!important}
+body:not(.w-mec) .w-mec{display:none!important}
+#cells-panel .panel-header{justify-content:space-between}
+.wsw{display:flex;gap:0;border:1px solid rgba(200,185,140,0.18);border-radius:2px;overflow:hidden}
+.wsw button{background:none;border:none;cursor:pointer;font-family:'Exo 2',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(200,185,140,0.38);padding:6px 11px;transition:all .15s}
+.wsw button+button{border-left:1px solid rgba(200,185,140,0.14)}
+.wsw button:hover{color:rgba(225,210,165,0.75)}
+.wsw button.on{color:rgba(235,222,185,0.98);background:rgba(200,185,140,0.10)}
+.tst{border:1px solid rgba(180,195,210,0.09);border-left:3px solid rgba(90,175,170,0.75);background:rgba(0,0,0,0.14);border-radius:2px;padding:16px 20px 8px;margin:0 0 22px}
+.tst-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+.tst-n{font-size:18px;font-weight:600;letter-spacing:1px;color:rgba(232,238,242,0.97)}
+.tst-s{font-size:13px;font-weight:300;font-style:italic;color:rgba(200,212,222,0.55)}
+.tst-r{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:9px 0;border-top:1px solid rgba(180,195,210,0.06)}
+.tst-h+.tst-r{border-top:none}
+.tst-l{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(150,200,195,0.72);padding-top:3px}
+.tst-x{font-size:15px;font-weight:300;line-height:1.7;color:rgba(215,225,234,0.92)}
+.tst-x ul{margin:0;padding-left:18px}.tst-x li{margin:3px 0}
+.lvl{border:1px solid rgba(180,195,210,0.09);border-left:3px solid rgba(185,192,95,0.8);background:rgba(0,0,0,0.14);border-radius:2px;padding:16px 20px 8px}
+.lvl-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.lvl-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid rgba(185,192,95,0.7);color:rgba(215,220,140,0.95);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lvl-t{font-size:18px;font-weight:600;letter-spacing:1px;color:rgba(232,238,242,0.97)}
+.lvl-c{font-size:16px;font-weight:400;line-height:1.6;color:rgba(232,236,222,0.95);margin:0 0 8px}
+.lvl .tst-l{color:rgba(205,210,150,0.72)}
+.lvl-k{font-size:13px;font-style:italic;font-weight:300;color:rgba(215,220,170,0.75);border-top:1px solid rgba(180,195,210,0.06);padding:9px 0}
+.mtab-w{overflow-x:auto;margin:0 0 26px}
+.mtab{border-collapse:collapse;width:100%;font-size:13.5px;font-weight:300;color:rgba(215,225,234,0.92)}
+.mtab th{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(150,200,195,0.75);text-align:center;padding:8px 6px;border-bottom:1px solid rgba(180,195,210,0.12)}
+.mtab td{padding:8px 8px;border-bottom:1px solid rgba(180,195,210,0.06);text-align:center}
+.mtab td:first-child{text-align:left;color:rgba(230,236,240,0.95)}
+.mtab-d td:last-child{text-align:left;font-size:13px;color:rgba(200,212,222,0.72)}
+.t-r{background:rgba(220,110,90,0.18);color:rgba(245,190,175,0.98)!important}
+.t-i{background:rgba(110,160,220,0.16);color:rgba(185,210,245,0.98)!important}
+.t-v{color:rgba(200,210,220,0.55)!important;font-style:italic}
+.t-p{color:rgba(160,215,150,0.98)!important;white-space:nowrap}
+.t-m{color:rgba(235,175,110,0.98)!important;white-space:nowrap}
+.hb{margin:4px 0 24px}
+.hb-r{display:grid;grid-template-columns:210px 1fr 44px;align-items:center;gap:12px;padding:5px 0}
+.hb-l{font-size:13.5px;font-weight:300;color:rgba(215,225,234,0.9)}
+.hb-b{height:10px;background:rgba(255,255,255,0.04);border-radius:1px;overflow:hidden}
+.hb-b i{display:block;height:100%;opacity:.8}
+.hb-v{font-size:13px;font-weight:600;color:rgba(232,226,200,0.95);text-align:right}
+.hb-u{font-size:11px;font-weight:300;color:rgba(190,200,212,0.5);text-align:right;margin-top:4px}
+.mp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 14px}
+.mp-col{border:1px solid rgba(180,195,210,0.09);border-top:2px solid var(--c);background:rgba(0,0,0,0.14);border-radius:2px;padding:12px 10px;cursor:pointer;transition:background .15s}
+.mp-col:hover{background:rgba(255,255,255,0.03)}
+.mp-t{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--c);text-align:center;margin-bottom:10px}
+.mp-a{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed rgba(180,195,210,0.12)}
+.mp-a span{font-size:10.5px;font-weight:300;color:rgba(150,200,195,0.9);border:1px solid rgba(90,175,170,0.28);border-radius:2px;padding:2px 6px}
+.mp-l{display:flex;flex-direction:column;align-items:stretch}
+.mp-b{font-size:12.5px;font-weight:400;color:rgba(228,234,240,0.94);border:1px solid var(--c);border-radius:2px;padding:7px 6px;text-align:center;line-height:1.3}
+.mp-b i{display:block;font-style:normal;font-size:9.5px;letter-spacing:2px;color:var(--c);opacity:.8;margin-bottom:2px}
+.mp-ar{align-self:center;width:1px;height:12px;background:rgba(200,210,220,0.25)}
+@media (max-width:700px){
+  .tst,.lvl{padding:14px 14px 6px}
+  .tst-r{grid-template-columns:1fr;gap:4px}
+  .mp{grid-template-columns:1fr 1fr}
+  .hb-r{grid-template-columns:1fr 70px 40px}
+  #detail-panel .mtab{min-width:520px;max-width:none}
+  #detail-panel .mtab-d{min-width:600px}
+  .wsw button{padding:6px 9px;letter-spacing:2px}
+}
+
+.com-fonti a,.nota a{color:inherit;text-decoration:underline;text-decoration-color:rgba(200,210,220,0.3)}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
 @media(max-width:700px){
   .com-idea{font-size:18px;padding:20px 12px 24px;}
@@ -1244,7 +1309,7 @@ document.addEventListener('keydown',function(e){
 
 <div id="cells-panel">
   <div class="panel-header">
-    <span class="mob-title" style="cursor:default;user-select:none;">Fisiologia</span>
+    <div class="wsw"><button data-w="fis" class="on" onclick="setWorld('fis')">Fisiologia</button><button data-w="mec" onclick="setWorld('mec')">Meccanica</button></div>
     <div class="panel-header-right">
       <button id="bib-btn" style="display:none" onclick="document.getElementById('bib-modal').style.display='block'">Bib</button>
     </div>
@@ -1252,35 +1317,48 @@ document.addEventListener('keydown',function(e){
   <div class="cells-grid" id="cells-grid"></div>
   <div id="mob-legend" style="padding:12px 16px 16px;border-top:1px solid rgba(180,195,210,0.05);flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;">
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(190,145,55,0.55);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(190,145,55,0.55);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(190,145,55,0.55);box-shadow:0 0 5px rgba(190,145,55,0.35);"></span>Basi teoriche
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(88,148,100,0.60);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(88,148,100,0.60);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(88,148,100,0.60);box-shadow:0 0 5px rgba(88,148,100,0.35);"></span>Adattamento
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(132,98,165,0.58);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(132,98,165,0.58);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(132,98,165,0.58);box-shadow:0 0 5px rgba(132,98,165,0.32);"></span>Lettura
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(85,128,178,0.58);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(85,128,178,0.58);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(85,128,178,0.58);box-shadow:0 0 5px rgba(85,128,178,0.30);"></span>Psicofisiologia
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(138,150,162,0.45);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(138,150,162,0.45);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(138,150,162,0.45);"></span>Operatività
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(205,130,110,0.62);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(205,130,110,0.62);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(205,130,110,0.62);box-shadow:0 0 5px rgba(205,130,110,0.35);"></span>Comunicazione
     </span>
 
-    <span style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(210,218,225,0.45);">
+    <span class="w-fis" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(210,218,225,0.45);">
       <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(215,222,228,0.45);border:1px dashed rgba(215,222,228,0.18);"></span>Neutrali
     </span>
 
-  </div>
+  
+    <span class="w-mec" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(200,160,80,0.62);">
+      <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(200,160,80,0.62);"></span>Basi
+    </span>
+    <span class="w-mec" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(90,175,170,0.62);">
+      <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(90,175,170,0.62);"></span>Test analitici
+    </span>
+    <span class="w-mec" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(185,192,95,0.62);">
+      <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(185,192,95,0.62);"></span>Test funzionali
+    </span>
+    <span class="w-mec" style="display:flex;align-items:center;gap:7px;font-family:'Exo 2',sans-serif;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(210,218,225,0.45);">
+      <span style="flex-shrink:0;display:inline-block;width:18px;height:2px;border-radius:1px;background:rgba(210,218,225,0.45);"></span>Mappa
+    </span>
+</div>
 </div>
 
 <div id="dp-edge-glow"><div id="dp-edge-line"></div></div>
@@ -1292,7 +1370,7 @@ document.addEventListener('keydown',function(e){
     <div id="mob-led-line"></div>
     <button id="mob-back">
       <span id="mob-back-arrow">←</span>
-      fisiologia
+      <span id="mob-back-w">fisiologia</span>
       <span id="mob-node-name"></span>
     </button>
   </div>
@@ -1336,6 +1414,18 @@ const nodes=[
 {id:'governor',name:'Central Governor',practicality:8,description:'',connections:[]},
 {id:'sna',name:'Sistema Nervoso Autonomo',practicality:7,description:'Simpatico e parasimpatico sono stati fisiologici reali, non metafore. Il sedentario cronico arriva spesso già in attivazione simpatica, con cortisolo alto, bassa variabilità della frequenza cardiaca e sonno frammentato. In questo stato il recupero, l\'adattamento e l\'apprendimento dei movimenti sono ridotti ancora prima di cominciare.',connections:[]},
 {id:'motivazione',name:'Motivazione e Autonomia',practicality:7,description:'La dopamina dell\'esercizio agisce sugli stessi recettori della droga, ed è lo stesso meccanismo, non una metafora. Viene rilasciata in anticipo, prima della sessione e non dopo. Chi si allena da anni e si ferma sente fisicamente la mancanza, perché il cervello ha imparato ad aspettarsi quello stimolo e lo cerca.\n\nAl sedentario non manca la volontà: gli manca un sistema dopaminergico già sviluppato dall\'esercizio.',connections:[]}];
+const MEC_NODES=[
+{id:'m-mappa',name:'Mappa dei test',practicality:6,world:'mec',description:'',connections:[]},
+{id:'m-basi',name:'Basi del movimento',practicality:5,world:'mec',description:'',connections:[]},
+{id:'m-spalla',name:'Spalla · analitici',practicality:6,world:'mec',description:'',connections:[]},
+{id:'m-tronco',name:'Tronco · analitici',practicality:6,world:'mec',description:'',connections:[]},
+{id:'m-arto',name:'Anca e piede · analitici',practicality:6,world:'mec',description:'',connections:[]},
+{id:'f-core',name:'Core',practicality:8,world:'mec',description:'',connections:[]},
+{id:'f-spalla',name:'Spalla',practicality:8,world:'mec',description:'',connections:[]},
+{id:'f-squat',name:'Squat',practicality:8,world:'mec',description:'',connections:[]},
+{id:'f-lunge',name:'Lunge',practicality:8,world:'mec',description:'',connections:[]},
+{id:'f-hinge',name:'Hip Hinge',practicality:8,world:'mec',description:'',connections:[]}];
+nodes.push(...MEC_NODES);
 const nodeExtras={
 'steady-state':{meccanismo:'FC, VO₂ e lattato si stabilizzano quando la produzione di H⁺ e lattato è uguale alla clearance. Richiede intensità sotto la prima soglia ventilatoria (VT1) e almeno 2-3 minuti di lavoro costante per stabilizzarsi. Sopra VT1 l\'equilibrio non è raggiungibile.',pt:'Circuiti con recupero troppo brevi non raggiungono mai lo steady state — ogni stazione riparte con un debito dal precedente. È una scelta di design, non un problema da correggere.',takeaway:'Il talk test è lo strumento: se il cliente riesce a parlare in frasi complete è sotto VT1. Se fa fatica a completare le frasi è a VT1 o appena sopra. Se non riesce è sopra VT2.'},'buffer':{meccanismo:'Sedentario ~164 mmol, allenato ~194 mmol (+18%). Il buffer si satura per 2 percorsi indipendenti che si sommano.\n\nPercorso 1 — produzione metabolica: via glicolitica produce H⁺ proporzionale al carico, accelerata se il crossover è a ~45% VO₂max.\n\nPercorso 2 — ventilazione compromessa: quando il governor sequestra il diaframma per stabilizzazione, la CO₂ non viene esalata → si accumula acido carbonico (CO₂+H₂O→H₂CO₃) → il buffer bicarbonato viene consumato per tamponare CO₂, non H⁺ glicolitico → il tetto effettivo scende senza che l\'intensità lo giustifichi.\n\nI 2 percorsi si sommano: più H⁺ metabolico → più rigidità protettiva → più CO₂ trattenuta → meno buffer disponibile → H⁺ sale ancora più veloce.',pt:'Insegnare la respirazione nelle prime settimane vale più di qualsiasi correzione tecnica: è l\'unico modo per aprire il percorso 2. Un cliente che trattiene il respiro sotto carico non sta sbagliando la tecnica — il suo governor ha deciso che stabilizzare è più urgente che ventilare. Il lavoro sul buffer ha senso solo se il diaframma è libero di lavorare: senza apertura del percorso ventilatorio, il buffer si satura comunque.'},'lactate-shuttle':{meccanismo:'Fibre lente locali (50%), altri muscoli attivi (20%), cuore (20%), fegato/ciclo di Cori (10%). Il cuore preferisce il lattato al glucosio durante l\'esercizio. La clearance dipende dalla densità capillare e dal numero di consumer attivi.',pt:'Stesso distretto consecutivo = accumulo locale rapido, H⁺ satura il buffer, cedimento precoce. Cambio distretto = clearance attiva nel riposo funzionale, volume totale più alto. La sequenza è una scelta metabolica, non estetica.',takeaway:'La capillarizzazione è l\'infrastruttura del lattate shuttle. Il sedentario ha -20-40% di densità capillare: il lattato resta più a lungo nel muscolo prima di essere smaltito. Questo è il motivo principale per cui la base aerobica migliora la qualità del lavoro di forza.'},'capillarizzazione':{meccanismo:'+20-40% di densità capillare in 8-12 settimane di lavoro aerobico a bassa intensità. Ogni nuovo capillare = più scambio O₂, più clearance locale del lattato. Cala del 10-15% in 2-4 settimane di stop.',pt:'Il volume aerobico nelle prime settimane costruisce l\'infrastruttura che permette lavori più intensi in futuro. Non è allenamento facile — è costruzione di rete. Si perde in due settimane di inattività.',takeaway:'La capillarizzazione è il sistema di consegna O₂ e smaltimento metaboliti. Si costruisce principalmente con volume a bassa intensità. I capillari si perdono in fretta (2-4 settimane) — la consistenza è cruciale.'},'base-aerobica':{meccanismo:'Adattamenti paralleli: capillarizzazione, densità mitocondriale, stroke volume, shift del crossover. Tempi: 4-8 settimane per i primi misurabili, 12-16 per base solida.',pt:'La base aerobica è il prerequisito di tutto il resto. Un benchmark aerobico senza base è solo test dello stato corrente. La prep costruisce la base prima di comprimere i rest e aumentare il carico.',takeaway:'La base non si costruisce in fretta. 8-12 settimane per le prime tracce misurabili, 3-6 mesi per una fondazione solida. I principianti abbandonano prima che gli adattamenti avvengano — il tuo lavoro è tenerli in zona e mostrare i piccoli segnali di progresso.'},'recupero-epoc':{meccanismo:'Ripristino PCr — fosfocreatina — (35% del totale EPOC, ~3 min), riossigenazione mioglobina/Hb, clearance lattato (20%, 30-60 min), ritorno temperatura corporea (25%, ~2h), normalizzazione ormonale e cardiorespiratoria. L\'EPOC dura ore solo sopra 70% VO₂max per ≥50 min — sotto quella soglia si risolve in 20-60 min.',pt:'Un EPOC misurabile richiede intensità che il sedentario spesso non raggiunge nelle prime settimane. Il vero moltiplicatore dell\'adattamento è il sonno: una notte di privazione riduce la sintesi proteica del 18% (Lamon 2021).',takeaway:'Sonno e gestione del cortisolo cronico impattano l\'adattamento più di qualsiasi manipolazione dei volumi di allenamento. Covassin 2022: 3 settimane a 4h di sonno = +11% grasso viscerale, non reversibile con il sonno di recupero.'},'detraining':{meccanismo:'Gerarchia di perdita: enzimi mitocondriali −50% in 1 sett → VO₂max −3.7–4.7% in 2 sett → massa muscolare (stabile fino a 3 sett) → forza massimale (stabile fino a 3-4 sett) → capillari (stabili ~84 giorni, Coyle 1984) → myonuclei/epigenetica (permanenti). L\'aerobico si perde per primo, la struttura per ultima.',pt:'Il cliente che torna dopo 10 giorni ha perso aerobico ma non forza neurale — manca il fiato, non la tecnica. Il rientro parte dal ripristino del VO₂max, non dal carico. La gerarchia di perdita è anche la gerarchia di rientro: base aerobica prima, carico dopo.'},'densita':{meccanismo:'La densità (lavoro/tempo) determina il profilo metabolico indipendentemente dal volume totale. 20 squat in 2 min = glicolitico. 20 squat in 8 min con recupero = fosfagenico. Stesso volume, stimolo diverso.',pt:'Non quante rep ma quante rep per unità di tempo con quale recupero. Due circuiti identici a livello di volume totale possono avere profili metabolici completamente diversi.',takeaway:'Bassa per forza e tecnica, media per ipertrofia, alta per metabolico. I principianti tollerano meno densità — i loro τ di recupero sono più lenti e la qualità tecnica crolla prima.'},'guadagni-neurali':{meccanismo:'Settimane 1-4: aumento reclutamento unità motorie, riduzione inibizione reciproca, miglioramento coordinazione. Forza +10-20% senza ipertrofia misurabile — il muscolo non è cresciuto.',pt:'I miglioramenti rapidi delle prime settimane sono neurali, non strutturali. Non aumentare il carico troppo presto — il connettivo non ha tenuto il passo. La finestra di vulnerabilità è settimane 3-12.'},'timing':{meccanismo:'Governor: 4-6 sessioni. Neurale: 2-4w primi guadagni, 12-24w per maturità. Volume plasmatico: 1-2w. Capillari/mitocondri: 4-8w. Muscolare: ipertrofia reale da settimana 3+, visibile a 8-12w. Connettivo: nessun cambiamento prima di 6-8w, completo in 12-24w. Potenza: derivata da N×M — emerge solo quando entrambi sono stabiliti. Floor permanenti: mionuclei e pattern motori non regrediscono.',pt:'Non comprimere le fasi ignorando la gerarchia. La forza neurale crescerà prima del connettivo — questa asimmetria è la causa principale degli infortuni. La potenza non si allena prima che neurale e muscolare siano maturi. Al rientro dopo stop: il muscolo regge, il tendine no — la differenza nei tempi di recupero tra i due è la causa principale degli infortuni al rientro.',takeaway:'Non tutti gli adattamenti hanno lo stesso timing. Neurale arriva in settimane, connettivo in mesi. RFD (Rate of Force Development &mdash; la velocit&agrave; con cui il muscolo genera forza: non quanto forte, ma quanto in fretta) e readiness neurale si perdono in 1-2 settimane, muscolo e aerobico resistono settimane-mesi. Floor permanenti: mionuclei (Cumming 2024) e pattern motori (Schaal 2004) non regrediscono — ogni cliente allenato in passato ha un vantaggio strutturale reale. Il connettivo è l\'unica eccezione inversa: rigidezza tendinea quasi a riferimento in 4-8 settimane di stop. Questa forbice è la causa principale degli infortuni al rientro.'},'warmup-cooldown':{meccanismo:'+1°C di temperatura muscolare = +2-5% potenza, cinetica O₂ accelerata, viscosità tissutale ridotta, SNC attivato. Il cooldown facilita clearance del lattato e determina la fine della Peak-End Rule.',pt:'Il warm-up accorcia il deficit iniziale della cinetica O₂ — un circuito partito freddo ha i primi 2-3 minuti sistematicamente peggiori. Il cooldown determina come il cliente ricorderà la sessione: chiudi bene.',takeaway:'Il warm-up è preparazione reale: alza la temperatura (+1°C = +2-5% potenza), accelera la cinetica O₂, attiva il SNC. Deve essere progressivo: generale → specifico → attivazione. No stretching statico prima — riduce la forza. Il cooldown è più rituale che fisiologico: non previene i DOMS, non accelera il recupero. Il suo valore reale è psicologico e di transizione.'},'controindicazioni':{meccanismo:'7 condizioni critiche: ipertensione non compensata, diabete in terapia, asma da sforzo, statine (rabdomiolisi), gravidanza, infezione/febbre recente, beta-bloccanti (dissociazione FC-sforzo percepito).',pt:'Il certificato medico non agonistico non filtra queste condizioni. Screening prima della prima sessione. Beta-bloccanti: FC e percezione dello sforzo sono dissociati — non puoi usare la FC come guida al dosaggio.',takeaway:'Non sei un medico, e non devi esserlo. Devi sapere 7 cose: beta-bloccanti → ignora la FC; statine → primo mese piano; diabete → monitora la glicemia; asma → attenzione ai circuiti ad alta intensità; ipertensione → no isometria intensa; gravidanza → protocollo specifico; infezione/febbre → stop.'},'emodinamica':{meccanismo:'Cambio stazione: il distretto precedente mantiene il flusso per 30-60s, il nuovo parte mal perfuso. Con rest da 30s la competizione per la gittata cardiaca è massima. Dopo 20 min arriva il drift cardiovascolare.',pt:'Alternare distretti (upper/lower) non è solo varietà — è gestione del flusso ematico. Stesso distretto consecutivo = clearance locale dimezzata. Il drift negli ultimi round rende i rest meno efficaci: programmalo.',takeaway:'Prima di costruire qualsiasi sequenza: disegna dove va il sangue in ogni stazione. Occlusione, clearance, respiro compromesso, flusso libero — sono 4 stati diversi con conseguenze opposte. L\'upper-lower non è una regola, è una conseguenza del flusso.'},'respirazione':{meccanismo:'Il diaframma ha 2 funzioni: stabilizza la colonna vertebrale aumentando la pressione intra-addominale (IAP) e ventila i polmoni. Il SNC sceglie sempre la stabilizzazione perché il danno strutturale da caduta è catastrofico e irreversibile, mentre la riduzione ventilatoria è gestibile in secondi (Hodges & Gandevia 2001).\n\nLa catena a valle: diaframma sequestrato per IAP → ventilazione sugli accessori → volume tidale ridotto → CO₂ non esalata → buffer bicarbonato non si rigenera → lattato non clearato → H⁺ sale → governor legge come nuova minaccia → più stabilizzazione → loop chiuso.',pt:'Il cedimento alla stazione dopo il plank non è quella stazione a essere troppo dura — è il debito accumulato prima. I miglioramenti rapidi nelle prime 4-8 sessioni non sono adattamento metabolico: è il governor che impara che quella postura è sicura e allenta il sequestro diaframmatico. La sequenza degli esercizi è anche una sequenza di quando il diaframma è libero di ventilare.',takeaway:'In ogni esercizio con il core sotto carico: chi vince, il bracing o la ventilazione? Se vince il bracing, pianifica il recupero respiratorio nella stazione DOPO. La competizione respiratoria non si risolve durante l\'esercizio — si gestisce nella sequenza.'},'governor':{meccanismo:'Il cervello frena la produzione di forza prima che si raggiunga un deficit reale (Tucker 2009, Noakes). Esistono 2 trigger distinti.\n\nTrigger intensità: FC alta, acidosi, temperatura — il freno riduce il reclutamento muscolare del 5-15% prima dell\'esaurimento reale.\n\nTrigger posturale: carico non familiare, posizione instabile — il governor sceglie attivamente la stabilizzazione diaframmatica sulla ventilazione perché il danno da caduta è irreversibile. Il secondo trigger è quello dominante nel sedentario: si attiva anche a bassa intensità, solo per la novità del carico o della posizione.',pt:'I miglioramenti rapidi delle prime 4-6 sessioni sono calibrazione del trigger posturale, non adattamento fisiologico. Non comprimere il dosaggio in questa fase. Lavorare su posture familiari a carico basso non è andare piano — è abbassare la soglia dell\'innesco posturale così il diaframma possa ventilare mentre stabilizza.',takeaway:'Il governor non è un ostacolo da forzare — è un sistema di sicurezza da calibrare gradualmente. Le prime 4-6 sessioni sono apprendimento, non adattamento. Il Sandbox è il contesto in cui avviene la calibrazione del governor nelle prime 4-6 sessioni.'},'connettivo':{meccanismo:'Rigidezza tendinea non cambia prima della settimana 8-12 (Kubo 2010). La forza muscolare cresce in parallelo: il cliente esprime forza che i tendini non tollerano ancora. Finestra di vulnerabilità: settimane 3-12.',pt:'Con carico >20% del peso corporeo la progressione va costruita sui tempi del connettivo, non del muscolo. Un sovrappeso che fa Air Squat ha già un carico significativo sui tendini — BW non è sinonimo di sicuro.',takeaway:'Il connettivo è il tetto della velocità del programma. Pianifica con 12-24 settimane di orizzonte per i carichi target. Quando il cliente si sente pronto, usa quel segnale come indicatore che il connettivo è il bottleneck corrente — non come semaforo verde per aumentare il carico.'},'ipertrofia':{meccanismo:'Tensione meccanica → segnale di costruzione miofibrillare attivo 18-24h. Ma quel segnale richiede un ambiente chimico stabile: l\'acidosi da buffer saturo lo spegne. Il sedentario satura il buffer prima (crossover a ~45% VO₂max, meno carnosina, meno capillari) — la finestra anabolica è fisicamente più corta.\n\nNelle prime ~10 sessioni il danno strutturale è massimo, e la sintesi proteica disponibile va alla riparazione, non all\'accrescimento. L\'aumento di sezione visibile in questa fase è edema.\n\nLa correlazione tra sintesi proteica e crescita reale compare alla sessione ~10 e diventa solida alla ~18 (Damas). I guadagni di forza nelle prime 4-6 settimane sono neurali: il muscolo non è cresciuto, il SNC è diventato più efficiente nel reclutare ciò che c\'era già. GH picca nel sonno profondo — senza recupero quel segnale viene sprecato.',pt:'L\'ipertrofia non è l\'obiettivo delle prime 10 sessioni — è il risultato naturale delle sessioni 10-18+ se le precedenti non hanno accumulato danno eccessivo.\n\nIl PT che spinge carico e densità nelle prime settimane non accelera l\'ipertrofia: sposta le risorse proteiche verso la riparazione e riduce la finestra anabolica.\n\nLa domanda operativa non è "quanto sta crescendo" ma "quante sessioni ha completato senza dolore nei 2 giorni successivi" — quello è il marker che il repeated bout effect si sta stabilendo (il fenomeno per cui ripetizioni dello stesso esercizio producono progressivamente meno danno muscolare: il tessuto impara a gestire quello stress specifico).\n\nSotto 2x/settimana la sintesi proteica non viene mantenuta tra le sessioni. Il divario muscolo/connettivo nelle settimane 3-12 è la finestra infortuni: il muscolo cresce più veloce del tendine.'},'interocezione':{meccanismo:'Afferenze muscolari, chemorecettori CO₂/O₂, FC, temperatura cutanea convergono sull\'insula corticale. Il governor legge questi segnali per stimare il rischio e regolare il drive muscolare. Il sedentario non ha un database di esperienze — quegli stati fisiologici sono sconosciuti, quindi vengono letti come pericolo. La fatica percepita allo stesso %VO₂max è più alta nel sedentario non per sforzo reale ma per assenza di riferimenti. Con esposizioni ripetute sicure il cervello costruisce l\'archivio e discrimina sforzo da emergenza (Tucker 2009).',pt:'Il sedentario percepisce le prime sessioni come molto più faticose di quanto siano. Il Talk Test nelle fasi iniziali è più affidabile di qualsiasi scala numerica. I miglioramenti rapidi nelle prime sessioni non sono adattamento fisiologico: è l\'interocezione che si calibra e il governor che allenta il freno. Non confondere questa calibrazione con fitness reale e non aumentare il carico in quella finestra.'},'tre-muri':{meccanismo:'Cinque segnali fisiologici normali che il sedentario non sa ancora leggere: sudore, fiato corto, FC alta, bruciore muscolare e DOMS. I primi tre arrivano insieme durante la sessione. Il quarto si aggiunge quando l\'intensità supera la soglia glicolitica. Il quinto arriva dopo, nelle ore e giorni successivi. Insieme costruiscono un profilo che il cervello non sa distinguere dall\'emergenza.',pt:'Non rispondere al disagio rimuovendo lo stimolo — lo rinforza. Riconoscere la sensazione senza toglierla è l\'intervento. Ogni volta che salvi il cliente da una sensazione normale, comunichi che era un problema.',takeaway:'I 5 muri diventano segnali familiari solo attraverso l\'esposizione ripetuta in contesto sicuro — non attraverso la spiegazione, non attraverso la rimozione. Il Sandbox è il contesto. Il PT non deve salvare — deve stare.'},
 'sandbox':{meccanismo:'Il Sandbox è uno spazio di esposizione sicura e ripetuta: il sedentario incontra stati fisiologici nuovi in un contesto dove il danno è impossibile. Il governor si calibra, l\'interocezione si sviluppa, i circuiti dopaminergici si costruiscono.',pt:'I vincoli del Sandbox (protocolli, sequenze, regole) non servono a dirigere il risultato — servono a rendere l\'esperienza leggibile. Il cliente non deve capire cosa sta costruendo. Deve solo tornare.'},'sna':{meccanismo:'Simpatico: mobilizzazione (FC alta, cortisolo, glucosio), inibisce digestione e recupero. Parasimpatico: ripristino (FC bassa, HRV alta &mdash; HRV: Heart Rate Variability, la variabilit&agrave; dell\'intervallo tra i battiti, GH, sintesi proteica). Non sono stati on/off — sono un continuum. Il sedentario cronico con stress elevato, sonno scarso e inattività ha la bilancia cronicamente spostata verso il simpatico.',pt:'Prima di leggere la prestazione, leggi lo stato autonomico. Un cliente con HRV mattutina cronicamente bassa, FC a riposo elevata e sonno disturbato non ha un problema di allenamento — ha un problema di sistema. Aumentare il volume in quello stato non accelera l\'adattamento: lo blocca.',takeaway:'Lo stato autonomico è il contesto in cui avviene ogni adattamento. Il parasimpatico non è "relax" — è il sistema che costruisce. Senza di esso l\'allenamento è solo stress accumulato.'},
@@ -1349,10 +1439,10 @@ const grid=document.getElementById('cells-grid');
 let activeCell=null;
 
 // sort P10→P1 descending; Situazione appended separately at bottom
-[...nodes].filter(n=>n.id!=='situazione' && !['memoria','triangolo'].includes(n.id)).sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
+[...nodes].filter(n=>n.world!=='mec' && n.id!=='situazione' && !['memoria','triangolo'].includes(n.id)).sort((a,b)=>b.practicality-a.practicality).forEach((node,idx)=>{
   const cell=document.createElement('div');
   const isOther = node.id !== 'situazione';
-  cell.className='node-cell';
+  cell.className='node-cell w-fis';
   cell.dataset.id=node.id;
   const num=String(idx+1).padStart(2,'0'); const pWidth=Math.round((node.practicality/10)*100); cell.innerHTML=`<div class="node-cell-scan"></div><div class="node-cell-num">${num}</div><div class="node-cell-name" data-text="${node.name}">${node.name}</div><div class="node-cell-led"></div><div class="node-cell-prac-bar" style="width:${pWidth}%"></div>`;
   if(node.id==='sandbox'){
@@ -1366,7 +1456,7 @@ let activeCell=null;
   if(node.id==='comunicazione'){
     ['memoria','triangolo'].forEach(cid=>{
       const sub=document.createElement('div');
-      sub.className='sandbox-sub com-sub';
+      sub.className='sandbox-sub com-sub w-fis';
       sub.dataset.id=cid;
       sub.dataset.catLed='rgba(205,130,110,0.58)';
       sub.innerHTML=`<span class="sandbox-sub-name">${nodeMap[cid].name}</span><div class="sandbox-sub-led"></div>`;
@@ -1384,7 +1474,7 @@ let activeCell=null;
     ];
     sandboxFormats.forEach(fmt=>{
       const sub=document.createElement('div');
-      sub.className='sandbox-sub';
+      sub.className='sandbox-sub w-fis';
       sub.dataset.fmt=fmt.id;
       const badge=fmt.group?`<span class="sandbox-sub-badge">gruppo</span>`:'';
       sub.innerHTML=`<span class="sandbox-sub-name">${fmt.name}${badge}</span><div class="sandbox-sub-led"></div>`;
@@ -1392,6 +1482,16 @@ let activeCell=null;
       grid.appendChild(sub);
     });
   }
+});
+// Celle del mondo Meccanica, nell'ordine del percorso
+MEC_NODES.forEach((node,idx)=>{
+  const cell=document.createElement('div');
+  cell.className='node-cell w-mec';
+  cell.dataset.id=node.id;
+  const num=String(idx+1).padStart(2,'0'); const pWidth=Math.round((node.practicality/10)*100);
+  cell.innerHTML=`<div class="node-cell-scan"></div><div class="node-cell-num">${num}</div><div class="node-cell-name" data-text="${node.name}">${node.name}</div><div class="node-cell-led"></div><div class="node-cell-prac-bar" style="width:${pWidth}%"></div>`;
+  cell.addEventListener('click',()=>openNode(node.id,cell));
+  grid.appendChild(cell);
 });
 // Apply category colors — border + LED only, no bg
 // BASI TEORICHE → ambra | ADATTAMENTO → verde | LETTURA → viola
@@ -1430,6 +1530,18 @@ const nodeCatMap = {
   'controindicazioni': {border:'rgba(138,150,162,0.28)', led:'rgba(138,150,162,0.45)'},
   // ── NEUTRI ─────────────────────────────────────────────────
   'sandbox':           {border:'rgba(210,218,225,0.18)', led:'rgba(215,222,228,0.38)'},
+  // ── MECCANICA ─────────────────────────────────────────────
+  'm-mappa':  {border:'rgba(210,218,225,0.18)', led:'rgba(215,222,228,0.38)'},
+  'm-basi':   {border:'rgba(190,145,55,0.38)',  led:'rgba(200,160,80,0.55)'},
+  'm-spalla': {border:'rgba(80,170,165,0.36)',  led:'rgba(90,175,170,0.58)'},
+  'm-tronco': {border:'rgba(80,170,165,0.36)',  led:'rgba(90,175,170,0.58)'},
+  'm-arto':   {border:'rgba(80,170,165,0.36)',  led:'rgba(90,175,170,0.58)'},
+  'f-core':   {border:'rgba(170,180,80,0.36)',  led:'rgba(185,192,95,0.58)'},
+  'f-spalla': {border:'rgba(170,180,80,0.36)',  led:'rgba(185,192,95,0.58)'},
+  'f-squat':  {border:'rgba(170,180,80,0.36)',  led:'rgba(185,192,95,0.58)'},
+  'f-lunge':  {border:'rgba(170,180,80,0.36)',  led:'rgba(185,192,95,0.58)'},
+  'f-hinge':  {border:'rgba(170,180,80,0.36)',  led:'rgba(185,192,95,0.58)'},
+
 };
 function ledOff(led, catLed){
   if(!led) return;
@@ -1550,7 +1662,17 @@ const FLOW_EDGES = [
 
 // ── END FLOWCHART ─────────────────────────────────────────────────────────────
 
+// Mondo attivo nella colonna: 'fis' (Fisiologia) o 'mec' (Meccanica)
+function setWorld(w){
+  const mec=w==='mec';
+  document.body.classList.toggle('w-mec',mec);
+  document.querySelectorAll('.wsw button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));
+  document.title=(mec?'MECCANICA':'FISIOLOGIA')+' — Nodi';
+  const mb=document.getElementById('mob-back-w'); if(mb) mb.textContent=mec?'meccanica':'fisiologia';
+  try{localStorage.setItem('form-world',w);}catch(e){}
+}
 function openNodeById(id){
+  const _n=nodeMap[id]; if(_n){ const w=_n.world==='mec'?'mec':'fis'; if(document.body.classList.contains('w-mec')!==(w==='mec')) setWorld(w); }
   const cell = document.querySelector(`.node-cell[data-id="${id}"]`) || document.querySelector(`.com-sub[data-id="${id}"]`);
   if(cell) openNode(id, cell);
 }
@@ -1766,10 +1888,13 @@ function openNode(id,cellEl){
     'triangolo':      ()=>renderCom('triangolo'),
     'sandbox':        ()=>renderSandbox(),
     'controindicazioni':()=>renderControindicazioni(),
+    'm-mappa':()=>renderMecMappa(), 'm-basi':()=>renderMecBasi(), 'm-spalla':()=>renderMecSpalla(),
+    'm-tronco':()=>renderMecTronco(), 'm-arto':()=>renderMecArto(), 'f-core':()=>renderFunCore(),
+    'f-spalla':()=>renderFunSpalla(), 'f-squat':()=>renderFunSquat(), 'f-lunge':()=>renderFunLunge(), 'f-hinge':()=>renderFunHinge(),
   };
   // Nodes that should not have their own name autolinked (self-reference)
   // Sandbox and Governor are fully self-contained — skip autolink entirely
-  const _noAutolink = new Set(['sandbox','governor','comunicazione','memoria','triangolo']);
+  const _noAutolink = new Set(['sandbox','governor','comunicazione','memoria','triangolo',...MEC_NODES.map(n=>n.id)]);
 
   if(_renderMap[id]){
     const html = _renderMap[id]();
@@ -5575,6 +5700,328 @@ function renderTreMuri(){
 
 let sandboxSubsOpen=false;
 
+
+// ══════════════════════════════════════════════════════════════
+// MECCANICA — test analitici e funzionali (dalla formazione FLOW)
+// ══════════════════════════════════════════════════════════════
+const MC={
+  basi:'rgba(200,160,80,0.92)', ana:'rgba(90,175,170,0.95)', fun:'rgba(185,192,95,0.95)', map:'rgba(215,222,228,0.85)'
+};
+// scheda di un test analitico: righe etichetta → testo
+const TS=(name,sub,rows)=>`<div class="tst"><div class="tst-h"><span class="tst-n">${name}</span>${sub?`<span class="tst-s">${sub}</span>`:''}</div>${rows.filter(Boolean).join('')}</div>`;
+const TR=(l,x)=>`<div class="tst-r"><div class="tst-l">${l}</div><div class="tst-x">${x}</div></div>`;
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+// livello di un test funzionale
+const LV=(n,name,cerca,come,segni,extra)=>`<div class="lvl"><div class="lvl-h"><span class="lvl-n">${n}</span><span class="lvl-t">${name}</span></div>`
+  +`<div class="lvl-c">${cerca}</div>`
+  +TR('come si esegue',come)
+  +(segni?TR('cosa ti dice che non c\u2019è ancora',UL(segni)):'')
+  +(extra||'')+`</div>`;
+
+function renderMecMappa(){
+  const K=MC.map;
+  const COL=[
+    {id:'f-core',t:'Core',c:'rgba(120,170,215,0.95)',a:['Diaframma','Dorsal Extension','Prominent Abdomen','Cifolordosi'],l:['Fundamental Pressure','Extension by Flexion','Knee Plank Foam']},
+    {id:'f-spalla',t:'Spalla',c:'rgba(225,175,125,0.95)',a:['G.H.E.R.O.L.','Glide','Sulcus','Hawkins-Kennedy','Scapular Preset'],l:['PbyP','SST','N.O.H. SST','P.O.H. SST']},
+    {id:'f-squat',t:'Squat',c:'rgba(130,195,120,0.95)',a:['Ankle','Short Foot','Toe Touch'],l:['Positioning','45°','Vertical Loaded Squat']},
+    {id:'f-lunge',t:'Lunge',c:'rgba(225,140,110,0.95)',a:['Curtsy','Trendelenburg','Hip Mobility','Short Foot'],l:['Full Split Position','Dynamic Lunge','Vertical Loaded Lunge']},
+    {id:'f-hinge',t:'Hip Hinge',c:'rgba(200,160,220,0.95)',a:['Sit and Reach','Toe Touch','Hip Mobility'],l:['Rolling Hinge','Locked Hinge','Green Line']},
+  ];
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('formazione','I tre tipi di test','cosa guarda ciascuno',K);
+  h+=PG.p(`Questa parte raccoglie i test della formazione FLOW. Sono materiale di studio: servono a capire come si osserva un corpo che si muove e in che ordine si costruisce un gesto. Non sono una procedura da applicare a ogni cliente. Quando però un test lo fai, va eseguito come è descritto, altrimenti il risultato non vale.`);
+  h+=`<div class="flx"><div class="flx-3">`
+    +`<div class="flx-n" style="--c:${MC.ana}"><div class="flx-a">analitici · 16</div><div class="flx-t">Guardano un distretto da vicino.</div><div class="flx-x">Hanno alta specificità e si possono ripetere quando serve. Stanno a metà tra quelli di un terapista e quelli di un trainer, perché non richiedono di applicare forza sulla persona.</div></div>`
+    +`<div class="flx-n" style="--c:${MC.fun}"><div class="flx-a">funzionali · 16</div><div class="flx-t">Guardano un pattern intero.</div><div class="flx-x">Hanno bassa specificità e sono organizzati per livelli: un livello ha senso solo quando il precedente è acquisito. Sono il centro del sistema.</div></div>`
+    +`<div class="flx-n" style="--c:rgba(150,160,170,0.6)"><div class="flx-a">prestazionali</div><div class="flx-t">Misurano il massimale su un esercizio.</div><div class="flx-x">Qui non sono trattati.</div></div>`
+    +`</div></div>`;
+  h+=PG.sub('perché bassa specificità');
+  h+=PG.p(`Lo stimolo dell'allenamento è sempre specifico. Un test molto specifico si può falsare con un allenamento altrettanto specifico: migliori nel test senza migliorare nel movimento. Per lo stesso motivo i test funzionali misurano poco. Angoli, lunghezze e circonferenze partono da basi diverse in ogni persona e come riferimento direbbero poco; conta se il pattern viene riprodotto o no.`);
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('la struttura','La mappa','dagli analitici ai pattern',K);
+  h+=PG.p(`Ogni pattern funzionale ha i suoi livelli, dal più semplice al più difficile. Sopra ogni colonna ci sono i test analitici che lo riguardano: un analitico positivo ti dice dove guardare quando un livello non riesce. Tocca un pattern per aprirlo.`);
+  h+=`<div class="mp">`+COL.map(c=>`<div class="mp-col" style="--c:${c.c}" onclick="openNodeById('${c.id}')"><div class="mp-t">${c.t}</div><div class="mp-a">${c.a.map(x=>`<span>${x}</span>`).join('')}</div><div class="mp-l">${c.l.map((x,i)=>`<div class="mp-b"><i>${i+1}</i>${x}</div>`).join('<div class="mp-ar"></div>')}</div></div>`).join('')+`</div>`;
+  h+=`<div class="flx-k">Fundamental Pressure, il primo livello del core, è la base comune: la pressione che costruisce serve in tutti gli altri pattern.</div>`;
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('le regole','Come si leggono','perché si eseguono così',K);
+  h+=PG.p(`Valutare un pattern significa valutare se la persona sa riprodurlo, cioè la sua memoria motoria. Da qui vengono quasi tutte le regole di esecuzione. Il test non si prova prima: se lo provi, stai insegnando, non valutando. Si fa all'inizio della seduta, e si può ripassare nella seduta precedente. Un gesto appreso deve tornare anche dopo un periodo senza pratica.`);
+  h+=`<div class="tst">`
+    +TR('attrezzatura','Un foam roller e un bastone di almeno 1,2 m. I test sono pensati per richiedere poco.')
+    +TR('prima del test','Niente rilasci miofasciali, stretching o posture: cambierebbero quello che vuoi osservare. Il riscaldamento specifico è consentito, nei funzionali è consigliato.')
+    +TR('scarpe','I test si fanno con le scarpe.')
+    +TR('a chi si rivolgono','Sono costruiti per persone con obesità fino al primo livello circa e seno non particolarmente abbondante. I livelli sono il più possibile equidistanti per difficoltà.')
+    +TR('3:1×7','Dal secondo livello quasi tutti i tempi sono standardizzati così: 3 secondi di espirazione modulata, 1 secondo di inspirazione senza perdere il trasverso, per 7 volte. Sono 28 secondi sotto tensione.')
+    +`</div>`;
+  h+=`<div class="tappa">Un test non dice quanto vale una persona.<br>Dice che cosa sa riprodurre oggi.</div>`;
+  h+=`<div class="nota nota-end">↳ Perché un gesto si impara riproducendo anche l'errore: ${nlink('guadagni-neurali','Guadagni Neurali')}.</div>`;
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderMecBasi(){
+  const K=MC.basi;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('il concetto','Quattro elementi','che cosa rende buono un movimento',K);
+  h+=PG.p(`Un movimento dipende da quattro elementi che si influenzano a vicenda. Non pesano allo stesso modo: il timing neuromuscolare è di solito il più critico, poi vengono la forza, la matrice miofasciale e per ultima l'articolarità.`);
+  h+=`<div class="flx">`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">1 · timing neuromuscolare</div><div class="flx-t">L'ordine e il momento in cui i muscoli si attivano.</div><div class="flx-x">Anche con buona forza e buona mobilità, una coordinazione sbagliata compromette il pattern.</div></div><div class="flx-ar"></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">2 · forza</div><div class="flx-t">Genera e sostiene il movimento.</div><div class="flx-x">Quello che conta sull'articolazione è la coppia, cioè la forza moltiplicata per la distanza dall'asse: a parità di forza, più lontano si inserisce il muscolo, più coppia produce.</div></div><div class="flx-ar"></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">3 · matrice miofasciale</div><div class="flx-t">Il tessuto connettivo che avvolge e collega i muscoli.</div><div class="flx-x">Trasmette le forze e sostiene la postura. Quando non funziona limita la mobilità o dà dolore.</div></div><div class="flx-ar"></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">4 · articolarità</div><div class="flx-t">La mobilità propria dell'articolazione.</div><div class="flx-x">Serve per avere tutta l'ampiezza del movimento, ma in molti casi un limite articolare si compensa in parte con la forza e la coordinazione.</div></div>`
+    +`</div>`;
+  h+=`<div class="tappa">Prima arriva il momento giusto, poi la forza.<br>La mobilità da sola non costruisce un movimento.</div>`;
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('il core','Il timing','chi si attiva per primo',K);
+  h+=PG.p(`Nelle persone senza mal di schiena, quando si alza un braccio velocemente il trasverso dell'addome si attiva per primo, prima ancora del deltoide, e lo fa qualunque sia la direzione del movimento. È un'attivazione anticipatoria: prepara la colonna al carico che sta per arrivare. Nelle persone con lombalgia questa attivazione arriva in ritardo, in tutti i movimenti (Hodges e Richardson, 1996). Lo stesso succede quando si muove una gamba invece del braccio (Hodges e Richardson, 1998), e succede anche con un dolore provocato in laboratorio in persone sane (Hodges e colleghi, 2003): il dolore cambia il timing.`);
+  h+=PG.p(`Per questo il core, nei test funzionali, non è una questione di forza. Si chiede prima di creare pressione e di gestirla mentre si respira, e solo dopo di tenerla sotto carico.`);
+  h+=`<div class="nota">↳ Il diaframma che deve scegliere tra stabilizzare e respirare: ${nlink('respirazione','Competizione Respiratoria')}.</div>`;
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('il collegamento','Fascia toraco-lombare','il ponte tra tronco e arti',K);
+  h+=`<div class="flx"><div class="flx-2">`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">timing</div><div class="flx-t">Entra in tensione con l'attivazione del core.</div><div class="flx-x">Trasverso, obliqui e gran dorsale la mettono in tensione: quando il timing salta, salta anche lei.</div></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">forze di taglio</div><div class="flx-t">Distribuisce le forze di taglio sui dischi.</div><div class="flx-x">La sua tensione riduce lo stress sui dischi soprattutto nei piegamenti e nelle torsioni del tronco.</div></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">trasferimento</div><div class="flx-t">Passa le forze dagli arti al tronco e ritorno.</div><div class="flx-x">È quello che permette ai movimenti complessi di funzionare come un'unica catena.</div></div>`
+    +`<div class="flx-n" style="--c:${K}"><div class="flx-a">stimolo meccanico</div><div class="flx-t">Il carico la stimola ad adattarsi.</div><div class="flx-x">Il carico regolare del core training arriva ai fibroblasti, le cellule che producono collagene ed elastina.</div></div>`
+    +`</div></div>`;
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('i numeri','Quanto carica la colonna','pressione nel disco L4-L5',K);
+  h+=PG.p(`Wilke e colleghi (1999) hanno misurato la pressione dentro un disco lombare sano, con un sensore impiantato, durante le attività di tutti i giorni. Stare in piedi vale circa 0,5 MPa; piegarsi in avanti la raddoppia; sollevare un peso la porta oltre 2 MPa.`);
+  const B=[['prono',0.1],['seduto senza schienale',0.46],['in piedi, rilassato',0.5],['in piedi, piegato in avanti',1.1],['sollevamento di un carico',2.3]];
+  h+=`<div class="hb">`+B.map(([l,v])=>`<div class="hb-r"><span class="hb-l">${l}</span><span class="hb-b"><i style="width:${Math.round(v/2.3*100)}%;background:${K}"></i></span><span class="hb-v">${String(v).replace('.',',')}</span></div>`).join('')+`<div class="hb-u">MPa · 1 MPa ≈ 10 kg/cm²</div></div>`;
+  h+=PG.p(`Il dato utile per chi allena è il rapporto, non il numero assoluto: la stessa colonna, nella stessa giornata, cambia carico di oltre venti volte solo cambiando posizione e compito.`);
+  h+=`</div>`;
+  h+=`<div class="com-fonti">Hodges P.W., Richardson C.A. (1996) Spine 21:2640 — trasverso e lombalgia · Hodges P.W., Richardson C.A. (1998) J Spinal Disord 11:46 — arto inferiore · Hodges P.W. et al. (2003) Exp Brain Res — dolore sperimentale · Wilke H.J. et al. (1999) Spine 24:755 — pressione intradiscale · <a href="https://www.mdpi.com/2227-9059/10/10/2608" target="_blank" rel="noopener">Biomedicines 2022 — fascia toraco-lombare</a></div>`;
+  h+=`</div></div>`;
+  return h;
+}
+
+function renderMecSpalla(){
+  const K=MC.ana;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test analitici','Spalla','omero, stabilità, scapola',K);
+  h+=PG.p(`Questi cinque test guardano la spalla da vicino: dove sta la testa dell'omero, quanto è stabile, se c'è dolore nella zona del sovraspinato, quanta rotazione esterna resta sopra la testa e come parte la scapola. Un test positivo non è una diagnosi. È un indizio che orienta la scelta degli esercizi e, quando serve, l'invio a un professionista sanitario.`);
+  h+=TS('Glide scapolo-omerale','da leggere insieme al Sulcus',[
+    TR('cosa guarda',`Lo scivolamento della testa dell'omero rispetto alla glena. Un glide anteriore positivo può indicare lesioni della cuffia dei rotatori, instabilità anteriore, lesioni della capsula o altre alterazioni strutturali. Da solo non basta: va letto insieme ai sintomi, alla storia della persona e ad altri test, soprattutto quelli sulla stabilità dinamica.`),
+    TR('come si esegue',`Senza applicare forze esterne, che richiedono fiducia da parte della persona e sensibilità da parte di chi testa, si osserva la posizione della testa dell'omero rispetto all'acromion. Persona in piedi, spalla rilassata, vista laterale.`),
+    TR('quando è positivo',UL([`Anteriore: l'omero supera di più di metà del suo spessore il punto più avanzato dell'acromion.`,`Posteriore: la testa dell'omero è allineata sotto l'acromion. È meno frequente, indicativamente un caso su cinque.`])),
+    TR('fa sospettare','Mobilità scapolare ridotta, lassità congenita, alterazioni di deltoide e gran dorsale.')]);
+  h+=TS('Sulcus','da leggere insieme al Glide',[
+    TR('cosa guarda',`La stabilità passiva della spalla e la lassità articolare; è utile per riconoscere le sublussazioni. Non è un test di stabilità dinamica, ma insieme al Glide dà riferimenti affidabili sulla stabilità scapolo-omerale.`),
+    TR('come si esegue',`In piedi o seduto, con accanto alla mano un carico a presa neutra che la persona riesce a impugnare. Braccio e spalla restano rilassati, tranne la presa, e la persona si solleva senza muovere il carico. Lo spostamento è minimo: completata la depressione della scapola, se la presa tiene si resta praticamente fermi.`),
+    TR('quando è positivo',UL([`Compare dolore nella zona della testa dell'omero o dell'acromion.`,`Compare un solco tra acromion e testa dell'omero, come se pelle e fascia venissero risucchiate verso l'interno.`,`Il solco c'è già senza trazione, oppure è profondo circa 1,5 cm, un dito.`]))]);
+  h+=TS('Hawkins-Kennedy','modificato',[
+    TR('cosa guarda','Infiammazioni o lesioni nella zona del sovraspinato.'),
+    TR('come si esegue',`In piedi o seduto, a seconda dell'altezza di chi testa. La mano della spalla testata va sulla spalla opposta, la scapola è abdotta e il gomito cade sul petto. La persona solleva il gomito davanti al viso tenendo la mano appoggiata, senza elevare la scapola. Se c'è un'infiammazione importante il dolore compare già nei primi gradi; se la condizione lo permette si può aggiungere una resistenza con la mano sul gomito.`),
+    TR('quando è positivo','Dolore o perdita di forza prima dei 90° di flessione della spalla.'),
+    TR('fa sospettare','Pattern scapolari alterati, sovraccarico dei fasci superiori del trapezio.')]);
+  h+=TS('G.H.E.R.O.L.','Gleno-Humeral External Rotation to Overhead & Lock',[
+    TR('cosa guarda',`Quanta rotazione esterna della gleno-omerale resta mentre il braccio sale sopra la testa. È a livelli, e ogni livello corrisponde a un passo della progressione funzionale della ${nlink('f-spalla','spalla')}.`),
+    TR('come si esegue',`Supino, ginocchia completamente flesse con i talloni vicino al bacino; la colonna resta com'è all'inizio, anche se resta estesa. Capo neutro: la linea delle orecchie è il riferimento. Dalle braccia lungo il corpo si flettono i gomiti portando le mani al soffitto, poi, facendo scorrere i gomiti a terra, si aprono le braccia cercando di toccare terra con il dorso delle mani. Si adducono le scapole e lentamente si portano le mani sopra la testa. Se si usa un supporto per il capo, il test si riferisce a quel livello.`),
+    TR('i livelli',UL([`<b>1</b> · a 90° di abduzione le mani sono in linea con le orecchie.`,`<b>2</b> · in massima elevazione, a mani neutre, i pollici sono in linea con le orecchie.`,`<b>3</b> · in massima elevazione si toglie la supinazione cercando i palmi orizzontali.`,`<b>4</b> · in massima elevazione e pronazione si guarda quanto bisogna perdere in flesso-abduzione per toccare terra con i gomiti, a braccia tese e palmi orizzontali. Va bene se il gomito resta sopra la linea degli occhi.`]))]);
+  h+=`</div>`;
+
+  h+=PG.open()+PG.head('test analitici','Scapular Preset','come parte la scapola',K);
+  h+=PG.p(`Prima della scapola c'è il torace. Il profilo costale è la superficie su cui la scapola appoggia e scorre, e scapola e coste sono legate da muscoli, legamenti e fasce. Le coste si muovono con il respiro e trascinano con sé la scapola. Per questo il profilo costale è il primo fattore del posizionamento scapolare: se è alterato, porta con sé un assetto scapolare alterato, fino alla scapola alata o all'instabilità della spalla.`);
+  h+=TS('I quattro reperti','',[
+    TR('anteposizione',`Acromion davanti all'orecchio nella vista laterale, senza considerare la posizione del capo.`),
+    TR('depressione',`Clavicole orizzontali nella vista frontale, senza errore di parallasse; normalmente salgono di circa 15°. Dalla vista posteriore i margini sono allineati o i margini inferiori addotti.`),
+    TR('tilt anteriore',`Nella vista laterale il margine supera i 20°. Qui il profilo costale non si considera.`),
+    TR('ala',`Si vede in movimento, con la flessione del braccio e con un tilt anteriore esasperato, con o senza elevazione: il margine inferiore si stacca dalle coste.`)]);
+  h+=PG.sub('cosa fare con ogni muscolo');
+  const R='<td class="t-r">retrazione</td>',I='<td class="t-i">ipotono</td>',V='<td class="t-v">valutare</td>',E='<td></td>';
+  h+=`<div class="mtab-w"><table class="mtab"><tr><th></th><th>anteposizione</th><th>depressione</th><th>tilt anteriore</th><th>ala</th></tr>`
+    +`<tr><td>piccolo pettorale</td>${R}${V}${R}${R}</tr>`
+    +`<tr><td>dentato</td>${V}${V}${I}${I}</tr>`
+    +`<tr><td>trapezio, fasci superiori</td>${E}${I}${V}${R}</tr>`
+    +`<tr><td>romboidi e trapezio, fasci intermedi</td>${I}${E}${V}${I}</tr>`
+    +`<tr><td>trapezio, fasci inferiori</td>${E}${R}${V}${I}</tr></table></div>`;
+  h+=PG.sub('le dismetrie nel soggetto cifotico');
+  h+=PG.p(`Nella postura cifotica alcuni muscoli lavorano allungati e altri accorciati. Le percentuali indicano di quanto, in modo indicativo, senza considerare la componente fasica o tonica del muscolo.`);
+  const D=[['gran dentato','+10-15%','allungato dalla protrusione e dall\u2019abduzione della scapola'],['piccolo pettorale','−10-15%','accorciato dalla protrusione e dalla rotazione verso il basso della scapola'],['romboidi','+10-20%','allungati dall\u2019abduzione e dalla protrusione della scapola'],['gran dorsale, parte superiore','−5-10%','leggermente accorciata dall\u2019aumento della cifosi'],['gran dorsale, parte inferiore','+5-10%','leggermente allungata dal profilo costale eccessivo'],['trapezio, fasci superiori','−5-15%','la postura cifotica abbassa la posizione delle spalle'],['trapezio, fasci inferiori','+10-20%','la scapola va in abduzione e ruota verso l\u2019alto'],['gran pettorale','−10-15%','accorciato soprattutto nei fasci clavicolari e sternocostali']];
+  h+=`<div class="mtab-w"><table class="mtab mtab-d">`+D.map(([m,p,x])=>`<tr><td>${m}</td><td class="${p.startsWith('+')?'t-p':'t-m'}">${p}</td><td>${x}</td></tr>`).join('')+`</table></div>`;
+  h+=`<div class="nota nota-end">↳ Meno profilo costale c'è, più lavoro serve sulla scapola nei livelli funzionali della ${nlink('f-spalla','spalla')}. <a href="https://www.mdpi.com/2077-0383/13/4/1028" target="_blank" rel="noopener">J Clin Med 2024</a></div>`;
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderMecTronco(){
+  const K=MC.ana;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test analitici','Tronco','diaframma, dorso, postura',K);
+  h+=PG.p(`Questi quattro test guardano il tronco come contenitore di pressione e come struttura che regge la postura. Due si osservano più che eseguire: il diaframma e la cifolordosi si leggono dal profilo costale e dalle curve della colonna.`);
+  h+=TS('Diaframma','alto o basso',[
+    TR('alto',`Il diaframma resta alto: non si abbassa e non contribuisce a creare e gestire la pressione addominale. Compensano i muscoli respiratori accessori, soprattutto quelli che agiscono sulle coste alte, e il profilo costale diventa «impettito». I movimenti delle coste basse sono ridotti o assenti. <i>Non crea pressione, la subisce.</i>`),
+    TR('basso',`Il diaframma non sviluppa la fase eccentrica in espirazione e resta contratto; quando la pressione addominale sale, compensa il resto del core. Il profilo costale basso è eccessivo e le coste inferiori si muovono di continuo, a manico di secchio e a pompa. Gli accessori si attivano in ritardo. <i>Non crea pressione, la fa creare agli altri.</i>`),
+    TR('fa sospettare',UL(['Alto: rigidità dorsale e cervicale, alterazioni antero-posteriori del tratto dorso-cervicale.','Basso: sovraccarico del pavimento pelvico, respirazione insufficiente durante il core training.']))]);
+  h+=TS('Dorsal Extension','',[
+    TR('cosa guarda',`Quanta estensione del tratto dorsale è disponibile senza prenderla dalla lombare o dall'anca.`),
+    TR('come si esegue',`In piedi, in prisoner, si memorizza il profilo dorsale e cervicale. Poi seduti su un rialzo di circa 20 cm, in child pose con le mani sulle ginocchia, si porta un braccio alla volta in prisoner restando con il petto sulle gambe e senza farle cadere di lato. Da qui si estende il dorso cercando lo sguardo orizzontale che si aveva in piedi, e si mantiene la massima riduzione della curva per almeno 10 secondi. Con addome o seno voluminosi si possono separare le gambe, senza perdere l'attivazione.`),
+    TR('quando non è passato',UL([`L'orizzontalità arriva estendendo la lombare, l'anca o entrambe.`,`I profili dorsali in piedi e da seduti non coincidono.`,`Le gambe si aprono senza controllo.`,`Il prisoner è fatto con il capo visibilmente in avanti.`,`L'isometria non arriva a 10 secondi.`])+`È passato anche se, per le proporzioni del corpo, il tronco non arriva verticale.`),
+    TR('fa sospettare','Capacità respiratoria ridotta, sovraccarico lombare e cervicale.')]);
+  h+=TS('Prominent Abdomen','',[
+    TR('cosa guarda',`Un addome prominente cambia il lavoro del core. È una caratteristica importante, ma in sala non si fanno test specifici e non si misura il girovita ai clienti: la si segnala solo quando è indiscutibile. Con un'obesità di secondo livello o superiore si considera sempre presente, non tanto per l'effetto sul core quanto per l'attenzione che richiedono gli esercizi a corpo libero.`)]);
+  h+=TS('Cifolordosi','postura cifo-lordotica',[
+    TR('cosa guarda',UL([`Cifosi toracica aumentata: la parte alta della schiena è arrotondata.`,`Lordosi lombare aumentata, con bacino in antiversione e addome in fuori.`,`Capo anteposto, che compensa le curve e carica i muscoli del collo.`,`Spalle protratte, che riducono molto la mobilità della spalla.`])),
+    TR('attenzione',`In una persona in sovrappeso l'iperlordosi è difficile da riconoscere, perché il tessuto adiposo su lombare, bacino e glutei la nasconde. Proprio per la sua condizione, però, è più probabile che ci sia.`),
+    TR('fa sospettare','Risposta antigravitaria alterata; glutei, core, erettori, sacro-iliaca; sensibilità plantare; mobilità delle spalle; cervicale e respirazione.')]);
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderMecArto(){
+  const K=MC.ana;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test analitici','Anca e arto inferiore','dal bacino al piede',K);
+  h+=PG.p(`Questi sette test seguono l'arto inferiore dall'alto in basso. Guardano la mobilità dell'anca, il controllo del bacino su un piede, la catena posteriore, la stabilità del ginocchio, la caviglia e il piede. Per i test su un lato si descrive il destro.`);
+  h+=TS('Hip Mobility','anca destra',[
+    TR('come si esegue',`In quadrupedia, gambe vicine. La punta del piede destro resta a terra, così il piede rimane perpendicolare al pavimento. Le mani si spostano verso sinistra per avere una base sicura, con la destra oltre la linea della tibia sinistra. Si solleva il ginocchio sinistro e lo si appoggia a terra oltre la tibia destra, scavalcandola. Le mani si possono riposizionare, mantenendo la logica iniziale, se impediscono l'estensione.`),
+    TR('quando è passato',`Con il ginocchio sinistro a terra oltre la tibia destra e il piede verticale, la persona riesce a estendere la zona lombare.`),
+    TR('fa sospettare','Alterazioni di glutei, femorali e flessori dell\u2019anca; sovraccarico lombare e della sacro-iliaca.')]);
+  h+=TS('Trendelenburg','modificato',[
+    TR('cosa guarda','Il controllo del bacino in appoggio su un piede.'),
+    TR('come si esegue',`In piedi, senza specchio, ginocchia tese, appena appoggiati con i pollici al muro davanti. Si flette un ginocchio a circa 90° e lo si muove lungo il percorso del tendine del sartorio, dalla zampa d'oca alla parte alta del condilo mediale. Un bastone appoggiato sulla parte alta del quadricipite aiuta a vedere se il bacino ruota.`),
+    TR('come si legge',`È negativo se la persona gestisce tutto il movimento, 5-8 cm, senza compensi. È positivo se non controlla la discesa e cade sotto il ginocchio, se non riesce a superare il ginocchio, se compare dolore lombare o se il movimento avviene con una rotazione importante del bacino.`),
+    TR('fa sospettare','Instabilità lombare, instabilità laterale del ginocchio.')]);
+  h+=TS('Toe Touch','',[
+    TR('come si esegue',`In piedi, piedi uniti, ci si flette in avanti lentamente a ginocchia completamente tese. Arrivati al massimo si fa un'espirazione completa lasciando cadere la testa. Non si spinge verso il basso e non si molleggia. La posizione è affidabile se viene mantenuta 3 secondi.`),
+    TR('come si legge','Quattro esiti: fisiologico, compenso generico (dorso, ginocchia), compenso lombare, compenso d\u2019anca.')]);
+  h+=TS('Sit and Reach','',[
+    TR('come si esegue',`Seduti a terra, scalzi, ginocchia tese, con tutta la pianta del piede contro la parete dell'attrezzo e le mani sovrapposte sopra. Con un'espirazione completa ma non forzata si fanno scorrere le mani il più avanti possibile.`),
+    TR('quando è valido','Se la posizione viene mantenuta per 3 secondi, quindi in espirazione completa.'),
+    TR('fa sospettare','Molte cose: per questo va letto insieme agli altri test della catena posteriore.')]);
+  h+=TS('Curtsy Test','gamba destra',[
+    TR('cosa guarda',`Nasce dall'unione dello Y-Balance Test e del Curtsy Tap. Guarda la stabilità del ginocchio, in particolare il controllo della rotazione e dell'abduzione, e l'appoggio plantare. Serve anche a introdurre un concetto: ginocchio sbloccato non vuol dire scendere.`),
+    TR('come si esegue',`Il riferimento a terra va messo nel punto più arretrato che si raggiunge ruotando a destra con il peso sulla gamba sinistra. Poi in appoggio sul piede destro, sotto il bacino, ginocchio sbloccato, pollici appoggiati al muro davanti senza tenersi. Il piede sinistro passa dietro quello di carico e sposta il riferimento anche solo di 1 cm, con un movimento lento, ruotando il bacino e con lui tutto il corpo tranne la gamba di carico. Il ritorno ha gli stessi tempi. Il piede libero può strisciare a terra, ma non si fanno saltelli sul carico.`),
+    TR('cosa deve succedere',UL([`Il ginocchio di carico non cade in valgo.`,`Il ginocchio di carico si flette e resta flesso anche nel ritorno.`,`Nessuna presa al muro, solo appoggio.`])),
+    TR('fa sospettare','Sensibilità plantare, forza dei compartimenti laterali del ginocchio, attivazione dell\u2019anca, sensibilità vestibolare.')]);
+  h+=TS('Ankle Test','',[
+    TR('come si esegue',`In piedi, mani al muro, piede staccato dal muro di 7-10 cm, la distanza tra metatarso e punta delle dita. Si cerca di toccare il muro con il ginocchio tenendo il carico sul tallone. Si possono ruotare il bacino e mettere l'altro piede dove si vuole, ma non si spinge contro il muro.`),
+    TR('quando è positivo','Il ginocchio non tocca il muro, oppure lo tocca andando in adduzione.')]);
+  h+=TS('Short Foot','',[
+    TR('cosa guarda',`L'attivazione del tibiale posteriore e la mobilità del piede.`),
+    TR('come si esegue',`Seduti, scalzi, anca e ginocchia a 90°, il piede appoggiato piatto e rilassato su una superficie con poco attrito. Si cerca di sollevare da terra la parte centrale e interna del piede senza compensare con la presa delle dita, il sollevamento delle dita o movimenti del ginocchio.`),
+    TR('quando non è passato',`Se la richiesta non viene compresa, oppure se l'arco sale grazie a compensi delle dita, del tilt o altro.`),
+    TR('fa sospettare','Mobilità della caviglia ridotta, sensibilità del sistema antigravitario.')]);
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderFunCore(){
+  const K=MC.fun;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test funzionali','Core','creare pressione, poi gestirla',K);
+  h+=PG.p(`I tre livelli chiedono la stessa cosa in condizioni sempre più difficili: creare pressione e gestirla mentre si respira. Prima da fermi e in piedi, poi mentre l'anca lavora, infine in sospensione con il peso del corpo. È il pattern su cui poggiano tutti gli altri, ed è il motivo per cui il timing viene prima della forza (${nlink('m-basi','Basi del movimento')}). Gli analitici che lo riguardano sono quelli del ${nlink('m-tronco','tronco')}.`);
+  h+=LV(1,'Fundamental Pressure',`Che la persona senta la differenza tra un'espirazione che non genera pressione e una che la genera, e che sappia regolarla.`,
+    `In piedi, piedi uniti, punte delle dita sui trasversi. Si inspira un buon volume d'aria e si espira senza forzare, sentendo poca o nessuna attivazione. Poi si ripete espirando per 3 secondi con una pressione modulata in modo regolare. Si alternano le due modalità liberamente. Finita l'aria, si mantiene l'attivazione dei trasversi per 7 cicli respiratori completi, 3:1×7.`,
+    [`L'espirazione iniziale non genera pressione: il soffio a labbra strette aiuta a sentirla.`,`Sotto le dita non si sente attivazione.`,`La pressione non esce in modo regolare.`,`I 7 cicli non si completano.`],
+    `<div class="lvl-k">La regolarità è fondamentale, la quantità di pressione no.</div>`);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(2,'Extension by Flexion',`Che la pressione del primo livello diventi controllo del bacino mentre l'anca si muove.`,
+    `Supini, con un supporto cervicale se il collo va in iperestensione, ginocchia piegate, piedi a terra o su un rialzo nel punto in cui il bacino accenna da solo una retroversione. Palmi a terra, braccia tese. Si attiva l'estensione d'anca per tenere la retroversione e il coccige sollevato da terra; poi un ginocchio va al petto e l'altra gamba si estende fino a sfiorare il pavimento, 3:1×7.`,
+    [`Il coccige torna ad appoggiare.`,`Il bacino si sposta, su qualsiasi asse.`,`La spinta arriva senza gli estensori dell'anca e senza retroversione.`,`Si perde forza, anche solo sulla gamba di carico, o compaiono crampi.`,`Ci sono asimmetrie importanti.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(3,'Knee Plank Foam',`Che la persona trovi la propria neutralità lombare e la mantenga mentre l'anca si estende sotto il peso del corpo.`,
+    `Prima si memorizza il profilo delle curve toccando la colonna. Proni, gomiti a terra alla larghezza delle spalle, mani unite sotto il viso, ginocchia sul foam roller e piedi sollevati, non incrociati. Si solleva il bacino flettendo l'anca e neutralizzando la lombare. A ogni espirazione forzata si lascia estendere un po' l'anca tenendo la lombare flessa, finché si arriva alla propria neutralità lombare, quella memorizzata, accettando circa 15° di flessione d'anca. 3:1×7.`,
+    [`La lombare o il dorso vanno oltre la propria neutralità.`,`Compaiono apnee di più di 2 secondi.`,`L'anca non arriva neutra.`,`L'omero non resta verticale.`]);
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderFunSpalla(){
+  const K=MC.fun;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test funzionali','Spalla','dalla scapola sul torace al braccio sopra la testa',K);
+  h+=PG.p(`I quattro livelli partono dalla scapola che si muove sul torace e arrivano alla scapola che regge il braccio sopra la testa. Dal secondo livello si usa sempre lo stesso avvio: il bastone va alla base delle clavicole e lì ruota, portando i gomiti sotto senza perdere l'adduzione tra le spine delle scapole. Cambia quello che si chiede dopo. I livelli corrispondono a quelli del G.H.E.R.O.L., e lo Scapular Preset dice da dove parte la scapola: meno profilo costale c'è, più lavoro serve (${nlink('m-spalla','analitici della spalla')}).`);
+  h+=LV(1,'PbyP · Push by Pull',`Che la persona senta le scapole prima del bastone, e che le muova in modo ritmico.`,
+    `In piedi, senza specchio, piedi alla larghezza delle spalle, bastone impugnato a formare un rettangolo, avambracci orizzontali, vicino al petto all'altezza dei capezzoli. Allontanando il bastone si lasciano abdurre le scapole in modo ritmico; tornando al petto si adducono, e si allontana di nuovo il bastone fermandosi quando si sente che l'adduzione si perde. Da quando si comincia a gestire le scapole si contano 7 movimenti. Qui non serve il 3:1.`,
+    [`Nelle 7 ripetizioni non c'è co-contrazione.`,`Si perde l'attivazione tra le spine delle scapole, o l'adduzione prima delle 7.`,`Le scapole salgono.`,`Bastone e gomiti non restano allineati.`,`Il bastone conta più delle scapole: la persona non riesce a spostare l'attenzione.`,`Il deltoide non regge, o ci sono asimmetrie importanti.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(2,'SST · Spine Scapular Tilt',`Che l'assetto scapolare trovato si possa tenere mentre il bastone scende.`,
+    `Presa prona, mani all'altezza dei capezzoli a formare un rettangolo. Dal petto il bastone va alla base delle clavicole e lì ruota, portando i gomiti sotto senza perdere l'adduzione delle spine. L'assetto raggiunto si memorizza: è la base di lavoro. Al massimo di abduzione del margine inferiore delle scapole, si tiene quell'assetto portando il bastone fino al processo xifoideo.`,
+    [`Non c'è co-contrazione, oppure il dentato non si attiva.`,`Le scapole salgono.`,`La zona lombare si estende senza controllo.`,`Polsi o gomiti non sono controllati.`,`Ci sono asimmetrie importanti, soprattutto se la persona non le sente.`],
+    TR('versione 2.0',`Prima del test si osservano e si memorizzano, a persona rilassata, l'angolo del margine della scapola e la distanza tra le spine. Poi si tiene la posizione per 40 secondi e si confrontano gli stessi due dati. Non è passato se le scapole si muovono durante il test o se angolo e distanza tornano simili a quelli da rilassati.`));
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(3,'N.O.H. SST · Neutral Overhead',`Che l'assetto resti anche quando il braccio sale sopra la testa e, soprattutto, quando torna.`,
+    `Bastone a presa neutra, con i pollici, mani appena fuori dalle spalle. Stesso avvio del livello precedente, cercando i gomiti verticali sotto il bastone. Si solleva il bastone sopra la testa e si torna, mantenendo l'assetto scapolare anche durante il ritorno.`,
+    [`Il dentato si spegne nel ritorno.`,`Il bastone non resta in posizione.`,`Le scapole salgono o la lombare si estende senza controllo.`,`Polsi o gomiti non sono controllati.`],
+    TR('versione 2.0',`Si spinge il bastone sopra la testa a gomiti distesi e si torna nel tempo di un'espirazione, 3:1×7. Oltre all'angolo del margine e alla distanza tra le spine si osserva l'angolo dell'avambraccio con la verticale. Non è passato anche se l'angolo del margine si riduce solo grazie all'estensione dorso-lombare, o se l'avambraccio si allontana dalla verticale dopo la spinta.`));
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(4,'P.O.H. SST · Prone Overhead',`La stessa richiesta del livello 3 con la presa prona, che chiede più rotazione esterna alla spalla.`,
+    `Presa prona, mani all'altezza dei capezzoli a formare un rettangolo. Stesso avvio, gomiti verticali sotto il bastone, poi il bastone sale sopra la testa e torna mantenendo l'assetto. Nella versione 2.0 si spinge a gomiti distesi e si torna in un'espirazione, 3:1×7, con le stesse osservazioni del livello 3.`,
+    [`Gli stessi segnali del livello 3.`]);
+  h+=`<div class="nota nota-end">↳ Le versioni 2.0 aggiungono un confronto con la scapola a riposo: rendono più oggettivo quello che nella versione originale si osserva a occhio.</div>`;
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderFunSquat(){
+  const K=MC.fun;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test funzionali','Squat','il carico al centro del piede',K);
+  h+=PG.p(`I tre livelli costruiscono una sola cosa: sentire dove sta il carico sotto il piede e tenerlo al centro mentre si scende. Il primo livello lo fa passando dall'errore. La persona cade di proposito sui talloni e sulle punte per riconoscere, per contrasto, dove sta il centro. Gli analitici che lo riguardano sono soprattutto caviglia e piede (${nlink('m-arto','anca e arto inferiore')}).`);
+  h+=LV(1,'Positioning',`Che la persona trovi da sola il centro del carico, dopo aver sentito come ci si allontana.`,
+    `In piedi, senza specchio, talloni alla larghezza delle spalle, punte leggermente extraruotate, mani unite al petto, gomiti vicino al corpo. Si simula una seduta: quando si sente carico sui quadricipiti si adattano piedi e ginocchia fino a sentire in modo uniforme tutte le dita e i talloni, e si manda il bacino tra i talloni lasciando che la parte alta del corpo si adatti alla discesa. Poi si cerca l'errore: si scende finché si sentono sollevare i talloni, o le punte, o si sente instabilità in avanti o indietro, ci si ferma e si va a cercare l'appoggio opposto con un altro movimento lento. Per l'appoggio sui talloni si sollevano le dita, non il metatarso. Si ripete invertendo l'ordine delle cadute, e poi se ne fa uno al centro, centrale come carico e non come appoggio. Il test è passato con 5 squat senza alterazioni del carico sotto il piede, scendendo da subito nella posizione centrale trovata dopo gli errori.`,
+    [`La persona non sente il carico sotto il piede.`,`Gli scambi di carico avvengono con compensi di bacino o ginocchia, oppure troppo veloci.`,`La parte alta del corpo non partecipa agli scambi.`,`Partendo in piedi non riesce a invertire l'ordine delle cadute.`],
+    `<div class="lvl-k">Con valgismo o varismo la stessa logica si usa per il controllo in adduzione e abduzione.</div>`);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(2,'45°',`Che la posizione trovata regga quando il core spinge contro il ginocchio.`,
+    `Si riprende la posizione dei piedi del livello 1 e si scende oltre i 90° di flessione del ginocchio. Una base del foam roller va su un ginocchio, inclinata in modo che l'altra base stia davanti al petto, con le mani aperte sopra. Con il core si spinge il roller verso il ginocchio, che resiste e resta dov'è. Si mantengono ampiezza dello squat e spinta per 3:1×7, poi si cambia ginocchio dopo un riposo completo. Un riferimento esterno aiuta a controllare l'ampiezza.`,
+    [`Manca il tremolio del carico: la spinta non è reale.`,`L'ampiezza dello squat cambia durante il test.`,`Le ginocchia vanno in valgo o in varo senza controllo, oppure il sacro resta spostato su una gamba.`,`La spinta la subiscono il ginocchio o il core, oppure si perde in inspirazione.`,`Cambia il carico tra talloni e punte.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(3,'Vertical Loaded Squat',`Che il tronco ruoti attorno alla cerniera dorso-lombare per tenere il carico al centro, invece di estendersi.`,
+    `Mani unite al petto, si scende fino al femore orizzontale adattando piedi e ginocchia, con il carico, non l'appoggio, al centro del piede. Si mantiene la centralità ruotando attorno alla cerniera dorso-lombare, vista di lato, e cercando lo sguardo orizzontale; le ginocchia avanzano di conseguenza flettendo la caviglia. Si mantiene la posizione per 3:1×7.`,
+    [`Il tronco non ruota ma estende solo l'anca o il dorso, e il carico scivola sui talloni.`,`L'ampiezza cambia, o il carico tra talloni e punte si altera.`,`Le ginocchia vanno in valgo o in varo senza controllo, o compaiono asimmetrie importanti.`]);
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderFunLunge(){
+  const K=MC.fun;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test funzionali','Lunge','il ginocchio di carico resta sensibile',K);
+  h+=PG.sub('la premessa');
+  h+=PG.p(`Quando l'arto che porta il carico si irrigidisce, perde capacità di adattarsi. La rigidità toglie i piccoli movimenti con cui fusi neuromuscolari e organi tendinei del Golgi registrano i cambi di posizione e di tensione, quindi arrivano meno informazioni. Il sistema nervoso risponde in modo meno fluido. Una tensione tendinea eccessiva può anche attivare riflessi di inibizione che peggiorano la stabilità. Per questo in tutti e tre i livelli il ginocchio di carico resta sbloccato, e le indicazioni sono «avanti e indietro», non «su e giù».`);
+  h+=LV(1,'Full Split Position',`Che la persona impari a portare indietro una gamba spostando il corpo in avanti in proporzione, senza perdere il ginocchio di carico.`,
+    `In piedi, davanti allo specchio, piedi appena distanti, ginocchio destro sbloccato, carico al 90% sul destro con la punta del sinistro di appoggio, braccia aperte. Si porta indietro la gamba sinistra sbilanciandosi indietro, caricando il piede sinistro ed estendendo il ginocchio destro. Poi si neutralizza il carico sul destro tenendo il ginocchio appena sbloccato e, insieme, si porta completamente indietro il piede sinistro facendo avanzare in proporzione petto e testa. Si alternano liberamente le due situazioni; il test è passato quando la seconda si ripete 10 volte di fila.`,
+    [`Non si mantiene il 90-10.`,`Il ginocchio di carico si flette o si estende.`,`Il bacino ruota allineando i piedi e il ginocchio va in valgo.`,`La colonna si estende senza controllo, o il busto si piega in avanti senza motivo.`,`Le dita fanno presa a terra (grasping), o ci sono asimmetrie tra i lati.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(2,'Dynamic Lunge',`Che la posizione del livello 1 resti stabile quando si scende e si risale, in arretramento e in avanzamento.`,
+    `Stessa partenza, senza specchio, e si riprende la Full Split. Si flettono le ginocchia senza spostare in modo incontrollato il ginocchio destro, si appoggia il ginocchio dietro a terra con un'imbottitura minima e si torna nella Full Split. Poi si risale e si ripete lo stesso movimento in avanzamento con la destra. Sono 3 affondi indietro e 3 in avanti per gamba; il 3:1 si divide in 3 secondi per la discesa e la salita e 1 per il passo.`,
+    [`In salita il piede dietro non spinge per mantenere la verticalità.`,`Il carico sotto il piede davanti cambia.`,`Visto di lato, il baricentro si muove in diagonale.`,`Non si torna nella Full Split, o ci sono asimmetrie tra i lati.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(3,'Vertical Loaded Lunge',`Che il tronco arrivi verticale estendendo le anche, non la lombare.`,
+    `Dalla Full Split, gestendo attivamente la retroversione del bacino, si estendono le anche fino ad avere il tronco verticale e la lombare neutra, caricando di più la gamba dietro. Si appoggia il ginocchio a terra, si resta 3 secondi e si torna. Si ripete 3 volte con 3:1×3, espirando durante il movimento, poi si cambia gamba.`,
+    [`La verticalità arriva solo iperestendendo la lombare.`,`Il gluteo della gamba davanti lavora poco e compare instabilità.`,`Le ginocchia si flettono senza controllo.`]);
+  h+=`<div class="nota nota-end">↳ Gli analitici che riguardano il lunge, Curtsy e Trendelenburg soprattutto: ${nlink('m-arto','anca e arto inferiore')}.</div>`;
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function renderFunHinge(){
+  const K=MC.fun;
+  let h=`<div class="substrati-section"><div class="com">`;
+  h+=PG.open(true)+PG.head('test funzionali','Hip Hinge','l\u2019anca lavora, il ginocchio resta sensibile',K);
+  h+=PG.p(`I tre livelli insegnano a piegarsi sull'anca con le ginocchia controllate fin dai primi gradi. Si parte dal ginocchio perché un ginocchio sensibile è la condizione per un buon timing dell'anca: gli studi sulla propriocezione del ginocchio ne mostrano il ruolo nella funzione dell'arto e nella prevenzione degli infortuni (Lephart e colleghi, 1997). Gli analitici che lo riguardano sono quelli della catena posteriore: Sit and Reach, Toe Touch e Hip Mobility (${nlink('m-arto','anca e arto inferiore')}).`);
+  h+=LV(1,'Rolling Hinge',`Che la persona trovi la stessa tensione dietro le gambe con meno movimento, gestendo le ginocchia fin dall'inizio.`,
+    `In piedi, senza specchio, piedi a un piede di distanza, un bastone infilato nel foam roller tenuto a presa prona e appoggiato sul bacino. Si fa rotolare il roller lungo le gambe tese lasciandosi cadere in avanti, fino a sentire una buona tensione dietro le gambe, e si torna. Poi, bloccando attivamente la flessione delle ginocchia, si cerca la stessa tensione con meno corsa del roller. Si alternano le due modalità finché si riesce ad antiversare il bacino, estendere il dorso e gestire le ginocchia fin dai primissimi gradi, fermando il roller sempre nello stesso punto. Poi 7 ripetizioni con il 3:1.`,
+    [`Le ginocchia si flettono in discesa o si estendono in salita.`,`Il movimento non è armonico.`,`Il carico sotto il piede non è uniforme.`,`Le dita fanno presa a terra (grasping).`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(2,'Locked Hinge',`Che anca e tronco cerchino un'estensione che le ginocchia bloccate non concedono, in co-contrazione.`,
+    `Il bastone, a presa prona, va dietro al bacino. Si raggiunge la posizione del Rolling Hinge lasciando che il bastone si appoggi dietro le gambe all'altezza del cavo popliteo. La posizione è sempre quella, anche se si ha più ampiezza; si può usare un'imbottitura minima per evitare fastidio. In co-contrazione si cerca con anca e tronco un'estensione che il controllo delle ginocchia non permette: estendendo l'anca si spinge il bastone contro le gambe. 3:1×7.`,
+    [`Manca il tremolio del carico.`,`Lombare, ginocchia o scapole non sono gestite.`,`Ci sono vuoti di carico, soprattutto in inspirazione.`]);
+  h+=`<div class="flx-ar"></div>`;
+  h+=LV(3,'Green Line',`Che la posizione del livello 1 si raggiunga velocemente e si stabilizzi subito, sotto un carico che rimbalza.`,
+    `Una loop band passa attorno alla maniglia di una kettlebell ed è infilata nelle pieghe dei gomiti, con le mani unite al petto. La kettlebell pesa circa 1 kg ogni 10 cm di altezza della persona. Si raggiunge la posizione del Rolling Hinge con un gesto relativamente veloce e ci si stabilizza subito per assorbire i rimbalzi della kettlebell, espirando forzatamente prima del primo rimbalzo. Si ripete 5 volte con una pausa minima. Serve uno step o una panca come protezione.`,
+    [`L'espirazione arriva nel momento sbagliato.`,`L'ampiezza non è gestita: deve essere nettamente maggiore di quella del livello precedente.`,`Il carico sotto il piede non è gestito.`]);
+  h+=`</div></div></div>`;
+  return h;
+}
+
 function toggleSandboxSubs(sandboxCell){
   sandboxSubsOpen=!sandboxSubsOpen;
   if(!sandboxSubsOpen){
@@ -6258,5 +6705,6 @@ makeChart('ocB', D.b);
   mq.addEventListener&&mq.addEventListener('change',tune);
 })();
 </script>
+<script>try{if(localStorage.getItem('form-world')==='mec')setWorld('mec');}catch(e){}</script>
 </body>
 </html>
