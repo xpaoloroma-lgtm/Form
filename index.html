@@ -1065,6 +1065,12 @@ body.fm-open #fm-crumb{display:flex}
 #fm-crumb span{color:var(--c)}
 #fm-crumb i{font-style:normal;font-weight:300;letter-spacing:1px;color:rgba(215,222,230,0.55)}
 #fm-close{display:none}
+.fm-jump{display:none}
+#fm-sib{display:none}
+.fm-sib-h{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin:0 0 6px}
+.fm-sib-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:52px;border-bottom:1px solid rgba(180,195,210,0.07);font-size:17px;font-weight:300;color:#e8ebee;cursor:pointer}
+.fm-sib-r b{width:7px;height:7px;transform:rotate(45deg);background:var(--c);flex-shrink:0}
+.fm-sib-r::after{content:'›';margin-left:auto;font-size:22px;color:var(--c);opacity:.7}
 #cells-panel{display:none!important}
 #dp-edge-glow{display:none!important}
 @media (min-width:701px){
@@ -1079,16 +1085,36 @@ body.fm-open #fm-crumb{display:flex}
 }
 @media (max-width:700px){
   #fmap{z-index:12;-webkit-overflow-scrolling:touch}
-  .fm-in-wrap{padding:22px 16px 40px}
-  .fm-sub{font-size:13px}
-  .fm-grid{grid-template-columns:1fr;gap:22px}
-  .fm-col{gap:22px}
-  .fm-bottom{margin-top:22px}
-  .fm-tiles,.fm-bottom .fm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fm-tile{min-height:58px}
+  .fm-in-wrap{padding:0 0 48px}
+  .fm-head{padding:26px 20px 0;margin:0 0 14px;flex-direction:column;gap:8px}
+  .fm-eye{font-size:13px}
+  .fm-sub{font-size:15px;line-height:1.5}
+  /* barra delle famiglie: la mappa in forma compatta, fissa in alto */
+  .fm-jump{display:flex;position:sticky;top:0;z-index:3;gap:8px;overflow-x:auto;padding:12px 20px;background:rgba(5,5,6,0.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(180,195,210,0.08);scrollbar-width:none}
+  .fm-jump::-webkit-scrollbar{display:none}
+  .fm-jump button{all:unset;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(200,210,220,0.14);border-radius:2px;font-size:13px;font-weight:400;color:var(--c)}
+  .fm-jump button b{width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+  .fm-jump button i{font-style:normal;opacity:.55;font-size:12px}
+  .fm-grid{display:block}
+  .fm-col{display:block}
+  .fm-fam{padding:26px 20px 4px;scroll-margin-top:64px}
+  .fm-bottom{margin:0}
+  .fm-fam-h{font-size:12px;letter-spacing:3px;margin:0 0 6px}
+  .fm-tiles,.fm-bottom .fm-tiles{display:block}
+  .fm-tile{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;min-height:54px;padding:0 4px;border:none;border-bottom:1px solid rgba(180,195,210,0.07);background:none}
+  .fm-tile:hover,.fm-tile:focus-visible{background:rgba(255,255,255,0.03)}
+  .fm-tile b{flex-shrink:0;box-shadow:none}
+  .fm-tile span{flex:1;font-size:17px;font-weight:300;letter-spacing:0;text-transform:none;line-height:1.3;color:#e8ebee}
+  .fm-tile::after{content:'›';font-size:22px;font-weight:300;color:var(--c);opacity:.7}
   #fm-back{z-index:15}
-  body.fm-open #detail-panel{top:48px;height:auto;bottom:0;border-top:1px solid rgba(180,195,210,0.12);border-radius:10px 10px 0 0}
-  #fm-crumb{margin:18px 20px 0}
+  body.fm-open #detail-panel{top:0;height:auto;bottom:0}
+  #mob-back{font-size:13px;letter-spacing:2px;color:rgba(220,210,180,0.85);padding:14px 20px 13px}
+  #mob-back-arrow{font-size:20px;color:rgba(220,210,180,0.85)}
+  #mob-node-name{display:none}
+  #fm-crumb{margin:22px 20px 0;font-size:12px}
+  #fm-crumb i{font-size:12px}
+  #fm-sib{display:block;margin:40px 20px 0;padding-top:22px;border-top:1px solid rgba(180,195,210,0.1)}
+}
 }
 .com-fonti a,.nota a{color:inherit;text-decoration:underline;text-decoration-color:rgba(200,210,220,0.3)}
 .com-fonti{font-size:12px;font-weight:300;line-height:1.6;color:rgba(190,200,212,0.5);border-top:1px solid rgba(180,195,210,0.06);padding-top:12px;}
@@ -1404,7 +1430,7 @@ document.addEventListener('keydown',function(e){
 <body>
 <div id="fm-back" onclick="fmClose()"></div>
 <div id="fmap" aria-label="Mappa delle pagine"><div class="fm-in-wrap">
-  <div class="fm-head"><span class="fm-eye">Nodi</span><span class="fm-sub">Tocca una pagina per aprirla. Tocca fuori per tornare alla mappa.</span></div>
+  <div class="fm-head"><span class="fm-eye">Nodi</span><span class="fm-sub">Tocca una pagina per aprirla.</span></div>
   <div class="fm-grid" id="fm-grid"></div>
 </div></div>
 
@@ -1484,6 +1510,7 @@ document.addEventListener('keydown',function(e){
     <div id="dp-extras-wrap"></div>
     <div class="dp-section" id="dp-conn-section"><div class="dp-section-title">Connessioni</div><div class="dp-connections" id="dp-connections"></div></div>
   </div>
+  <div id="fm-sib"></div>
 </div>
 
 <script>
@@ -6954,6 +6981,18 @@ function fmBuild(){
   document.getElementById('fm-grid').innerHTML=h;
   const b=document.createElement('div'); b.className='fm-bottom'; b.innerHTML=fmFam(FM_BOTTOM);
   document.getElementById('fm-grid').after(b);
+  // barra delle famiglie (telefono): salta alla famiglia
+  const all=[...FM_FAMS.flat(),FM_BOTTOM];
+  const j=document.createElement('div'); j.className='fm-jump'; j.setAttribute('aria-label','Famiglie');
+  j.innerHTML=all.map(([f,c,ids],k)=>`<button style="--c:${c}" onclick="fmJump(${k})"><b></b>${f}<i>${ids.length}</i></button>`).join('');
+  document.querySelector('.fm-head').after(j);
+}
+function fmJump(k){ const f=document.querySelectorAll('.fm-fam')[k]; if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); }
+function fmSib(id){
+  const el=document.getElementById('fm-sib'); if(!el) return;
+  const fam=[...FM_FAMS.flat(),FM_BOTTOM].find(x=>x[2].includes(id)); if(!fam){el.innerHTML='';return;}
+  const [f,c,ids]=fam; const rest=ids.filter(x=>x!==id);
+  el.innerHTML=`<div class="fm-sib-h" style="color:${c}">Altre pagine · ${f}</div>`+rest.map(x=>`<button class="fm-sib-r" style="--c:${c}" onclick="fmGo('${x}')"><b></b>${fmName(x)}</button>`).join('');
 }
 function fmGo(id){ if(FM_PROT[id]) openProtocol(id); else openNodeById(id); }
 function fmLight(){
@@ -6961,6 +7000,7 @@ function fmLight(){
   document.querySelectorAll('.fm-tile').forEach(t=>t.classList.toggle('fm-cur',t.dataset.fm===id));
   const cr=document.getElementById('fm-crumb');
   if(cr&&id){ cr.style.setProperty('--c',FM_COL[id]||'#ccc'); cr.innerHTML=`<b></b><span>${FM_FAMOF[id]||''}</span><i>› ${fmName(id)}</i>`; }
+  if(id) fmSib(id);
 }
 function fmScan(){
   // aggiunge i collegamenti che la pagina aperta contiene davvero
